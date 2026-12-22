@@ -35,7 +35,7 @@
 }
 
 /*
- * NAV Marek-Jodlowski: dark letters on a transparent header + glass after the scroll.
+ * NAV text-swap theme: dark letters on a transparent header + glass after the scroll.
  * Rules intentionally outside layers (kept !important) so they overwrite
  * bazowe .nav-transparent z @layer base w ui-theme.css bez zmian kaskady.
  */
