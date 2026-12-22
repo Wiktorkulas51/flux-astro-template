@@ -1,0 +1,40 @@
+---
+// Why: hero strony głównej jako zaokrąglony kontener z dwóch boxów (kolor marki z tekstem i zdjęcie),
+// odsunięty od krawędzi ekranu. Ocena i etykieta na zdjęciu budują zaufanie bez osobnej sekcji.
+import Heading from '@components/ui/atoms/Heading.astro';
+import Text from '@components/ui/atoms/Text.astro';
+import Button from '@components/ui/atoms/Button.astro';
+import ImageSlot from '@components/ui/atoms/ImageSlot.astro';
+import Container from '@components/ui/layout/Container.astro';
+import RatingStars from '@components/ui/atoms/RatingStars.astro';
+import { getContent } from '@data';
+import { getLocale } from '@/i18n/config';
+const { hero } = getContent(getLocale(Astro));
+---
+
+<section class="home-hero">
+  <Container width="frame">
+    <div class="home-hero__frame">
+      <div class="home-hero__panel">
+        <p class="home-hero__rating">
+          <RatingStars />
+          <span><strong>{hero.rating.score}</strong> {hero.rating.label}</span>
+        </p>
+        <div class="home-hero__copy">
+          <Heading level={1} variant="hero" class="home-hero__title">{hero.title}</Heading>
+          <Text variant="lead" class="home-hero__lead">{hero.description}</Text>
+          <div class="home-hero__actions">
+            <Button href={hero.primaryCta.href} variant="accent" size="lg">{hero.primaryCta.label}</Button>
+            <Button href={hero.secondaryCta.href} variant="outline" size="lg" class="home-hero__outline">{hero.secondaryCta.label}</Button>
+          </div>
+        </div>
+      </div>
+      <ImageSlot class="home-hero__media" {...hero.image} loading="eager">
+        <p class="home-hero__note">{hero.imageNote}</p>
+      </ImageSlot>
+    </div>
+  </Container>
+</section>
+
+<style is:global>
+</style>

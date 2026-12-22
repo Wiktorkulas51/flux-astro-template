@@ -1,0 +1,25 @@
+---
+import { getContent } from '@data';
+import { getLocale } from '@/i18n/config';
+import { routePath } from '@/i18n/routes';
+
+interface Props {
+  tone?: 'light' | 'dark';
+  class?: string;
+}
+
+const { tone = 'light', class: className = '' } = Astro.props;
+const locale = getLocale(Astro);
+const { company } = getContent(locale);
+const logoFile = tone === 'light' ? '/logo-light.svg' : '/logo.svg';
+const src = `${import.meta.env.BASE_URL.replace(/\/$/, '')}${logoFile}`;
+---
+
+<a href={routePath('home', locale)} class:list={['flux-logo', `flux-logo--${tone}`, className]} aria-label={company.name}>
+  <img src={src} alt="" width="180" height="64" loading="eager" decoding="async" />
+</a>
+
+<style>
+  .flux-logo { display: inline-flex; align-items: center; flex: none; text-decoration: none; }
+  .flux-logo img { display: block; height: 2.25rem; width: auto; }
+</style>

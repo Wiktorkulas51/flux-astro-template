@@ -1,0 +1,149 @@
+---
+import Layout from '@layouts/Layout.astro';
+import FluxPageHead from '@components/flux/FluxPageHead.astro';
+import FluxProse from '@components/flux/FluxProse.astro';
+import FluxCallBand from '@components/flux/FluxCallBand.astro';
+import FluxIcon from '@components/flux/FluxIcon.astro';
+import { getContent } from '@data';
+import { getLocale } from '@/i18n/config';
+import { routePath } from '@/i18n/routes';
+import { noOrphans } from '@/utils/typography';
+
+const locale = getLocale(Astro);
+const { workPage, breadcrumbs } = getContent(locale);
+---
+
+<Layout title={workPage.seo.title} description={workPage.seo.description}>
+  <FluxPageHead
+    title={workPage.title}
+    lead={workPage.lead}
+    crumbs={[{ label: breadcrumbs.homeLabel, href: routePath('home', locale) }, { label: workPage.label }]}
+  />
+
+  <section class="flux-section flux-work" aria-label={workPage.label}>
+    <ul class="flux-wrap flux-work__grid">
+      {workPage.projects.map((project) => (
+        <li class="flux-job">
+          <figure>
+            <span class="flux-job__media">
+              <img src={project.image} alt={project.imageAlt} width="1448" height="1086" loading="lazy" decoding="async" />
+              <span class="flux-tag flux-job__place">
+                <span class="flux-tag__icon"><FluxIcon name="pin" /></span>
+                <span>{project.district}</span>
+              </span>
+            </span>
+            <figcaption>
+              <h2 class="flux-h3">{noOrphans(project.title)}</h2>
+              <p>{noOrphans(project.scope)}</p>
+              <span class="flux-job__time"><FluxIcon name="clock" />{project.duration}</span>
+            </figcaption>
+          </figure>
+        </li>
+      ))}
+    </ul>
+    <div class="flux-wrap flux-work__note">
+      <FluxProse sections={workPage.sections} />
+    </div>
+  </section>
+
+  <FluxCallBand />
+</Layout>
+
+<style>
+  .flux-work__grid {
+    display: grid;
+    gap: 1rem;
+    margin: 0 auto;
+    list-style: none;
+  }
+
+  .flux-job figure {
+    display: grid;
+    grid-template-rows: auto 1fr;
+    height: 100%;
+    margin: 0;
+    overflow: hidden;
+    border-radius: var(--flux-r-lg);
+    background: var(--flux-paper);
+    box-shadow: var(--flux-shadow);
+  }
+
+  .flux-job__media {
+    position: relative;
+    display: block;
+    overflow: hidden;
+  }
+
+  .flux-job__media img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 14rem;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+  }
+
+  .flux-job__place {
+    position: absolute;
+    left: 1rem;
+    bottom: 1rem;
+  }
+
+  .flux-job figcaption {
+    display: grid;
+    gap: 0.6rem;
+    align-content: start;
+    padding: 1.4rem 1.5rem 1.5rem;
+  }
+
+  .flux-job figcaption p {
+    margin: 0;
+    color: var(--flux-muted);
+    font-size: 0.93rem;
+  }
+
+  .flux-job__time {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    margin-top: 0.3rem;
+    color: var(--flux-volt-ink);
+    font-size: 0.88rem;
+    font-weight: 600;
+  }
+
+  .flux-job__time :global(svg) {
+    width: 1rem;
+    height: 1rem;
+  }
+
+  .flux-work__note {
+    margin-top: clamp(3rem, 2rem + 3vw, 5rem);
+  }
+
+  @media (min-width: 48rem) {
+    .flux-work__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  /* Pierwsza realizacja zajmuje dwie kolumny i dwa rzędy, pięć pozostałych domyka siatkę bez dziur. */
+  @media (min-width: 64rem) {
+    .flux-work__grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .flux-job:first-child {
+      grid-column: span 2;
+      grid-row: span 2;
+    }
+
+    .flux-job:first-child figure {
+      grid-template-rows: 1fr auto;
+    }
+
+    .flux-job:first-child .flux-job__media img {
+      aspect-ratio: auto;
+    }
+  }
+</style>

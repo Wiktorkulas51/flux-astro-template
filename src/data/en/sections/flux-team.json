@@ -1,0 +1,14 @@
+{
+  "headline": "The people behind the van",
+  "text": "Eleven plumbers and two dispatchers. Two plumbers from Nadodrze started the company in 2011, and most of the crew has worked in Wrocław for years, so we know the blocks from the seventies and the tenements by the Odra.",
+  "images": [
+    {
+      "src": "/images/demo/team-van.webp",
+      "alt": "Flux van parked in front of a tenement house in Wrocław"
+    },
+    {
+      "src": "/images/demo/team-work.webp",
+      "alt": "Two Flux plumbers fitting a pipe in a bathroom"
+    }
+  ]
+}

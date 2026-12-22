@@ -1,0 +1,32 @@
+{
+  "seo": {
+    "title": "About Flux Plumbing: Wrocław plumbers working since 2011",
+    "description": "Flux has repaired and fitted pipes in Wrocław since 2011. Meet the crew, see how we work in your home, and what we promise before work starts."
+  },
+  "label": "About",
+  "heroImage": {
+    "alt": "Flux plumber and a client in a Wrocław kitchen",
+    "note": "Since 2011 in Wrocław"
+  },
+  "tagline": "About us",
+  "title": "Two plumbers from Nadodrze, and a crew that still picks up the phone.",
+  "lead": "Flux started with two vans and a phone on a kitchen table. Today we handle emergency and planned work all over the city.",
+  "sections": [
+    {
+      "heading": "Where we started",
+      "body": "In 2011 two plumbers from Nadodrze took over a small repair business in a rented garage on Krakowska street. The first jobs were blocked drains and leaking radiators in tenement houses. Most of our clients still come to us through a neighbour who has already had a job done."
+    },
+    {
+      "heading": "How we work in the city",
+      "body": "Our crew knows the seventies blocks in Psie Pole and Krzyki, the tenements by the Odra and the new houses past Kobierzyce. We carry spare parts for common systems in the vans, so the first visit often ends with a finished repair."
+    },
+    {
+      "heading": "What we promise",
+      "body": "Every job starts with a written quote, and the invoice matches it unless you change the scope. We give a 24 month warranty on labour and fitted parts, written into the handover protocol. The phone is answered at night too."
+    }
+  ],
+  "cta": {
+    "label": "Request a quote",
+    "href": "/contact/"
+  }
+}

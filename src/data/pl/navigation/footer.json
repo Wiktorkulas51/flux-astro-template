@@ -1,0 +1,61 @@
+{
+  "about": "Hydraulika i pogotowie hydrauliczne we Wrocławiu od 2011 roku. Nasza ekipa zna bloki, kamienice i domy tego miasta.",
+  "contactTitle": "Kontakt",
+  "copyrightText": "Wszelkie prawa zastrzeżone.",
+  "attribution": {
+    "label": "Zbudowane przez WebScale",
+    "href": "https://webscale.pl/",
+    "prefix": "Wykonanie",
+    "linkLabel": "WebScale"
+  },
+  "aria": {
+    "quickNav": "Szybkie linki i dokumenty",
+    "legalDocs": "Dokumenty prawne"
+  },
+  "columns": [
+    {
+      "title": "Usługi",
+      "links": [
+        { "label": "Pogotowie hydrauliczne", "href": "/services/emergency-plumbing/" },
+        { "label": "Instalacje łazienkowe", "href": "/services/bathroom-plumbing/" },
+        { "label": "Kotły i ogrzewanie", "href": "/services/boilers-heating/" }
+      ]
+    },
+    {
+      "title": "Firma",
+      "links": [
+        { "label": "O nas", "href": "/about/" },
+        { "label": "Realizacje", "href": "/work/" },
+        { "label": "Kontakt", "href": "/contact/" }
+      ]
+    },
+    {
+      "title": "Prawne",
+      "links": [
+        { "label": "Polityka prywatności", "href": "/privacy-policy/" },
+        { "label": "Regulamin", "href": "/terms/" },
+        { "label": "Polityka cookies", "href": "/cookies/" }
+      ]
+    }
+  ],
+  "legal": [
+    { "label": "Polityka prywatności", "href": "/privacy-policy/" },
+    { "label": "Regulamin", "href": "/terms/" },
+    { "label": "Polityka cookies", "href": "/cookies/" }
+  ],
+  "newsletter": {
+    "title": "Porady hydrauliczne",
+    "description": "Krótka notatka raz na sezon o rurach, kotłach i tym, co sprawdzić przed zimą.",
+    "placeholder": "Adres e-mail",
+    "consent": "Wyrażam zgodę na politykę prywatności."
+  },
+  "promo": {
+    "tagline": "Prace planowane",
+    "title": "Planujesz łazienkę albo kocioł?",
+    "description": "Wyślij kilka zdjęć i krótki opis. Odpiszemy z widełkami cenowymi w ciągu jednego dnia roboczego.",
+    "ctaLabel": "Poproś o wycenę",
+    "ctaHref": "/contact/",
+    "imageSrc": "/images/demo/service-bathroom.webp",
+    "imageAlt": "Wykończona łazienka w mieszkaniu we Wrocławiu"
+  }
+}

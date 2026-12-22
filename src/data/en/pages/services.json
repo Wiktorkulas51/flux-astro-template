@@ -1,0 +1,31 @@
+{
+  "seo": {
+    "title": "Plumbing services in Wrocław: emergency, bathroom, heating",
+    "description": "Emergency plumbing, bathroom plumbing, boilers and underfloor heating in Wrocław. Each service shows how long it takes and what it starts at."
+  },
+  "label": "Services",
+  "heroImage": {
+    "alt": "Flux plumber fitting a tap in a bathroom"
+  },
+  "tagline": "Services",
+  "title": "Night emergencies, bathrooms and heating, with the price shown first.",
+  "lead": "Emergency call-outs at night, planned bathroom and heating work, and boiler service. Each service shows how long it takes and what it starts at.",
+  "sections": [
+    {
+      "heading": "Emergency plumbing",
+      "body": "Burst pipes, leaking risers, blocked drains and a flooded flat. The crew is on call around the clock and most repairs are finished on the first visit."
+    },
+    {
+      "heading": "Bathroom plumbing",
+      "body": "A bathroom from bare pipes, risers in a block, fittings and sanitaryware. One contractor from the first pipe to the handover protocol."
+    },
+    {
+      "heading": "Boilers and heating",
+      "body": "Condensing boiler replacement, annual service and underfloor heating with each loop tested before the screed goes in."
+    }
+  ],
+  "cta": {
+    "label": "Request a quote",
+    "href": "/contact/"
+  }
+}

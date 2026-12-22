@@ -1,0 +1,264 @@
+---
+// Usługi planowane: nazwa sekcji i CTA stoją w lewej kolumnie, usługi przewijają się obok.
+// Osoba planująca remont porównuje czas i cenę „od”, więc te dwie liczby stoją przy każdej usłudze.
+import { getContent } from '@data';
+import { getLocale } from '@/i18n/config';
+import { useTranslations } from '@/i18n/ui';
+import { noOrphans } from '@/utils/typography';
+import FluxIcon from './FluxIcon.astro';
+
+const locale = getLocale(Astro);
+const t = useTranslations(locale);
+const { fluxServices: data } = getContent(locale);
+const money = new Intl.NumberFormat(locale === 'pl' ? 'pl-PL' : 'en-GB');
+---
+
+<section id="uslugi" class="flux-services flux-section" aria-labelledby="flux-services-title">
+  <div class="flux-wrap flux-services__grid">
+    <div class="flux-services__aside">
+      <div class="flux-services__sticky">
+        <h2 id="flux-services-title" class="flux-h2 flux-h2--aside">{noOrphans(data.headline)}</h2>
+        <p class="flux-lead">{noOrphans(data.lead)}</p>
+        <a class="flux-btn" href={data.ctaHref}>
+          <span>{data.ctaLabel}</span>
+          <span class="flux-btn__dot"><FluxIcon name="arrow" /></span>
+        </a>
+      </div>
+    </div>
+
+    <ul class="flux-services__list">
+      {data.items.map((item) => (
+        <li class="flux-service">
+          <a class="flux-service__link" href={item.href}>
+            <span class="flux-service__media">
+              <img src={item.image} alt={item.imageAlt} width="1536" height="1152" loading="lazy" decoding="async" />
+            </span>
+            <span class="flux-service__body">
+              <span class="flux-h3 flux-service__title">{noOrphans(item.title)}</span>
+              <span class="flux-service__text">{noOrphans(item.text)}</span>
+              <span class="flux-service__meta">
+                <span class="flux-service__fact">
+                  <FluxIcon name="clock" />
+                  <span>{item.duration}</span>
+                </span>
+                <span class="flux-service__price">
+                  <small>{t('flux.from')}</small>
+                  <strong class="flux-num">{money.format(item.priceFrom)}&nbsp;zł</strong>
+                </span>
+              </span>
+            </span>
+            <span class="flux-service__go" aria-hidden="true"><FluxIcon name="arrow" /></span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .flux-services__grid {
+    display: grid;
+    gap: 2.5rem;
+  }
+
+  .flux-services__sticky {
+    display: grid;
+    gap: 1.25rem;
+    justify-items: start;
+  }
+
+  .flux-services__list {
+    display: grid;
+    gap: 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .flux-service__link {
+    position: relative;
+    display: grid;
+    overflow: hidden;
+    border-radius: var(--flux-r-lg);
+    background: var(--flux-paper);
+    color: var(--flux-text);
+    text-decoration: none;
+    box-shadow: var(--flux-shadow);
+  }
+
+  .flux-service__media {
+    display: block;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    background: var(--flux-volt-soft);
+  }
+
+  .flux-service__media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.9s var(--flux-ease);
+  }
+
+  .flux-service__link:hover .flux-service__media img {
+    transform: scale(1.04);
+  }
+
+  .flux-service__body {
+    display: grid;
+    gap: 0.7rem;
+    align-content: start;
+    padding: 1.4rem 1.4rem 1.5rem;
+  }
+
+  .flux-service__text {
+    color: var(--flux-muted);
+    font-size: 0.95rem;
+    max-width: 40ch;
+  }
+
+  .flux-service__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 0.75rem 1.5rem;
+    margin-top: 0.6rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--flux-line);
+  }
+
+  .flux-service__fact {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    color: var(--flux-muted);
+    font-size: 0.9rem;
+  }
+
+  .flux-service__fact :global(svg) {
+    width: 1.05rem;
+    height: 1.05rem;
+    color: var(--flux-volt-ink);
+  }
+
+  .flux-service__price {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.35rem;
+  }
+
+  .flux-service__price small {
+    color: var(--flux-muted);
+    font-size: 0.85rem;
+  }
+
+  .flux-service__price strong {
+    font-size: 1.35rem;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+  }
+
+  .flux-service__go {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 50%;
+    background: var(--flux-paper);
+    color: var(--flux-ink);
+    transition: background-color 0.4s var(--flux-ease), color 0.4s var(--flux-ease), transform 0.5s var(--flux-ease);
+  }
+
+  .flux-service__go :global(svg) {
+    width: 1.15rem;
+    height: 1.15rem;
+  }
+
+  .flux-service__link:hover .flux-service__go {
+    background: var(--flux-volt);
+    color: #fff;
+    transform: rotate(-45deg);
+  }
+
+  @media (min-width: 40rem) {
+    .flux-service__link {
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1fr);
+    }
+
+    .flux-service__media {
+      aspect-ratio: auto;
+      min-height: 14rem;
+    }
+
+    .flux-service__body {
+      padding: 1.75rem 1.75rem 1.6rem;
+      padding-right: 4.5rem;
+    }
+
+    .flux-service__go {
+      top: auto;
+      bottom: auto;
+      top: 1.5rem;
+      right: 1.5rem;
+      background: var(--flux-mist);
+    }
+  }
+
+  /* Desktop: lewa kolumna stoi, usługi przewijają się obok. */
+  @media (min-width: 64rem) {
+    .flux-services__grid {
+      grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.6fr);
+      gap: clamp(3rem, 1rem + 4vw, 5rem);
+      align-items: start;
+    }
+
+    .flux-services__aside {
+      height: 100%;
+    }
+
+    /* Dwie kolumny kart: sześć usług domyka siatkę 2x3 bez pustych pól. */
+    .flux-services__list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.25rem;
+    }
+
+    .flux-service__link {
+      grid-template-columns: 1fr;
+      grid-template-rows: auto 1fr;
+      height: 100%;
+    }
+
+    .flux-service__media {
+      aspect-ratio: 4 / 3;
+      min-height: 0;
+    }
+
+    .flux-service__body {
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+      padding: 1.5rem 1.5rem 1.4rem;
+    }
+
+    /* Cena i czas na dole karty, żeby w rzędzie stały na jednej linii. */
+    .flux-service__meta {
+      margin-top: auto;
+    }
+
+    .flux-service__go {
+      top: 1rem;
+      right: 1rem;
+      background: var(--flux-paper);
+    }
+
+    .flux-services__sticky {
+      position: sticky;
+      top: 6.5rem;
+      padding-bottom: 2rem;
+    }
+  }
+</style>

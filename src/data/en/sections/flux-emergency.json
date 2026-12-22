@@ -1,0 +1,29 @@
+{
+  "headline": "Emergency crew: arrival time by district",
+  "lead": "Times are estimates from our depot on Krakowska street, counted from the moment we confirm your call.",
+  "unitLabel": "min",
+  "districts": [
+    { "id": "stare-miasto", "name": "Stare Miasto", "minutes": 25 },
+    { "id": "srodmiescie", "name": "Śródmieście", "minutes": 30 },
+    { "id": "krzyki", "name": "Krzyki", "minutes": 35 },
+    { "id": "fabryczna", "name": "Fabryczna", "minutes": 45 },
+    { "id": "psie-pole", "name": "Psie Pole", "minutes": 50 },
+    { "id": "okolice", "name": "Outskirts (Siechnice, Kobierzyce, Długołęka)", "minutes": 60 }
+  ],
+  "steps": [
+    {
+      "title": "Turn off the main valve",
+      "text": "Find the valve where the water line enters the flat or the house and close it. In a block, close the riser valve if you know where it is."
+    },
+    {
+      "title": "Cut power in the flooded room",
+      "text": "Switch off the circuit for the wet room at the fuse box. Do not touch sockets or appliances while you stand in water."
+    },
+    {
+      "title": "Photograph and protect",
+      "text": "Take photos of the damage and move furniture, rugs and electronics away from the water. The photos help your insurer and speed up the diagnosis."
+    }
+  ],
+  "ctaLabel": "Call the emergency line",
+  "phone": "+48 71 300 24 24"
+}

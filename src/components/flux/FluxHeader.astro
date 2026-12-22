@@ -1,0 +1,226 @@
+---
+// Nawigacja Flux: granatowy pasek wtopiony w hero, z dużym numerem awaryjnym i stanem ekip.
+// Osoba z awarią ma widzieć numer od razu, dlatego numer jest najmocniejszym elementem paska.
+import { getContent } from '@data';
+import { getLocale } from '@/i18n/config';
+import { currentRoute, routePath } from '@/i18n/routes';
+import { useTranslations } from '@/i18n/ui';
+import LanguageSwitcher from '@components/ui/molecules/Navbar/shared/LanguageSwitcher.astro';
+import FluxLogo from './FluxLogo.astro';
+import FluxIcon from './FluxIcon.astro';
+
+const locale = getLocale(Astro);
+const t = useTranslations(locale);
+const { header, company } = getContent(locale);
+const route = currentRoute(Astro.url);
+const here = route ? routePath(route.id, locale) : Astro.url.pathname;
+const home = routePath('home', locale);
+const isActive = (href: string) => (href === home ? here === href : here.startsWith(href.split('#')[0]) && !href.includes('#'));
+const tel = company.phone.replace(/[^\d+]/g, '');
+---
+
+<header class="flux-bar flux-dark" data-flux-bar>
+  <div class="flux-wrap flux-bar__inner">
+    <FluxLogo tone="light" />
+    <nav class="flux-bar__nav" aria-label={header.aria.navMain}>
+      <ul>
+        {header.items.map((item) => (
+          <li>
+            <a href={item.href} class:list={['flux-bar__link', isActive(item.href) && 'is-active']} aria-current={isActive(item.href) ? 'page' : undefined}>
+              {item.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+    <div class="flux-bar__actions">
+      <div class="flux-bar__lang">
+        <LanguageSwitcher tone="dark" />
+      </div>
+      <a class="flux-bar__phone" href={`tel:${tel}`}>
+        <span class="flux-bar__phone-icon"><FluxIcon name="phone" /></span>
+        <span class="flux-bar__phone-text">
+          <small>{t('flux.emergencyLine')}</small>
+          <strong class="flux-num">{company.phone}</strong>
+        </span>
+      </a>
+      <button type="button" class="flux-bar__menu" data-navbar-toggle aria-expanded="false" aria-controls="site-nav-drawer" aria-label={header.aria.menuOpen}>
+        <FluxIcon name="menu" />
+      </button>
+    </div>
+  </div>
+</header>
+
+<script>
+  // Kompaktowy pasek po przewinięciu; jedna flaga na body zamiast nasłuchu w każdym komponencie.
+  const syncBar = () => {
+    document.querySelector('[data-flux-bar]')?.classList.toggle('is-scrolled', window.scrollY > 24);
+  };
+  syncBar();
+  window.addEventListener('scroll', syncBar, { passive: true });
+  document.addEventListener('astro:after-swap', syncBar);
+</script>
+
+<style>
+  .flux-bar {
+    position: sticky;
+    top: 0;
+    z-index: 60;
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.4s var(--flux-ease), background-color 0.4s var(--flux-ease);
+  }
+
+  .flux-bar.is-scrolled {
+    border-bottom-color: var(--flux-ink-line);
+    background: rgb(11 27 46 / 0.94);
+    backdrop-filter: saturate(1.2) blur(10px);
+  }
+
+  .flux-bar__inner {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    height: var(--flux-bar-h);
+    transition: height 0.4s var(--flux-ease);
+  }
+
+  .flux-bar.is-scrolled .flux-bar__inner {
+    height: 4rem;
+  }
+
+  .flux-bar__nav {
+    display: none;
+  }
+
+  .flux-bar__nav ul {
+    display: flex;
+    gap: 0.15rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .flux-bar__link {
+    display: block;
+    padding: 0.5rem 0.8rem;
+    border-radius: 999px;
+    color: var(--flux-muted-dark);
+    font-size: 0.92rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: color 0.3s var(--flux-ease), background-color 0.3s var(--flux-ease);
+  }
+
+  .flux-bar__link:hover,
+  .flux-bar__link.is-active {
+    color: var(--flux-on-dark);
+    background: var(--flux-ink-2);
+  }
+
+  .flux-bar__actions {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-left: auto;
+  }
+
+  .flux-bar__lang {
+    display: none;
+  }
+
+  .flux-bar__phone {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    padding: 0.3rem 1.1rem 0.3rem 0.3rem;
+    border-radius: 999px;
+    background: var(--flux-volt);
+    color: #fff;
+    text-decoration: none;
+    transition: background-color 0.35s var(--flux-ease);
+  }
+
+  .flux-bar__phone:hover {
+    background: var(--flux-volt-hover);
+  }
+
+  .flux-bar__phone-icon {
+    display: grid;
+    place-items: center;
+    width: 2.6rem;
+    height: 2.6rem;
+    border-radius: 50%;
+    background: rgb(255 255 255 / 0.18);
+    transition: transform 0.45s var(--flux-ease);
+  }
+
+  .flux-bar__phone:hover .flux-bar__phone-icon {
+    transform: rotate(-12deg);
+  }
+
+  .flux-bar__phone-icon :global(svg) {
+    width: 1.15rem;
+    height: 1.15rem;
+  }
+
+  .flux-bar__phone-text {
+    display: none;
+    line-height: 1.15;
+  }
+
+  .flux-bar__phone-text small {
+    display: block;
+    font-size: 0.72rem;
+    font-weight: 500;
+    opacity: 0.8;
+  }
+
+  .flux-bar__phone-text strong {
+    font-size: 1.05rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+
+  .flux-bar__menu {
+    display: grid;
+    place-items: center;
+    width: 2.9rem;
+    height: 2.9rem;
+    border: 1px solid var(--flux-ink-line);
+    border-radius: 50%;
+    background: transparent;
+    color: var(--flux-on-dark);
+    cursor: pointer;
+    transition: background-color 0.3s var(--flux-ease);
+  }
+
+  .flux-bar__menu:hover {
+    background: var(--flux-ink-2);
+  }
+
+  .flux-bar__menu :global(svg) {
+    width: 1.3rem;
+    height: 1.3rem;
+  }
+
+  @media (min-width: 40rem) {
+    .flux-bar__phone-text {
+      display: block;
+    }
+
+    .flux-bar__lang {
+      display: inline-block;
+    }
+  }
+
+  @media (min-width: 62rem) {
+    .flux-bar__nav {
+      display: block;
+      margin-left: 1rem;
+    }
+
+    .flux-bar__menu {
+      display: none;
+    }
+  }
+</style>

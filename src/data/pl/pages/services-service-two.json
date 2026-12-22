@@ -1,0 +1,57 @@
+{
+  "seo": {
+    "title": "Instalacje łazienkowe we Wrocławiu",
+    "description": "Łazienka od surowej instalacji, piony w bloku, armatura i biały montaż we Wrocławiu. Czas i cena od pokazane na początku."
+  },
+  "label": "Instalacje łazienkowe",
+  "heroImage": {
+    "alt": "Wykończona łazienka w mieszkaniu we Wrocławiu",
+    "note": "Od surowej instalacji do odbioru"
+  },
+  "tagline": "Usługi, instalacje łazienkowe",
+  "title": "Nowa łazienka, od surowych rur do ostatniego montażu.",
+  "lead": "Prowadzimy wodę, odpływ i elektrykę pod prysznic, a potem montujemy armaturę i biały montaż. Jeden wykonawca, jeden harmonogram i protokół odbioru.",
+  "facts": {
+    "duration": "Zwykle od 5 do 10 dni",
+    "priceFrom": 4800,
+    "includes": [
+      "Instalacja wodna i kanalizacyjna z próbą ciśnieniową przed płytkami",
+      "Elektryka pod prysznic, wannę i wentylator z protokołem",
+      "Montaż białego montażu, baterii i zestawu prysznicowego",
+      "Zabezpieczenie budynku i sprzątanie po każdym dniu pracy",
+      "Pisemny protokół odbioru z gwarancją 24 miesiące"
+    ]
+  },
+  "sections": [
+    {
+      "heading": "Co obejmuje zakres",
+      "body": "Łazienka od surowej instalacji to instalacja wodna i kanalizacyjna, przygotowanie ścian i podłogi pod glazurnika oraz końcowy montaż. Wszystko, co wykracza poza uzgodniony zakres, wyceniamy pisemnie, zanim to zrobimy."
+    },
+    {
+      "heading": "Jak ustalamy kolejność",
+      "body": "Uzgadniamy kolejność z glazurnikiem i elektrykiem, zanim zaczną się prace. Próba ciśnieniowa odbywa się przed płytkami i wylewką, a harmonogram pokazuje dzień zakończenia każdego etapu."
+    },
+    {
+      "heading": "Co Państwo przygotują",
+      "body": "Proszę opróżnić pomieszczenie i wynieść meble, a jeśli wiedzą Państwo, gdzie biegną stare rury, proszę to zaznaczyć. Zabezpieczenie podłóg zapewniamy my, a gruz wywozimy na koniec każdego dnia."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Czy mogą Państwo pracować w bloku?",
+      "a": "Tak. W bloku uzgadniamy godziny z zarządcą i zabezpieczamy części wspólne klatki schodowej na czas prac."
+    },
+    {
+      "q": "Czy muszę być w domu podczas prac?",
+      "a": "Proszę być osiągalnym do decyzji i wpuścić nas w dniach pracy. Nie trzeba być obecnym przez cały dzień."
+    },
+    {
+      "q": "Czy mogę sam wybrać armaturę?",
+      "a": "Tak. Proszę przesłać numery modeli przed rozpoczęciem prac. Sprawdzimy, czy armatura pasuje do ściany i ciśnienia wody w mieszkaniu."
+    }
+  ],
+  "cta": {
+    "label": "Poproś o wycenę",
+    "href": "/contact/"
+  }
+}

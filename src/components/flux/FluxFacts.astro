@@ -1,0 +1,152 @@
+---
+// Karta „ile to trwa i ile kosztuje” na stronie usługi: dwie liczby, które osoba porównuje najpierw.
+import { getLocale } from '@/i18n/config';
+import { useTranslations } from '@/i18n/ui';
+import { getContent } from '@data';
+import FluxIcon from './FluxIcon.astro';
+
+interface Props {
+  duration: string;
+  priceFrom: number;
+  includes: string[];
+  cta: { label: string; href: string };
+  /** Usługa awaryjna: główną akcją jest telefon, nie wycena. */
+  emergency?: boolean;
+}
+
+const { duration, priceFrom, includes, cta, emergency = false } = Astro.props;
+const locale = getLocale(Astro);
+const t = useTranslations(locale);
+const { company } = getContent(locale);
+const tel = company.phone.replace(/[^\d+]/g, '');
+const money = new Intl.NumberFormat(locale === 'pl' ? 'pl-PL' : 'en-GB');
+const labels = locale === 'pl'
+  ? { title: 'Ile to trwa i ile kosztuje', includes: 'W cenie' }
+  : { title: 'How long it takes and what it costs', includes: 'Included' };
+---
+
+<aside class="flux-facts" aria-label={labels.title}>
+  <p class="flux-facts__title">{labels.title}</p>
+  <div class="flux-facts__nums">
+    <div>
+      <span class="flux-facts__label"><FluxIcon name="clock" />{t('flux.duration')}</span>
+      <strong>{duration}</strong>
+    </div>
+    <div>
+      <span class="flux-facts__label">{t('flux.from')}</span>
+      <strong class="flux-facts__price flux-num">{money.format(priceFrom)}&nbsp;zł</strong>
+    </div>
+  </div>
+  <p class="flux-facts__label flux-facts__inc">{labels.includes}</p>
+  <ul>
+    {includes.map((item) => (
+      <li><FluxIcon name="check" /><span>{item}</span></li>
+    ))}
+  </ul>
+  {emergency ? (
+    <div class="flux-facts__actions">
+      <a class="flux-btn" href={`tel:${tel}`}>
+        <span class="flux-num">{company.phone}</span>
+        <span class="flux-btn__dot"><FluxIcon name="phone" /></span>
+      </a>
+      <a class="flux-link" href={cta.href}>{cta.label}<FluxIcon name="arrow" /></a>
+    </div>
+  ) : (
+    <a class="flux-btn" href={cta.href}>
+      <span>{cta.label}</span>
+      <span class="flux-btn__dot"><FluxIcon name="arrow" /></span>
+    </a>
+  )}
+</aside>
+
+<style>
+  .flux-facts {
+    display: grid;
+    gap: 1.1rem;
+    padding: clamp(1.4rem, 1rem + 1.5vw, 2rem);
+    border-radius: var(--flux-r-lg);
+    background: var(--flux-paper);
+    color: var(--flux-text);
+    box-shadow: 0 40px 80px -40px rgb(3 10 20 / 0.6);
+  }
+
+  .flux-facts__title {
+    margin: 0;
+    font-size: 1.15rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+
+  .flux-facts__nums {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 1rem;
+    padding: 1rem 0;
+    border-block: 1px solid var(--flux-line);
+  }
+
+  .flux-facts__nums strong {
+    display: block;
+    margin-top: 0.3rem;
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.35;
+  }
+
+  .flux-facts__nums .flux-facts__price {
+    font-size: clamp(1.8rem, 1.4rem + 1.2vw, 2.4rem);
+    letter-spacing: -0.04em;
+    line-height: 1;
+    color: var(--flux-volt-ink);
+  }
+
+  .flux-facts__label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    color: var(--flux-muted);
+    font-size: 0.82rem;
+  }
+
+  .flux-facts__label :global(svg) {
+    width: 0.95rem;
+    height: 0.95rem;
+  }
+
+  .flux-facts__inc {
+    margin: 0;
+  }
+
+  .flux-facts ul {
+    display: grid;
+    gap: 0.6rem;
+    margin: -0.4rem 0 0.4rem;
+    padding: 0;
+    list-style: none;
+  }
+
+  .flux-facts li {
+    display: grid;
+    grid-template-columns: 1.1rem 1fr;
+    gap: 0.6rem;
+    font-size: 0.92rem;
+  }
+
+  .flux-facts li :global(svg) {
+    width: 1.1rem;
+    height: 1.1rem;
+    margin-top: 0.15rem;
+    color: var(--flux-volt-ink);
+  }
+
+  .flux-facts .flux-btn {
+    justify-self: start;
+  }
+
+  .flux-facts__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 1.5rem;
+  }
+</style>

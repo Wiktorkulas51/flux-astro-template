@@ -1,0 +1,26 @@
+{
+  "headline": "Zapytanie o wycenę",
+  "lead": "Wystarczy krótki opis prac albo zdjęcie. Odpiszemy w ciągu jednego dnia roboczego, a przy przecieku tego samego dnia.",
+  "form": {
+    "name": { "label": "Imię i nazwisko", "placeholder": "Anna Kowalska" },
+    "phone": { "label": "Telefon", "placeholder": "+48 600 000 000" },
+    "email": { "label": "E-mail", "placeholder": "anna@poczta.pl" },
+    "district": {
+      "label": "Dzielnica",
+      "placeholder": "Wybierz dzielnicę",
+      "options": ["Stare Miasto", "Śródmieście", "Krzyki", "Fabryczna", "Psie Pole", "Okolice Wrocławia"]
+    },
+    "workType": {
+      "label": "Rodzaj prac",
+      "placeholder": "Wybierz rodzaj prac",
+      "options": ["Łazienka", "Kocioł", "Piony", "Armatura", "Udrażnianie", "Ogrzewanie podłogowe", "Inne"]
+    },
+    "message": { "label": "Wiadomość", "placeholder": "Co się dzieje, od kiedy i czego Państwo oczekują" },
+    "photo": { "label": "Zdjęcie usterki", "hint": "JPG lub PNG, do 10 MB" },
+    "consentNote": "Wysłanie formularza oznacza zgodę na kontakt w sprawie zapytania oraz potwierdzenie zapoznania się z polityką prywatności.",
+    "privacyLabel": "Polityka prywatności",
+    "privacyHref": "/privacy-policy/",
+    "submitLabel": "Wyślij prośbę o wycenę",
+    "demoNote": "Formularz nie wysyła jeszcze wiadomości, więc prosimy o telefon."
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "about": "Flux has been fixing pipes, drains and boilers in Wrocław since 2011. The crew knows the blocks, tenements and houses of this city.",
+  "contactTitle": "Contact",
+  "copyrightText": "All rights reserved.",
+  "attribution": {
+    "label": "Built by WebScale",
+    "href": "https://webscale.pl/",
+    "prefix": "Created by",
+    "linkLabel": "WebScale"
+  },
+  "aria": {
+    "quickNav": "Quick links and documents",
+    "legalDocs": "Legal documents"
+  },
+  "columns": [
+    {
+      "title": "Services",
+      "links": [
+        { "label": "Emergency plumbing", "href": "/services/emergency-plumbing/" },
+        { "label": "Bathroom plumbing", "href": "/services/bathroom-plumbing/" },
+        { "label": "Boilers and heating", "href": "/services/boilers-heating/" }
+      ]
+    },
+    {
+      "title": "Company",
+      "links": [
+        { "label": "About", "href": "/about/" },
+        { "label": "Work", "href": "/work/" },
+        { "label": "Contact", "href": "/contact/" }
+      ]
+    },
+    {
+      "title": "Legal",
+      "links": [
+        { "label": "Privacy Policy", "href": "/privacy-policy/" },
+        { "label": "Terms of Service", "href": "/terms/" },
+        { "label": "Cookies", "href": "/cookies/" }
+      ]
+    }
+  ],
+  "legal": [
+    { "label": "Privacy Policy", "href": "/privacy-policy/" },
+    { "label": "Terms of Service", "href": "/terms/" },
+    { "label": "Cookies", "href": "/cookies/" }
+  ],
+  "newsletter": {
+    "title": "Plumbing tips",
+    "description": "A short note once a season about pipes, boilers and what to check before winter.",
+    "placeholder": "Your email address",
+    "consent": "I agree to the privacy policy."
+  },
+  "promo": {
+    "tagline": "Planned work",
+    "title": "Planning a bathroom or a boiler?",
+    "description": "Send a few photos and a short description. We reply with a price range within one working day.",
+    "ctaLabel": "Request a quote",
+    "ctaHref": "/contact/",
+    "imageSrc": "/images/demo/service-bathroom.webp",
+    "imageAlt": "Finished bathroom in a Wrocław flat"
+  }
+}

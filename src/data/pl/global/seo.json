@@ -1,0 +1,12 @@
+{
+  "defaultTitle": "Flux Hydraulika | Hydraulika i pogotowie we Wrocławiu",
+  "defaultDescription": "Hydraulika i pogotowie hydrauliczne we Wrocławiu. Ekipa na dyżurze całą dobę, prace planowane z jasną ceną i gwarancja 24 miesiące.",
+  "defaultOgImage": "/og-flux.webp",
+  "index": false,
+  "follow": false,
+  "analytics": {
+    "googleAnalyticsId": "",
+    "googleTagManagerId": "",
+    "clarityId": ""
+  }
+}

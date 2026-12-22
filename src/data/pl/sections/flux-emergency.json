@@ -1,0 +1,29 @@
+{
+  "headline": "Pogotowie: czas dojazdu według dzielnicy",
+  "lead": "Czasy są szacunkowe, liczone od bazy przy ulicy Krakowskiej od chwili potwierdzenia zgłoszenia.",
+  "unitLabel": "min",
+  "districts": [
+    { "id": "stare-miasto", "name": "Stare Miasto", "minutes": 25 },
+    { "id": "srodmiescie", "name": "Śródmieście", "minutes": 30 },
+    { "id": "krzyki", "name": "Krzyki", "minutes": 35 },
+    { "id": "fabryczna", "name": "Fabryczna", "minutes": 45 },
+    { "id": "psie-pole", "name": "Psie Pole", "minutes": 50 },
+    { "id": "okolice", "name": "Okolice (Siechnice, Kobierzyce, Długołęka)", "minutes": 60 }
+  ],
+  "steps": [
+    {
+      "title": "Zakręcić główny zawór",
+      "text": "Proszę znaleźć zawór, przy którym woda wchodzi do mieszkania lub domu, i go zamknąć. W bloku można zakręcić zawór pionu, jeśli wiadomo, gdzie jest."
+    },
+    {
+      "title": "Odciąć prąd w zalanym pomieszczeniu",
+      "text": "Proszę wyłączyć obwód łazienki albo kuchni w rozdzielni. Nie dotykać gniazdek ani urządzeń, gdy stoi się w wodzie."
+    },
+    {
+      "title": "Zrobić zdjęcia i zabezpieczyć rzeczy",
+      "text": "Proszę sfotografować szkody i odsunąć meble, dywany oraz sprzęt elektroniczny od wody. Zdjęcia pomogą w rozmowie z ubezpieczycielem i przyspieszą diagnozę."
+    }
+  ],
+  "ctaLabel": "Zadzwoń na pogotowie",
+  "phone": "+48 71 300 24 24"
+}

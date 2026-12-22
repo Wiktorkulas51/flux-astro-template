@@ -1,0 +1,452 @@
+---
+// Pas awarii: mapa dzielnic Wrocławia z czasem dojazdu i trzy kroki przed przyjazdem.
+// Mapa odpowiada na pierwsze pytanie osoby z awarią („kiedy będziecie?”),
+// a lista dzielnic pod mapą jest jej dostępną wersją (klawiatura, czytnik ekranu, telefon).
+import { getContent } from '@data';
+import { getLocale } from '@/i18n/config';
+import { noOrphans } from '@/utils/typography';
+import FluxIcon from './FluxIcon.astro';
+
+const locale = getLocale(Astro);
+const { fluxEmergency: data } = getContent(locale);
+const tel = data.phone.replace(/[^\d+]/g, '');
+const stepIcons = ['valve', 'plug', 'camera'] as const;
+
+// Uproszczone granice pięciu dawnych dzielnic; Odra płynie z południowego wschodu na północny zachód.
+const shapes: Record<string, { d: string; label: [number, number] }> = {
+  'stare-miasto': { d: 'M300 225 L360 212 L392 246 L372 288 L314 292 L288 260 Z', label: [340, 256] },
+  srodmiescie: { d: 'M360 212 L352 168 L402 136 L472 156 L504 214 L472 262 L392 246 Z', label: [432, 204] },
+  'psie-pole': {
+    d: 'M300 225 L268 160 L300 92 L382 52 L484 42 L572 82 L604 152 L584 292 L472 262 L504 214 L472 156 L402 136 L352 168 L360 212 Z',
+    label: [452, 102],
+  },
+  krzyki: {
+    d: 'M314 292 L372 288 L392 246 L472 262 L584 292 L544 382 L452 452 L350 462 L290 412 L270 330 Z',
+    label: [440, 366],
+  },
+  fabryczna: {
+    d: 'M300 225 L288 260 L314 292 L270 330 L290 412 L220 432 L120 402 L58 322 L50 222 L100 150 L190 118 L268 160 Z',
+    label: [172, 290],
+  },
+};
+
+const minutes = data.districts.map((district) => district.minutes);
+const fastest = Math.min(...minutes);
+const slowest = Math.max(...minutes);
+const level = (value: number) => (slowest === fastest ? 0 : (value - fastest) / (slowest - fastest));
+const initial = data.districts[0];
+const shortName = (name: string) => name.split(' (')[0];
+---
+
+<section id="awaria" class="flux-emergency flux-section" aria-labelledby="flux-emergency-title">
+  <div class="flux-wrap flux-emergency__grid">
+    <div class="flux-emergency__intro">
+      <h2 id="flux-emergency-title" class="flux-h2">{noOrphans(data.headline)}</h2>
+      <p class="flux-lead">{noOrphans(data.lead)}</p>
+    </div>
+
+    <div class="flux-map" data-flux-map>
+      <div class="flux-map__readout" aria-live="polite">
+        <span class="flux-map__place" data-map-place>{shortName(initial.name)}</span>
+        <span class="flux-map__time">
+          <strong class="flux-num" data-map-minutes>{initial.minutes}</strong>
+          <span>{data.unitLabel}</span>
+        </span>
+      </div>
+
+      <svg class="flux-map__svg" viewBox="0 0 640 520" role="img" aria-label={data.headline}>
+        <ellipse
+          class="flux-map__area flux-map__area--ring"
+          cx="330"
+          cy="262"
+          rx="312"
+          ry="250"
+          data-district="okolice"
+          style={`--level:${level(data.districts.find((d) => d.id === 'okolice')?.minutes ?? slowest)}`}
+        />
+        {data.districts
+          .filter((district) => shapes[district.id])
+          .map((district) => (
+            <path class="flux-map__area" d={shapes[district.id].d} data-district={district.id} style={`--level:${level(district.minutes)}`} />
+          ))}
+        <path
+          class="flux-map__river"
+          d="M640 332 C580 302 522 272 472 262 C432 254 404 242 382 228 C352 210 324 214 300 222 C272 200 252 176 230 160 C180 126 100 112 0 122"
+        />
+        <circle class="flux-map__depot" cx="356" cy="300" r="7" />
+        {data.districts
+          .filter((district) => shapes[district.id])
+          .map((district) => (
+            <text class="flux-map__label" x={shapes[district.id].label[0]} y={shapes[district.id].label[1]} data-label={district.id}>
+              {district.name}
+            </text>
+          ))}
+      </svg>
+
+      <ul class="flux-map__list">
+        {data.districts.map((district, index) => (
+          <li>
+            <button
+              type="button"
+              class="flux-map__row"
+              data-district-btn={district.id}
+              data-name={shortName(district.name)}
+              data-minutes={district.minutes}
+              aria-pressed={index === 0 ? 'true' : 'false'}
+            >
+              <span class="flux-map__row-name">{district.name}</span>
+              <span class="flux-map__row-bar" style={`--level:${level(district.minutes)}`} aria-hidden="true"></span>
+              <span class="flux-map__row-min flux-num">{district.minutes} {data.unitLabel}</span>
+            </button>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <div class="flux-emergency__steps">
+      <ol class="flux-steps">
+        {data.steps.map((step, index) => (
+          <li class="flux-steps__item">
+            <span class="flux-steps__icon"><FluxIcon name={stepIcons[index % stepIcons.length]} /></span>
+            <div>
+              <h3 class="flux-steps__title">{noOrphans(step.title)}</h3>
+              <p>{noOrphans(step.text)}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+      <a class="flux-btn" href={`tel:${tel}`}>
+        <span><span class="flux-wide-only">{data.ctaLabel}, </span><span class="flux-num">{data.phone}</span></span>
+        <span class="flux-btn__dot"><FluxIcon name="phone" /></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<script>
+  // Mapa i lista to jeden stan: wybór w jednym miejscu podświetla drugi i zmienia odczyt.
+  const initMaps = () => {
+    document.querySelectorAll<HTMLElement>('[data-flux-map]').forEach((map) => {
+      if (map.dataset.ready) return;
+      map.dataset.ready = 'true';
+      const place = map.querySelector<HTMLElement>('[data-map-place]');
+      const mins = map.querySelector<HTMLElement>('[data-map-minutes]');
+      const buttons = Array.from(map.querySelectorAll<HTMLButtonElement>('[data-district-btn]'));
+
+      const select = (id: string) => {
+        const button = buttons.find((item) => item.dataset.districtBtn === id);
+        if (!button) return;
+        buttons.forEach((item) => item.setAttribute('aria-pressed', String(item === button)));
+        map.querySelectorAll<SVGElement>('[data-district]').forEach((area) => {
+          area.classList.toggle('is-active', area.dataset.district === id);
+        });
+        map.querySelectorAll<SVGElement>('[data-label]').forEach((label) => {
+          label.classList.toggle('is-active', label.dataset.label === id);
+        });
+        if (place) place.textContent = button.dataset.name ?? '';
+        if (mins) mins.textContent = button.dataset.minutes ?? '';
+      };
+
+      buttons.forEach((button) => {
+        button.addEventListener('click', () => select(button.dataset.districtBtn ?? ''));
+      });
+      map.querySelectorAll<SVGElement>('[data-district]').forEach((area) => {
+        area.addEventListener('click', () => select(area.dataset.district ?? ''));
+        area.addEventListener('mouseenter', () => select(area.dataset.district ?? ''));
+      });
+
+      const first = buttons[0]?.dataset.districtBtn;
+      if (first) select(first);
+    });
+  };
+
+  initMaps();
+  document.addEventListener('astro:after-swap', initMaps);
+</script>
+
+<style>
+  .flux-emergency {
+    position: relative;
+    z-index: 1;
+    padding-top: clamp(4rem, 2rem + 8vw, 10rem);
+  }
+
+  .flux-emergency__grid {
+    display: grid;
+    gap: 2.5rem;
+    grid-template-areas:
+      'intro'
+      'map'
+      'steps';
+  }
+
+  .flux-emergency__intro {
+    grid-area: intro;
+    display: grid;
+    gap: 1.1rem;
+    max-width: 34rem;
+  }
+
+  /* Mapa */
+  .flux-map {
+    grid-area: map;
+    position: relative;
+    display: grid;
+    gap: 1rem;
+    padding: clamp(1rem, 0.6rem + 1.5vw, 1.75rem);
+    border-radius: var(--flux-r-lg);
+    background: var(--flux-paper);
+    box-shadow: var(--flux-shadow);
+  }
+
+  .flux-map__readout {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.25rem 0.35rem 0;
+  }
+
+  .flux-map__place {
+    font-size: 1.05rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+
+  .flux-map__time {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.35rem;
+    color: var(--flux-volt-ink);
+    font-weight: 600;
+  }
+
+  .flux-map__time strong {
+    font-size: clamp(2.4rem, 1.8rem + 2vw, 3.4rem);
+    font-weight: 600;
+    letter-spacing: -0.05em;
+    line-height: 1;
+  }
+
+  .flux-map__svg {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  .flux-map__area {
+    fill: color-mix(in srgb, var(--flux-volt) calc(62% - var(--level) * 48%), var(--flux-paper));
+    stroke: var(--flux-paper);
+    stroke-width: 3;
+    stroke-linejoin: round;
+    cursor: pointer;
+    transition: fill 0.35s var(--flux-ease);
+  }
+
+  .flux-map__area--ring {
+    fill: color-mix(in srgb, var(--flux-volt) 7%, var(--flux-paper));
+    stroke: color-mix(in srgb, var(--flux-volt) 35%, var(--flux-paper));
+    stroke-width: 1.5;
+    stroke-dasharray: 6 7;
+  }
+
+  .flux-map__area:hover {
+    fill: color-mix(in srgb, var(--flux-volt) 80%, var(--flux-paper));
+  }
+
+  .flux-map__area.is-active {
+    fill: var(--flux-ink);
+  }
+
+  .flux-map__area--ring.is-active {
+    fill: color-mix(in srgb, var(--flux-volt) 18%, var(--flux-paper));
+    stroke: var(--flux-volt);
+  }
+
+  .flux-map__river {
+    fill: none;
+    stroke: var(--flux-paper);
+    stroke-width: 9;
+    stroke-linecap: round;
+    opacity: 0.85;
+    pointer-events: none;
+  }
+
+  .flux-map__depot {
+    fill: var(--flux-paper);
+    stroke: var(--flux-ink);
+    stroke-width: 3;
+    pointer-events: none;
+  }
+
+  .flux-map__label {
+    fill: var(--flux-ink);
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    text-anchor: middle;
+    pointer-events: none;
+    transition: fill 0.3s var(--flux-ease);
+  }
+
+  .flux-map__label[data-label='stare-miasto'] {
+    font-size: 12px;
+  }
+
+  .flux-map__label.is-active {
+    fill: #fff;
+  }
+
+  .flux-map__list {
+    display: grid;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--flux-line);
+  }
+
+  .flux-map__row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 4.5rem auto;
+    align-items: center;
+    gap: 1rem;
+    width: 100%;
+    padding: 0.7rem 0.35rem;
+    border: 0;
+    border-bottom: 1px solid var(--flux-line);
+    background: none;
+    color: var(--flux-text);
+    font: inherit;
+    font-size: 0.9rem;
+    text-align: left;
+    cursor: pointer;
+    transition: background-color 0.3s var(--flux-ease);
+  }
+
+  .flux-map__row:hover {
+    background: var(--flux-mist);
+  }
+
+  .flux-map__row[aria-pressed='true'] {
+    font-weight: 600;
+  }
+
+  .flux-map__row-bar {
+    height: 6px;
+    border-radius: 99px;
+    background: linear-gradient(var(--flux-volt), var(--flux-volt)) 0 0 / calc(40% + var(--level) * 60%) 100% no-repeat, var(--flux-volt-soft);
+  }
+
+  .flux-map__row[aria-pressed='true'] .flux-map__row-bar {
+    background-color: var(--flux-line);
+    background-image: linear-gradient(var(--flux-ink), var(--flux-ink));
+  }
+
+  .flux-map__row-min {
+    min-width: 4rem;
+    text-align: right;
+    color: var(--flux-muted);
+  }
+
+  .flux-map__row[aria-pressed='true'] .flux-map__row-min {
+    color: var(--flux-text);
+  }
+
+  /* Kroki przed przyjazdem: ścieżka z łącznikiem zamiast numerów. */
+  .flux-emergency__steps {
+    grid-area: steps;
+    display: grid;
+    gap: 2rem;
+    align-content: start;
+  }
+
+  .flux-steps {
+    position: relative;
+    display: grid;
+    gap: 1.75rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .flux-steps::before {
+    content: '';
+    position: absolute;
+    left: 1.5rem;
+    top: 1.5rem;
+    bottom: 1.5rem;
+    width: 2px;
+    border-radius: 2px;
+    background: linear-gradient(var(--flux-volt), color-mix(in srgb, var(--flux-volt) 20%, transparent));
+  }
+
+  .flux-steps__item {
+    position: relative;
+    display: grid;
+    grid-template-columns: 3rem 1fr;
+    gap: 1.1rem;
+  }
+
+  .flux-steps__icon {
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    border-radius: 50%;
+    background: var(--flux-paper);
+    color: var(--flux-volt-ink);
+    box-shadow: 0 0 0 6px var(--flux-mist), var(--flux-shadow);
+  }
+
+  .flux-steps__icon :global(svg) {
+    width: 1.3rem;
+    height: 1.3rem;
+  }
+
+  .flux-steps__title {
+    margin: 0.55rem 0 0.35rem;
+    font-size: 1.1rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+
+  .flux-steps p {
+    margin: 0;
+    color: var(--flux-muted);
+    font-size: 0.95rem;
+    max-width: 38ch;
+  }
+
+  .flux-emergency__steps .flux-btn {
+    justify-self: start;
+    white-space: normal;
+  }
+
+  /* Na wąskim ekranie nazwa i minuty mają pierwszeństwo przed paskiem. */
+  @media (max-width: 29.99rem) {
+    .flux-map__row {
+      grid-template-columns: minmax(0, 1fr) auto;
+    }
+
+    .flux-map__row-bar {
+      display: none;
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .flux-emergency__grid {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+      column-gap: clamp(3rem, 1rem + 5vw, 6rem);
+      row-gap: 3rem;
+      grid-template-areas:
+        'intro map'
+        'steps map';
+      align-items: start;
+    }
+
+    .flux-map {
+      position: sticky;
+      top: 6rem;
+    }
+  }
+</style>

@@ -1,0 +1,182 @@
+---
+// Cennik orientacyjny jako czytelna tabela: osoba porównuje pozycje wzrokiem w pionie,
+// więc ceny stoją w jednej kolumnie, wyrównane do prawej, cyframi o stałej szerokości.
+import { getContent } from '@data';
+import { getLocale } from '@/i18n/config';
+import { useTranslations } from '@/i18n/ui';
+import { noOrphans } from '@/utils/typography';
+
+const locale = getLocale(Astro);
+const t = useTranslations(locale);
+const { fluxPricing: data } = getContent(locale);
+const money = new Intl.NumberFormat(locale === 'pl' ? 'pl-PL' : 'en-GB');
+const heads = locale === 'pl'
+  ? { service: 'Usługa', unit: 'Jednostka', time: 'Czas', price: 'Cena od' }
+  : { service: 'Service', unit: 'Unit', time: 'Time', price: 'Price from' };
+---
+
+<section id="cennik" class="flux-pricing flux-section" aria-labelledby="flux-pricing-title">
+  <div class="flux-wrap">
+    <div class="flux-pricing__head">
+      <h2 id="flux-pricing-title" class="flux-h2">{noOrphans(data.headline)}</h2>
+      <p class="flux-lead">{noOrphans(data.lead)}</p>
+    </div>
+
+    <div class="flux-pricing__panel">
+      <table class="flux-table">
+        <thead>
+          <tr>
+            <th scope="col">{heads.service}</th>
+            <th scope="col">{heads.unit}</th>
+            <th scope="col">{heads.time}</th>
+            <th scope="col" class="flux-table__price">{heads.price}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {data.rows.map((row) => (
+            <tr>
+              <th scope="row">{row.service}</th>
+              <td data-label={heads.unit}>{row.unit}</td>
+              <td data-label={heads.time}>{row.time}</td>
+              <td class="flux-table__price flux-num">
+                <small>{t('flux.from')}</small> {money.format(row.priceFrom)}&nbsp;zł
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <p class="flux-pricing__note">{data.note}</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .flux-pricing__head {
+    display: grid;
+    gap: 1.1rem;
+    margin-bottom: clamp(2rem, 1.5rem + 2vw, 3rem);
+  }
+
+  .flux-pricing__panel {
+    padding: clamp(0.5rem, 0.2rem + 1vw, 1rem) clamp(1rem, 0.5rem + 2vw, 2.25rem) clamp(1.25rem, 1rem + 1vw, 1.75rem);
+    border-radius: var(--flux-r-lg);
+    background: var(--flux-paper);
+    box-shadow: var(--flux-shadow);
+  }
+
+  .flux-table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  .flux-table thead {
+    display: none;
+  }
+
+  .flux-table tr {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0.2rem 1rem;
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--flux-line);
+  }
+
+  .flux-table th,
+  .flux-table td {
+    padding: 0;
+    text-align: left;
+    font-weight: 400;
+  }
+
+  .flux-table tbody th {
+    grid-column: 1;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+
+  .flux-table td {
+    grid-column: 1;
+    color: var(--flux-muted);
+    font-size: 0.9rem;
+  }
+
+  .flux-table td.flux-table__price {
+    grid-column: 2;
+    grid-row: 1 / span 3;
+    align-self: center;
+    color: var(--flux-text);
+    font-size: 1.15rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    text-align: right;
+    white-space: nowrap;
+  }
+
+  .flux-table__price small {
+    color: var(--flux-muted);
+    font-size: 0.8rem;
+    font-weight: 500;
+  }
+
+  .flux-pricing__note {
+    margin: 1.25rem 0 0;
+    color: var(--flux-muted);
+    font-size: 0.875rem;
+    max-width: 70ch;
+  }
+
+  @media (min-width: 48rem) {
+    .flux-table thead {
+      display: table-header-group;
+    }
+
+    .flux-table tr {
+      display: table-row;
+      padding: 0;
+    }
+
+    .flux-table th,
+    .flux-table td {
+      padding: 1.05rem 1rem 1.05rem 0;
+      vertical-align: middle;
+    }
+
+    .flux-table thead th {
+      padding-top: 1rem;
+      padding-bottom: 0.9rem;
+      color: var(--flux-muted);
+      font-size: 0.82rem;
+      font-weight: 500;
+    }
+
+    .flux-table td {
+      font-size: 0.95rem;
+    }
+
+    .flux-table .flux-table__price {
+      padding-right: 0;
+      text-align: right;
+    }
+
+    /* Na desktopie kolumna ma nagłówek „Cena od”, więc „od” w komórce byłoby powtórzeniem. */
+    .flux-table__price small {
+      display: none;
+    }
+
+    .flux-table tbody tr {
+      transition: background-color 0.3s var(--flux-ease);
+    }
+
+    .flux-table tbody tr:hover {
+      background: var(--flux-mist);
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .flux-pricing__head {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      align-items: end;
+      column-gap: 4rem;
+    }
+  }
+</style>

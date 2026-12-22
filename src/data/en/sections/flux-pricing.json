@@ -1,0 +1,16 @@
+{
+  "headline": "Indicative prices: where we start",
+  "lead": "The numbers below are where a job starts. You see the final price after the inspection, before any work begins.",
+  "note": "Prices are indicative and cover labour. The final price is set after an on-site inspection. Travel for emergency calls is charged separately.",
+  "rows": [
+    { "service": "Drain clearing, manual or spiral", "unit": "per visit", "priceFrom": 280, "time": "1 to 2 hours" },
+    { "service": "Drain clearing with camera inspection", "unit": "per visit", "priceFrom": 420, "time": "2 to 3 hours" },
+    { "service": "Tap or mixer replacement", "unit": "per fitting", "priceFrom": 240, "time": "1 hour" },
+    { "service": "Toilet fitting, wall-hung or standard", "unit": "per fitting", "priceFrom": 390, "time": "2 hours" },
+    { "service": "Annual boiler service", "unit": "per boiler", "priceFrom": 340, "time": "1 to 2 hours" },
+    { "service": "Boiler replacement, labour and commissioning", "unit": "per boiler", "priceFrom": 1800, "time": "1 to 2 days" },
+    { "service": "Riser replacement, labour", "unit": "per flat", "priceFrom": 2400, "time": "1 to 2 days" },
+    { "service": "Bathroom from bare pipes, labour", "unit": "per bathroom", "priceFrom": 4800, "time": "5 to 10 days" },
+    { "service": "Underfloor heating, labour", "unit": "per square metre", "priceFrom": 220, "time": "3 to 5 days" }
+  ]
+}

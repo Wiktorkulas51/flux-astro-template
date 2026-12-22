@@ -1,0 +1,229 @@
+---
+// Stopka Flux na granacie. Na stronie głównej łączy się z sekcją kontaktu w jedną płaszczyznę,
+// na podstronach zaczyna się zaokrągloną krawędzią, żeby nie wyglądała na doklejony pasek.
+import { getContent } from '@data';
+import { getLocale } from '@/i18n/config';
+import { useTranslations } from '@/i18n/ui';
+import FluxLogo from './FluxLogo.astro';
+import FluxIcon from './FluxIcon.astro';
+
+interface Props {
+  /** joined: kontynuacja granatowej sekcji nad stopką, bez własnej krawędzi. */
+  variant?: 'joined' | 'standalone';
+}
+
+const { variant = 'standalone' } = Astro.props;
+const locale = getLocale(Astro);
+const t = useTranslations(locale);
+const { footer, company } = getContent(locale);
+const tel = company.phone.replace(/[^\d+]/g, '');
+const year = new Date().getFullYear();
+const linkColumns = footer.columns.filter((column) => column.links.some((link) => !footer.legal.some((legal) => legal.href === link.href)));
+---
+
+<footer class:list={['flux-footer', 'flux-dark', `flux-footer--${variant}`]}>
+  {variant === 'standalone' && <div class="flux-glow" aria-hidden="true"></div>}
+  <div class="flux-wrap flux-footer__inner">
+    <div class="flux-footer__brand">
+      <FluxLogo tone="light" />
+      <p>{footer.about}</p>
+      {variant === 'standalone' && (
+      <a class="flux-footer__phone" href={`tel:${tel}`}>
+        <span class="flux-status">
+          <span>{t('flux.emergencyLine')}</span>
+        </span>
+        <strong class="flux-num">{company.phone}</strong>
+      </a>
+      )}
+    </div>
+
+    <div class="flux-footer__cols">
+      {linkColumns.map((column) => (
+        <nav aria-label={column.title}>
+          <h2>{column.title}</h2>
+          <ul>
+            {column.links.map((link) => (
+              <li><a href={link.href}>{link.label}</a></li>
+            ))}
+          </ul>
+        </nav>
+      ))}
+      {variant === 'standalone' && (
+      <div>
+        <h2>{footer.contactTitle}</h2>
+        <ul class="flux-footer__contact">
+          <li><FluxIcon name="pin" /><span>{company.address}, {company.zipCode} {company.city}</span></li>
+          <li><FluxIcon name="mail" /><a href={`mailto:${company.email}`}>{company.email}</a></li>
+          <li><FluxIcon name="clock" /><span>{company.hours}</span></li>
+        </ul>
+      </div>
+      )}
+    </div>
+
+    <div class="flux-footer__bottom">
+      <p>© {year} {company.fullName}. {footer.copyrightText}</p>
+      <nav aria-label={footer.aria.legalDocs}>
+        <ul>
+          {footer.legal.map((link) => (
+            <li><a href={link.href}>{link.label}</a></li>
+          ))}
+        </ul>
+      </nav>
+      <p class="flux-footer__credit">
+        {footer.attribution.prefix} <a href={footer.attribution.href} rel="noopener">{footer.attribution.linkLabel}</a>
+      </p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .flux-footer {
+    position: relative;
+    overflow: hidden;
+    padding-bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px));
+  }
+
+  .flux-footer--standalone {
+    margin-top: clamp(3rem, 2rem + 4vw, 6rem);
+    border-radius: var(--flux-r-lg) var(--flux-r-lg) 0 0;
+    padding-top: clamp(3.5rem, 2.5rem + 4vw, 6rem);
+  }
+
+  .flux-footer--joined {
+    padding-top: clamp(3rem, 2rem + 3vw, 5rem);
+  }
+
+  .flux-footer__inner {
+    position: relative;
+    display: grid;
+    gap: 3rem;
+  }
+
+  .flux-footer--joined .flux-footer__inner {
+    padding-top: clamp(3rem, 2rem + 3vw, 4.5rem);
+    border-top: 1px solid var(--flux-ink-line);
+  }
+
+  .flux-footer__brand p {
+    max-width: 22rem;
+    margin: 1.25rem 0 1.75rem;
+    color: var(--flux-muted-dark);
+    font-size: 0.95rem;
+  }
+
+  .flux-footer .flux-footer__phone {
+    display: inline-grid;
+    gap: 0.35rem;
+    color: var(--flux-on-dark);
+    text-decoration: none;
+  }
+
+  .flux-footer__phone strong {
+    font-size: clamp(1.75rem, 1.3rem + 1.6vw, 2.5rem);
+    font-weight: 600;
+    letter-spacing: -0.04em;
+    line-height: 1.05;
+    background: linear-gradient(currentColor, currentColor) 0 100% / 0 2px no-repeat;
+    transition: background-size 0.5s var(--flux-ease);
+  }
+
+  .flux-footer__phone:hover strong {
+    background-size: 100% 2px;
+  }
+
+  .flux-footer__cols {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2.25rem 1.5rem;
+  }
+
+  .flux-footer__cols h2 {
+    margin: 0 0 1rem;
+    color: var(--flux-on-dark);
+    font-size: 0.95rem;
+    font-weight: 600;
+  }
+
+  .flux-footer__cols ul {
+    display: grid;
+    gap: 0.6rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .flux-footer a {
+    color: var(--flux-muted-dark);
+    text-decoration: none;
+    transition: color 0.3s var(--flux-ease);
+  }
+
+  .flux-footer a:hover {
+    color: var(--flux-on-dark);
+  }
+
+  .flux-footer__cols li {
+    font-size: 0.92rem;
+  }
+
+  .flux-footer__contact li {
+    display: grid;
+    grid-template-columns: 1.1rem 1fr;
+    gap: 0.65rem;
+    align-items: start;
+    color: var(--flux-muted-dark);
+  }
+
+  .flux-footer__contact :global(svg) {
+    width: 1.1rem;
+    height: 1.1rem;
+    margin-top: 0.2rem;
+    color: var(--flux-volt-hover);
+  }
+
+  .flux-footer__bottom {
+    display: grid;
+    gap: 1rem;
+    padding-top: 1.75rem;
+    border-top: 1px solid var(--flux-ink-line);
+    color: var(--flux-muted-dark);
+    font-size: 0.82rem;
+  }
+
+  .flux-footer__bottom p {
+    margin: 0;
+  }
+
+  .flux-footer__bottom ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.25rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  @media (min-width: 48rem) {
+    .flux-footer {
+      padding-bottom: 2rem;
+    }
+
+    .flux-footer__cols {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .flux-footer__inner {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
+      column-gap: 4rem;
+    }
+
+    .flux-footer__bottom {
+      grid-column: 1 / -1;
+      grid-template-columns: 1fr auto auto;
+      align-items: center;
+      gap: 2rem;
+    }
+  }
+</style>

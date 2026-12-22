@@ -1,0 +1,134 @@
+---
+// Kontakt na granacie, przedłużony stopką: drugi raz światło z góry, numer i formularz wyceny obok siebie.
+import { getContent } from '@data';
+import { getLocale } from '@/i18n/config';
+import { useTranslations } from '@/i18n/ui';
+import { noOrphans } from '@/utils/typography';
+import FluxIcon from './FluxIcon.astro';
+import FluxForm from './FluxForm.astro';
+
+const locale = getLocale(Astro);
+const t = useTranslations(locale);
+const { fluxContact: data, company } = getContent(locale);
+const tel = company.phone.replace(/[^\d+]/g, '');
+---
+
+<section id="kontakt" class="flux-contact flux-dark" aria-labelledby="flux-contact-title">
+  <div class="flux-glow" aria-hidden="true"></div>
+  <div class="flux-wrap flux-contact__grid">
+    <div class="flux-contact__info">
+      <h2 id="flux-contact-title" class="flux-h2">{noOrphans(data.headline)}</h2>
+      <p class="flux-lead">{noOrphans(data.lead)}</p>
+
+      <a class="flux-contact__phone" href={`tel:${tel}`}>
+        <span class="flux-status">
+          <span>{t('flux.emergencyLine')}</span>
+        </span>
+        <strong class="flux-num">{company.phone}</strong>
+      </a>
+
+      <dl class="flux-contact__facts">
+        <div>
+          <dt><FluxIcon name="clock" />{t('flux.hours')}</dt>
+          <dd>{company.hours}</dd>
+        </div>
+        <div>
+          <dt><FluxIcon name="pin" />{t('flux.address')}</dt>
+          <dd>{company.address}, {company.zipCode} {company.city}</dd>
+        </div>
+        <div>
+          <dt><FluxIcon name="mail" />E-mail</dt>
+          <dd><a href={`mailto:${company.email}`}>{company.email}</a></dd>
+        </div>
+      </dl>
+    </div>
+
+    <FluxForm />
+  </div>
+</section>
+
+<style>
+  .flux-contact {
+    position: relative;
+    margin-top: clamp(3rem, 2rem + 4vw, 6rem);
+    padding-top: clamp(4rem, 3rem + 4vw, 7rem);
+    border-radius: var(--flux-r-lg) var(--flux-r-lg) 0 0;
+  }
+
+  .flux-contact .flux-glow {
+    border-radius: inherit;
+  }
+
+  .flux-contact__grid {
+    position: relative;
+    display: grid;
+    gap: 3rem;
+  }
+
+  .flux-contact__info {
+    display: grid;
+    gap: 1.25rem;
+    align-content: start;
+  }
+
+  .flux-contact__phone {
+    display: grid;
+    gap: 0.5rem;
+    justify-items: start;
+    margin-top: 1rem;
+    color: var(--flux-on-dark);
+    text-decoration: none;
+  }
+
+  .flux-contact__phone strong {
+    font-size: clamp(2.2rem, 1.5rem + 2.6vw, 3.6rem);
+    font-weight: 600;
+    letter-spacing: -0.05em;
+    line-height: 1;
+    background: linear-gradient(var(--flux-volt), var(--flux-volt)) 0 100% / 0 3px no-repeat;
+    padding-bottom: 0.15em;
+    transition: background-size 0.5s var(--flux-ease);
+  }
+
+  .flux-contact__phone:hover strong {
+    background-size: 100% 3px;
+  }
+
+  .flux-contact__facts {
+    display: grid;
+    gap: 1.1rem;
+    margin: 1rem 0 0;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--flux-ink-line);
+  }
+
+  .flux-contact__facts dt {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--flux-muted-dark);
+    font-size: 0.82rem;
+  }
+
+  .flux-contact__facts dt :global(svg) {
+    width: 1rem;
+    height: 1rem;
+    color: #8fb8ff;
+  }
+
+  .flux-contact__facts dd {
+    margin: 0.25rem 0 0;
+    font-size: 0.97rem;
+  }
+
+  .flux-contact__facts a {
+    color: inherit;
+  }
+
+  @media (min-width: 64rem) {
+    .flux-contact__grid {
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.2fr);
+      gap: clamp(3rem, 1rem + 5vw, 6rem);
+    }
+  }
+</style>

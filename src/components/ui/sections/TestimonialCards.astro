@@ -1,0 +1,37 @@
+---
+// Why: opinie jako karty z oceną; średnia z Google obok nagłówka odpowiada na pytanie „czy inni są zadowoleni”.
+import Heading from '@components/ui/atoms/Heading.astro';
+import Text from '@components/ui/atoms/Text.astro';
+import RatingStars from '@components/ui/atoms/RatingStars.astro';
+import Container from '@components/ui/layout/Container.astro';
+import Section from '@components/ui/layout/Section.astro';
+import { getContent } from '@data';
+import { getLocale } from '@/i18n/config';
+const { testimonials } = getContent(getLocale(Astro));
+---
+
+<Section>
+  <Container>
+    <div class="testimonial-cards__head">
+      <Heading level={2} variant="section-title">{testimonials.title}</Heading>
+      <p class="testimonial-cards__rating">
+        <strong>{testimonials.rating.score}</strong>
+        <span><RatingStars /> {testimonials.rating.label}</span>
+      </p>
+    </div>
+    <ul class="testimonial-cards__list">
+      {testimonials.items.map((item) => (
+        <li class="testimonial-cards__card">
+          <RatingStars />
+          <blockquote>
+            <Text variant="body" class="testimonial-cards__quote">{item.quote}</Text>
+          </blockquote>
+          <p class="testimonial-cards__author"><strong>{item.author}</strong><span>{item.role}</span></p>
+        </li>
+      ))}
+    </ul>
+  </Container>
+</Section>
+
+<style is:global>
+</style>

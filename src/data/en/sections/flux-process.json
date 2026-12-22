@@ -1,0 +1,30 @@
+{
+  "headline": "How we work in your home",
+  "lead": "Four stages, from the first inspection to a signed handover report.",
+  "items": [
+    {
+      "title": "Diagnosis and quote on site",
+      "caption": "We find the cause and give you a written quote before any work begins.",
+      "image": "/images/demo/process-diagnosis.webp",
+      "imageAlt": "Plumber checking a pipe under a kitchen sink with a flashlight"
+    },
+    {
+      "title": "Protecting your home",
+      "caption": "We cover floors and furniture and seal off the work area, so dust and water stay in one place.",
+      "image": "/images/demo/process-protect.webp",
+      "imageAlt": "Floor covered with film and cardboard in a flat under renovation"
+    },
+    {
+      "title": "Pressure test before anything is closed",
+      "caption": "Every new line is tested under pressure before tiles or screed cover it.",
+      "image": "/images/demo/process-pressure-test.webp",
+      "imageAlt": "Pressure gauge on a new installation"
+    },
+    {
+      "title": "Clean-up and handover protocol",
+      "caption": "We remove the debris, leave the place clean and sign a handover protocol with the warranty terms.",
+      "image": "/images/demo/process-cleanup.webp",
+      "imageAlt": "Clean bathroom after plumbing work with a signed protocol on the table"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "title": "Plumbing that brings water back under control.",
+  "description": "Flux Plumbing fixes and fits pipes, drains, boilers and heating in Wrocław. Call us for an emergency, or request a quote for planned work.",
+  "primaryCta": {
+    "label": "Request a quote",
+    "href": "/contact/"
+  },
+  "secondaryCta": {
+    "label": "See our work",
+    "href": "/work/"
+  },
+  "rating": {
+    "score": "4.9",
+    "label": "average from 120 reviews"
+  },
+  "image": {
+    "alt": "Flux plumber at work in a Wrocław flat",
+    "placeholder": "Crew photo at work, 4:5."
+  },
+  "imageNote": "Crew on call 24/7"
+}

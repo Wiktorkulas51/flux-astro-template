@@ -1,0 +1,57 @@
+{
+  "seo": {
+    "title": "Boiler replacement and underfloor heating in Wrocław",
+    "description": "Condensing boiler replacement, annual boiler service and underfloor heating in Wrocław. Each heating loop is tested before the screed goes in."
+  },
+  "label": "Boilers and heating",
+  "heroImage": {
+    "alt": "Gas boiler in a Wrocław house boiler room",
+    "note": "Boiler replacement in 1 to 2 days"
+  },
+  "tagline": "Services, boilers and heating",
+  "title": "A new boiler or underfloor heating, tested before the cold comes.",
+  "lead": "We fit condensing boilers, service the ones you already have and lay underfloor heating with each loop tested before the screed.",
+  "facts": {
+    "duration": "Boiler replacement in 1 to 2 days, underfloor heating in 3 to 5 days",
+    "priceFrom": 1800,
+    "includes": [
+      "Condensing boiler fitting with a new flue",
+      "Gas tightness test and commissioning with a protocol",
+      "Annual service for boilers already in the house",
+      "Underfloor heating layout, manifold and controls",
+      "Pressure test of every loop before the screed"
+    ]
+  },
+  "sections": [
+    {
+      "heading": "Replacing a boiler",
+      "body": "We check the gas line, the flue and the heating circuit, then fit the new boiler and set it up for your home. You get the commissioning protocol and the manufacturer's warranty papers at the end of the job."
+    },
+    {
+      "heading": "Underfloor heating",
+      "body": "We agree the room layout, lay the pipes on insulation and test each loop before the screed goes in. Pricing is per square metre of heated floor, so the quote shows the area you are paying for."
+    },
+    {
+      "heading": "Service and reminders",
+      "body": "An annual service checks the burner, the safety valves and the flue. We send a reminder before the next season, so the boiler is checked before the cold comes."
+    }
+  ],
+  "faq": [
+    {
+      "q": "How long does a boiler replacement take?",
+      "a": "Usually one to two days, depending on the flue and the gas line. We agree the date during the quote visit."
+    },
+    {
+      "q": "Do you service boilers of other brands?",
+      "a": "Yes. We service most common boilers, and we tell you before the visit if a part is not available in our van."
+    },
+    {
+      "q": "Can underfloor heating be added to an existing floor?",
+      "a": "In many houses yes, but the floor build-up and the height of the room decide it. We check this during the inspection and give you the options in writing."
+    }
+  ],
+  "cta": {
+    "label": "Request a quote",
+    "href": "/contact/"
+  }
+}

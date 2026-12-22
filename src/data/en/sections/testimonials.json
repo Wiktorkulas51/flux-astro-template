@@ -1,0 +1,24 @@
+{
+  "title": "What clients say after the job.",
+  "rating": {
+    "score": "4.9",
+    "label": "average from 120 reviews"
+  },
+  "items": [
+    {
+      "quote": "The crew stopped the leak in under an hour and showed me exactly what had failed.",
+      "author": "Anna K.",
+      "role": "Bathroom from bare pipes, Nadodrze"
+    },
+    {
+      "quote": "The quote was clear, and the price on the invoice was the same.",
+      "author": "Marek S.",
+      "role": "Boiler replacement, Psie Pole"
+    },
+    {
+      "quote": "They covered the floors every day and left the flat clean.",
+      "author": "Teresa W.",
+      "role": "Riser replacement, Krzyki"
+    }
+  ]
+}

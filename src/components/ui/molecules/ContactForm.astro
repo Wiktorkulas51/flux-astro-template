@@ -1,0 +1,219 @@
+---
+// Why: formularz czyta pola i komunikaty z form-messages.json, więc wdrożenie zmienia treść bez
+// dotykania znaczników. Wybór usługi to dostępny Select ze Starwind (klawiatura, ARIA, ukryte pole
+// formularza), ostylowany pod system szablonu, bo natywnej listy opcji nie da się ostylować.
+import Heading from '@components/ui/atoms/Heading.astro';
+import Text from '@components/ui/atoms/Text.astro';
+import Button from '@components/ui/atoms/Button.astro';
+import Input from '@components/ui/atoms/Input.astro';
+import Textarea from '@components/ui/atoms/Textarea.astro';
+import Label from '@components/ui/atoms/Label.astro';
+import { Select, SelectTrigger, SelectContent, SelectItem } from '@components/starwind/select';
+import { getContent } from '@data';
+import { getLocale } from '@/i18n/config';
+import { formatInternalLink } from '@utils/url';
+const { formMessages, services } = getContent(getLocale(Astro));
+
+const m = formMessages;
+const inputFields = m.defaultFields.filter((field) => field.type !== 'textarea');
+const textareaFields = m.defaultFields.filter((field) => field.type === 'textarea');
+const serviceField = m.serviceField;
+const serviceOptions = serviceField
+  ? [...services.items.map((item) => item.title), serviceField.otherOption]
+  : [];
+const fieldId = (name: string) => `contact-${name}`;
+---
+
+<form
+  class="contact-form"
+  method="post"
+  action={m.endpoint || undefined}
+  data-contact-form
+  data-endpoint={m.endpoint ?? ''}
+  data-msg-sending={m.submittingLabel}
+  data-msg-success={m.successMessage}
+  data-msg-error={m.errorMessage}
+  data-msg-network={m.networkError}
+  data-msg-demo={m.demoMessage ?? m.successMessage}
+>
+  <div class="contact-form__head">
+    <Heading level={2} variant="feature-title">{m.heading}</Heading>
+    {m.intro && <Text variant="body" class="contact-form__intro">{m.intro}</Text>}
+  </div>
+
+  <div class="contact-form__grid">
+    {inputFields.map((field) => (
+      <div class="contact-form__field">
+        <Label for={fieldId(field.name)}>{field.label}{field.required && <span class="contact-form__required" aria-hidden="true"> *</span>}</Label>
+        <Input
+          type={field.type as 'text' | 'email' | 'tel'}
+          id={fieldId(field.name)}
+          name={field.name}
+          placeholder={field.placeholder}
+          required={field.required}
+          autocomplete={field.autoComplete}
+        />
+      </div>
+    ))}
+
+    {serviceField && (
+      <div class="contact-form__field">
+        <span class="ui-form-label" id={`${fieldId(serviceField.name)}-label`}>{serviceField.label}</span>
+        <Select name={serviceField.name} class="contact-select">
+          <SelectTrigger
+            class="contact-select__trigger"
+            placeholder={serviceField.placeholder}
+            aria-labelledby={`${fieldId(serviceField.name)}-label`}
+          />
+          <SelectContent class="contact-select__content" alignItemWithTrigger={false} sideOffset={8}>
+            {serviceOptions.map((option) => (
+              <SelectItem value={option} class="contact-select__item">{option}</SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
+      </div>
+    )}
+
+    {textareaFields.map((field) => (
+      <div class="contact-form__field contact-form__field--wide">
+        <Label for={fieldId(field.name)}>{field.label}{field.required && <span class="contact-form__required" aria-hidden="true"> *</span>}</Label>
+        <Textarea id={fieldId(field.name)} name={field.name} placeholder={field.placeholder} rows={field.rows ?? 5} required={field.required} />
+      </div>
+    ))}
+  </div>
+
+  <label class="contact-form__consent">
+    <input type="checkbox" name="consent" required class="contact-form__checkbox" />
+    <svg class="contact-form__check" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7" /></svg>
+    <span>{m.rodoConsent} <a href={formatInternalLink(m.privacyHref)}>{m.privacyLinkLabel}</a>.</span>
+  </label>
+
+  <div class="contact-form__footer">
+    <Button type="submit" variant="primary" size="lg" data-contact-submit>{m.submitLabel}</Button>
+    <p class="contact-form__status" role="status" aria-live="polite" data-contact-status></p>
+  </div>
+</form>
+
+<script>
+  // Dlaczego: przy pustym endpoint formularz działa w trybie demo i mówi wprost, że nic nie wysłał,
+  // zamiast udawać sukces. Z endpointem wysyła FormData przez fetch i pokazuje wynik bez przeładowania.
+  document.addEventListener('submit', async (event) => {
+    const form = (event.target as HTMLElement).closest<HTMLFormElement>('[data-contact-form]');
+    if (!form) return;
+    event.preventDefault();
+    if (!form.reportValidity()) return;
+
+    const status = form.querySelector<HTMLElement>('[data-contact-status]');
+    const submit = form.querySelector<HTMLButtonElement>('[data-contact-submit]');
+    const setStatus = (text: string, tone: 'info' | 'success' | 'error') => {
+      if (!status) return;
+      status.textContent = text;
+      status.dataset.tone = tone;
+    };
+
+    const endpoint = form.dataset.endpoint;
+    if (!endpoint) {
+      setStatus(form.dataset.msgDemo ?? '', 'info');
+      return;
+    }
+
+    submit?.setAttribute('disabled', '');
+    setStatus(form.dataset.msgSending ?? '', 'info');
+    try {
+      const response = await fetch(endpoint, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
+      if (!response.ok) throw new Error(String(response.status));
+      form.reset();
+      setStatus(form.dataset.msgSuccess ?? '', 'success');
+    } catch (error) {
+      setStatus((error instanceof TypeError ? form.dataset.msgNetwork : form.dataset.msgError) ?? '', 'error');
+    } finally {
+      submit?.removeAttribute('disabled');
+    }
+  });
+</script>
+
+<style is:global>
+  /* Keep the portal popup on Flux tokens so it stays styled outside the form subtree. */
+  .contact-form .contact-select__trigger {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    width: 100%;
+    min-height: 3.5rem;
+    padding: 0.875rem 1.125rem;
+    border: 1px solid var(--flux-line);
+    border-radius: var(--flux-r-sm);
+    background: var(--flux-paper);
+    color: var(--flux-ink);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition: border-color 180ms var(--flux-ease), box-shadow 180ms var(--flux-ease);
+  }
+
+  .contact-form .contact-select__trigger:hover,
+  .contact-form .contact-select__trigger:focus-visible,
+  .contact-form .contact-select__trigger[aria-expanded='true'] {
+    border-color: var(--flux-volt);
+    outline: none;
+    box-shadow: 0 0 0 3px var(--flux-volt-soft);
+  }
+
+  .contact-form .contact-select__trigger [data-slot='select-icon'] {
+    display: grid;
+    place-items: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    border-radius: 50%;
+    color: var(--flux-volt-ink);
+    transition: transform 220ms var(--flux-ease);
+  }
+
+  .contact-form .contact-select__trigger[aria-expanded='true'] [data-slot='select-icon'] {
+    transform: rotate(180deg);
+  }
+
+  .contact-select__content {
+    padding: 0.375rem;
+    border: 1px solid var(--flux-line);
+    border-radius: var(--flux-r-sm);
+    background: var(--flux-paper);
+    color: var(--flux-ink);
+    box-shadow: var(--flux-shadow);
+  }
+
+  .contact-select__content [data-slot='select-list'] { padding: 0; }
+
+  .contact-select__item.contact-select__item {
+    min-height: 2.875rem;
+    padding: 0.625rem 2.5rem 0.625rem 0.875rem;
+    border: 0;
+    border-radius: 0.5rem;
+    color: var(--flux-ink);
+    font-size: 0.9375rem;
+    cursor: pointer;
+  }
+
+  .contact-select__item.contact-select__item[data-highlighted] {
+    background: var(--flux-volt-soft);
+  }
+
+  .contact-select__item.contact-select__item[data-selected],
+  .contact-select__item.contact-select__item[aria-selected='true'] {
+    color: var(--flux-volt-ink);
+    font-weight: 650;
+  }
+
+  .contact-select__item [data-slot='select-item-indicator'] {
+    right: 0.875rem;
+    color: var(--flux-volt-ink);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .contact-form .contact-select__trigger,
+    .contact-form .contact-select__trigger [data-slot='select-icon'] {
+      transition: none;
+    }
+  }
+</style>

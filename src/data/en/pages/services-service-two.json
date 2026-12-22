@@ -1,0 +1,57 @@
+{
+  "seo": {
+    "title": "Bathroom plumbing in Wrocław, from bare pipes to handover",
+    "description": "A bathroom from bare pipes in Wrocław: water and drain lines, electrics, fittings and sanitaryware, with one contractor and a handover protocol."
+  },
+  "label": "Bathroom plumbing",
+  "heroImage": {
+    "alt": "Finished bathroom in a Wrocław flat",
+    "note": "From bare pipes to the handover"
+  },
+  "tagline": "Services, bathroom plumbing",
+  "title": "A new bathroom, from the bare pipes to the last fitting.",
+  "lead": "We run the water, drain and electrics for the shower, then fit the sanitaryware. One contractor keeps to one schedule, and you get a handover protocol at the end.",
+  "facts": {
+    "duration": "Usually 5 to 10 days",
+    "priceFrom": 4800,
+    "includes": [
+      "Water and drain lines, with a pressure test before tiling",
+      "Electrics for the shower, bath and fans, with a protocol",
+      "Fitting of the sanitaryware, taps and the shower set",
+      "Protection of the building and cleaning after each day",
+      "Written handover protocol with the 24 month warranty"
+    ]
+  },
+  "sections": [
+    {
+      "heading": "What is included",
+      "body": "The bathroom from bare pipes covers the water and drain lines, the wall and floor preparation for the tiler, and the final fitting. Anything outside the agreed scope is quoted in writing before we do it."
+    },
+    {
+      "heading": "How the work is scheduled",
+      "body": "We agree the order with the tiler and the electrician before the work starts. A pressure test runs before tiles or screed cover any pipe, and the schedule shows the day each stage is finished."
+    },
+    {
+      "heading": "What you need to prepare",
+      "body": "Clear the room, move the furniture out, and tell us where the old pipes run if you know. We bring the protection for the floors and remove the debris at the end of each day."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Can you work in a block of flats?",
+      "a": "Yes. In a block we agree the working hours with the building manager and cover the shared parts of the staircase during the work."
+    },
+    {
+      "q": "Do I need to be at home during the work?",
+      "a": "You need to be reachable for the decisions, and to let us in on the days we work. You do not need to be present for the whole day."
+    },
+    {
+      "q": "Can I choose the fittings myself?",
+      "a": "Yes. Send us the model numbers before the work starts. We check that the fittings match the wall and the water pressure in your flat."
+    }
+  ],
+  "cta": {
+    "label": "Request a quote",
+    "href": "/contact/"
+  }
+}

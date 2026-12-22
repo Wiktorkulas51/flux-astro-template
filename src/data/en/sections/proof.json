@@ -1,0 +1,22 @@
+{
+  "title": "A local crew that answers the phone.",
+  "description": "Since 2011 we have worked in the blocks, tenements and houses of Wrocław. The same crew often comes back to the same addresses.",
+  "image": {
+    "alt": "Flux team standing by the van",
+    "placeholder": "Team photo by the van, 4:5."
+  },
+  "stats": [
+    {
+      "value": "2011",
+      "label": "year we started"
+    },
+    {
+      "value": "24/7",
+      "label": "emergency line"
+    },
+    {
+      "value": "60 min",
+      "label": "typical arrival in the city"
+    }
+  ]
+}

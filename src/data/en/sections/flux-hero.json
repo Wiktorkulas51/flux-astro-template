@@ -1,0 +1,29 @@
+{
+  "headline": "Water leaking? We come today.",
+  "lead": "Flux Plumbing in Wrocław: an emergency crew on call around the clock, and planned work booked for a date that suits you.",
+  "status": {
+    "label": "Available now",
+    "count": "3",
+    "countLabel": "crews free right now"
+  },
+  "image": {
+    "src": "/images/demo/hero-plumber.webp",
+    "alt": "Flux plumber in a navy uniform, looking to the side"
+  },
+  "tracks": {
+    "emergency": {
+      "title": "I have a leak now",
+      "text": "Call and tell us the district. We confirm the arrival time while you are still on the line.",
+      "phoneLabel": "Call the emergency line",
+      "phone": "+48 71 300 24 24",
+      "href": "#awaria"
+    },
+    "planned": {
+      "title": "I'm planning work",
+      "text": "Bathroom, boiler, risers or underfloor heating. We inspect, quote and agree on the dates.",
+      "ctaLabel": "See services",
+      "href": "#uslugi"
+    }
+  },
+  "badges": ["Arrival within 60 min", "24 month warranty", "4.9 on Google"]
+}

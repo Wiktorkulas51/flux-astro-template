@@ -1,0 +1,29 @@
+{
+  "headline": "Cieknie? Przyjeżdżamy dziś.",
+  "lead": "Flux Hydraulika we Wrocławiu: ekipa pogotowia na dyżurze całą dobę i prace planowane w terminie, który Państwu pasuje.",
+  "status": {
+    "label": "Dostępni teraz",
+    "count": "3",
+    "countLabel": "ekipy wolne w tej chwili"
+  },
+  "image": {
+    "src": "/images/demo/hero-plumber.webp",
+    "alt": "Hydraulik Flux w granatowym uniformie, patrzy w bok"
+  },
+  "tracks": {
+    "emergency": {
+      "title": "Mam awarię",
+      "text": "Proszę zadzwonić i podać dzielnicę. Potwierdzimy czas przyjazdu, zanim Państwo się rozłączą.",
+      "phoneLabel": "Zadzwoń na pogotowie",
+      "phone": "+48 71 300 24 24",
+      "href": "#awaria"
+    },
+    "planned": {
+      "title": "Planuję prace",
+      "text": "Łazienka, kocioł, piony albo ogrzewanie podłogowe. Oglądamy, wyceniamy i uzgadniamy terminy.",
+      "ctaLabel": "Zobacz usługi",
+      "href": "#uslugi"
+    }
+  },
+  "badges": ["Dojazd do 60 min", "Gwarancja 24 mies.", "4,9 w Google"]
+}

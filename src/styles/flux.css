@@ -1,0 +1,351 @@
+/* Flux: tokeny i wspólne klocki. Kolory marki tylko stąd, komponenty biorą zmienne. */
+
+:root {
+  --flux-ink: #0b1b2e;
+  --flux-ink-2: #11263f;
+  --flux-ink-3: #183352;
+  --flux-ink-line: rgb(150 182 222 / 0.16);
+  --flux-volt: #2e7bf6;
+  --flux-volt-hover: #4b8eff;
+  --flux-volt-ink: #1b5bd2;
+  --flux-volt-soft: #e2ecfd;
+  --flux-volt-glow: rgb(46 123 246 / 0.55);
+  --flux-mist: #f4f7fb;
+  --flux-paper: #ffffff;
+  --flux-line: #dbe3ee;
+  --flux-text: #0b1b2e;
+  --flux-muted: #4c5e75;
+  --flux-on-dark: #f4f7fb;
+  --flux-muted-dark: #a3b6ce;
+
+  --flux-r-sm: 10px;
+  --flux-r: 16px;
+  --flux-r-lg: 28px;
+  --flux-shadow: 0 1px 2px rgb(11 27 46 / 0.06), 0 22px 44px -28px rgb(11 27 46 / 0.4);
+
+  --flux-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --flux-bar-h: 4.75rem;
+
+  --flux-fs-display: clamp(2.55rem, 1.35rem + 4.4vw, 5.35rem);
+  --flux-fs-h2: clamp(1.95rem, 1.3rem + 2.4vw, 3.35rem);
+  --flux-fs-h3: clamp(1.2rem, 1.05rem + 0.55vw, 1.5rem);
+  --flux-fs-lead: clamp(1.02rem, 0.96rem + 0.28vw, 1.2rem);
+  --flux-fs-small: 0.875rem;
+}
+
+/* Elementy wspólne z Fluxa (dokumenty prawne, baner cookies) dostają kolory Flux przez jego tokeny. */
+body.flux-page {
+  --color-brand-dark: var(--flux-ink);
+  --color-brand-primary: var(--flux-volt-ink);
+  --color-primary: var(--flux-ink);
+  --color-surface: var(--flux-paper);
+  --color-outline: #b9c6d6;
+  --color-outline-variant: var(--flux-line);
+  --color-on-primary: #fff;
+  --ui-text-on-light: var(--flux-text);
+  --ui-text-on-light-subtle: var(--flux-muted);
+  background: var(--flux-mist);
+  color: var(--flux-text);
+  font-family: "Sora Variable", ui-sans-serif, sans-serif;
+  font-size: 1rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+.flux-page ::selection {
+  background: var(--flux-volt);
+  color: #fff;
+}
+
+.flux-page :focus-visible {
+  outline: 2px solid var(--flux-volt-ink);
+  outline-offset: 3px;
+}
+
+.flux-dark :focus-visible,
+.flux-dark:focus-visible {
+  outline-color: #8fb8ff;
+}
+
+.flux-wrap {
+  width: 100%;
+  max-width: 84rem;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 0.6rem + 3vw, 3rem);
+}
+
+.flux-dark {
+  background: var(--flux-ink);
+  color: var(--flux-on-dark);
+}
+
+/* Typografia: jedna rodzina, charakter z wagi i ciasnego światła liter w dużych stopniach. */
+.flux-display,
+.flux-h2,
+.flux-h3 {
+  margin: 0;
+  font-weight: 600;
+  text-wrap: balance;
+}
+
+.flux-display {
+  font-size: var(--flux-fs-display);
+  line-height: 0.98;
+  letter-spacing: -0.045em;
+}
+
+.flux-h2 {
+  font-size: var(--flux-fs-h2);
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+}
+
+.flux-h3 {
+  font-size: var(--flux-fs-h3);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.flux-lead {
+  margin: 0;
+  font-size: var(--flux-fs-lead);
+  line-height: 1.6;
+  color: var(--flux-muted);
+  max-width: 36rem;
+  text-wrap: pretty;
+}
+
+.flux-dark .flux-lead {
+  color: var(--flux-muted-dark);
+}
+
+.flux-num {
+  font-variant-numeric: tabular-nums;
+}
+
+.flux-section {
+  padding-block: clamp(3.5rem, 2.5rem + 3.5vw, 6rem);
+}
+
+/* Nagłówek w wąskiej, przyklejonej kolumnie: mniejszy stopień, żeby nie łamał się na cztery linie. */
+.flux-h2--aside {
+  font-size: clamp(1.85rem, 1.35rem + 1.5vw, 2.6rem);
+}
+
+/* Przyciski: pigułka z okrągłą strzałką, jeden język hovera na całej stronie. */
+.flux-btn {
+  --btn-bg: var(--flux-volt);
+  --btn-fg: #fff;
+  --btn-dot-bg: rgb(255 255 255 / 0.18);
+  --btn-dot-fg: #fff;
+  --btn-border: transparent;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.85rem;
+  min-height: 3.25rem;
+  padding: 0.35rem 0.4rem 0.35rem 1.4rem;
+  border: 1px solid var(--btn-border);
+  border-radius: 999px;
+  background: var(--btn-bg);
+  color: var(--btn-fg);
+  font-weight: 600;
+  font-size: 0.97rem;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.35s var(--flux-ease), border-color 0.35s var(--flux-ease), color 0.35s var(--flux-ease);
+}
+
+.flux-btn__dot {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  flex: none;
+  border-radius: 50%;
+  background: var(--btn-dot-bg);
+  color: var(--btn-dot-fg);
+  transition: transform 0.45s var(--flux-ease), background-color 0.35s var(--flux-ease);
+}
+
+.flux-btn__dot svg {
+  width: 1.1rem;
+  height: 1.1rem;
+}
+
+.flux-btn:hover {
+  --btn-bg: var(--flux-volt-hover);
+}
+
+.flux-btn:hover .flux-btn__dot {
+  transform: translateX(3px);
+}
+
+.flux-btn--light {
+  --btn-bg: var(--flux-paper);
+  --btn-fg: var(--flux-ink);
+  --btn-dot-bg: var(--flux-ink);
+  --btn-dot-fg: #fff;
+}
+
+.flux-btn--light:hover {
+  --btn-bg: var(--flux-volt-soft);
+}
+
+.flux-btn--line {
+  --btn-bg: transparent;
+  --btn-fg: var(--flux-ink);
+  --btn-border: var(--flux-line);
+  --btn-dot-bg: var(--flux-ink);
+  --btn-dot-fg: #fff;
+}
+
+.flux-btn--line:hover {
+  --btn-bg: var(--flux-paper);
+  --btn-border: var(--flux-ink);
+}
+
+.flux-dark .flux-btn--line {
+  --btn-fg: var(--flux-on-dark);
+  --btn-border: var(--flux-ink-line);
+  --btn-dot-bg: var(--flux-paper);
+  --btn-dot-fg: var(--flux-ink);
+}
+
+.flux-dark .flux-btn--line:hover {
+  --btn-bg: var(--flux-ink-2);
+  --btn-border: rgb(150 182 222 / 0.4);
+}
+
+/* Link tekstowy ze strzałką: podkreślenie rośnie od lewej. */
+.flux-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--flux-volt-ink);
+  font-weight: 600;
+  text-decoration: none;
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1.5px no-repeat;
+  transition: background-size 0.45s var(--flux-ease);
+}
+
+.flux-link svg {
+  width: 1rem;
+  height: 1rem;
+  transition: transform 0.45s var(--flux-ease);
+}
+
+.flux-link:hover {
+  background-size: 100% 1.5px;
+}
+
+.flux-link:hover svg {
+  transform: translateX(3px);
+}
+
+/* Status dostępności: zielona kropka jest informacją o stanie ekip, nie ozdobą. */
+.flux-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: var(--flux-fs-small);
+  font-weight: 500;
+  color: var(--flux-on-dark);
+}
+
+/* Etykieta pływająca przy zdjęciu lub postaci. */
+.flux-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.5rem 1rem 0.5rem 0.5rem;
+  border-radius: 999px;
+  background: var(--flux-paper);
+  color: var(--flux-ink);
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  box-shadow: 0 18px 40px -18px rgb(3 10 20 / 0.6);
+}
+
+.flux-tag__icon {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background: var(--flux-volt-soft);
+  color: var(--flux-volt-ink);
+}
+
+.flux-tag__icon svg {
+  width: 1.05rem;
+  height: 1.05rem;
+}
+
+/* Siatka i reflektor: jedyny język dekoracji, używany na granatowych płaszczyznach. */
+.flux-glow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.flux-glow::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgb(150 182 222 / 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(150 182 222 / 0.07) 1px, transparent 1px);
+  background-size: 56px 56px;
+  background-position: center top;
+  mask-image: radial-gradient(ellipse 70% 75% at 60% 0%, #000 20%, transparent 75%);
+}
+
+.flux-glow::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -30%;
+  width: min(1100px, 120%);
+  aspect-ratio: 1.4;
+  transform: translateX(-35%);
+  background: radial-gradient(ellipse 50% 50% at 50% 40%, rgb(150 190 255 / 0.2), transparent 70%);
+}
+
+/* Dłuższa etykieta tylko tam, gdzie mieści się obok numeru w jednej linii. */
+.flux-wide-only {
+  display: none;
+}
+
+@media (min-width: 80rem) {
+  .flux-wide-only {
+    display: inline;
+  }
+}
+
+.flux-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flux-page *,
+  .flux-page *::before,
+  .flux-page *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+main p {
+  text-wrap: pretty;
+}

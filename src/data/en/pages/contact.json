@@ -1,0 +1,30 @@
+{
+  "seo": {
+    "title": "Contact Flux Plumbing for a quote or emergency call",
+    "description": "Send a quote request with a photo, or call the emergency line 24/7. We reply within one working day, and the same day for leaks, so you know what happens next."
+  },
+  "label": "Contact",
+  "heroImage": {
+    "alt": "Flux van parked by a block of flats in Wrocław"
+  },
+  "contactCard": {
+    "title": "Talk to us directly",
+    "phone": "Emergency line, 24/7",
+    "email": "Email",
+    "hours": "Planned work: Mon to Fri 7:00 to 18:00, Sat 8:00 to 14:00",
+    "address": "ul. Krakowska 52, 50-425 Wrocław"
+  },
+  "tagline": "Contact",
+  "title": "Describe the problem. A photo says the rest.",
+  "lead": "Send the quote request with a photo or call the emergency line. The crew confirms the arrival time before the call ends.",
+  "sections": [
+    {
+      "heading": "What to include",
+      "body": "The district, the type of work, a photo of the problem if you have one, and the date you would like the work done. For a leak, say which room is affected and whether the water is still running."
+    },
+    {
+      "heading": "What happens next",
+      "body": "For an emergency we confirm the arrival time by phone. For planned work we reply within one working day with a short call or a date for the site visit."
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "headline": "Planned work: how long it takes and what it costs",
+  "lead": "Six kinds of planned work. Each one starts with an inspection on site and a written quote.",
+  "ctaLabel": "Request a quote",
+  "ctaHref": "/contact/",
+  "items": [
+    {
+      "id": "bathroom",
+      "title": "Bathroom from bare pipes",
+      "text": "Water and drain lines, electrics for the shower and bath, and the final fitting. One contractor from the first pipe to the last tile.",
+      "duration": "5 to 10 days",
+      "priceFrom": 4800,
+      "image": "/images/demo/service-bathroom.webp",
+      "imageAlt": "Finished bathroom in a Wrocław flat",
+      "href": "/services/bathroom-plumbing/"
+    },
+    {
+      "id": "boiler",
+      "title": "Boiler replacement and service",
+      "text": "Condensing boiler fitting, flue, gas tightness test and commissioning. We also service the boilers already in your home.",
+      "duration": "1 to 2 days",
+      "priceFrom": 1800,
+      "image": "/images/demo/service-boiler.webp",
+      "imageAlt": "Gas boiler in a house boiler room",
+      "href": "/services/boilers-heating/"
+    },
+    {
+      "id": "riser",
+      "title": "Riser replacement in a block",
+      "text": "Old cast iron or steel risers replaced in a block of flats, with one plan agreed with the neighbours and the building manager. Priced per flat.",
+      "duration": "3 to 5 days",
+      "priceFrom": 2400,
+      "image": "/images/demo/service-riser.webp",
+      "imageAlt": "New riser pipe in a block staircase",
+      "href": "/services/bathroom-plumbing/"
+    },
+    {
+      "id": "fixtures",
+      "title": "Fixtures and sanitaryware",
+      "text": "Taps, toilets, basins and wall-hung fittings, mounted at the right height with new seals.",
+      "duration": "1 to 2 days",
+      "priceFrom": 390,
+      "image": "/images/demo/service-fixtures.webp",
+      "imageAlt": "Fitting a tap in a bathroom basin",
+      "href": "/services/bathroom-plumbing/"
+    },
+    {
+      "id": "drain",
+      "title": "Drain clearing and camera inspection",
+      "text": "Blockages cleared with a spiral or hydro-jet, then a camera check, so you know what caused the problem.",
+      "duration": "1 to 3 hours",
+      "priceFrom": 280,
+      "image": "/images/demo/service-drain.webp",
+      "imageAlt": "Inspection camera in a drain pipe",
+      "href": "/services/emergency-plumbing/"
+    },
+    {
+      "id": "underfloor",
+      "title": "Underfloor heating",
+      "text": "Pipe layout, installation before the screed, manifold and controls. We test every loop before the screed goes in. Priced per square metre of heated floor.",
+      "duration": "3 to 5 days",
+      "priceFrom": 220,
+      "image": "/images/demo/service-underfloor.webp",
+      "imageAlt": "Underfloor heating pipes laid on insulation",
+      "href": "/services/boilers-heating/"
+    }
+  ]
+}

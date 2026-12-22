@@ -1,0 +1,368 @@
+---
+// Hero Flux: dwa tory od pierwszego ekranu. Osoba z awarią dzwoni od razu z kafla,
+// osoba planująca prace przechodzi do usług. Postać hydraulika stoi w poświacie
+// i wychodzi poza dolną krawędź hero, na pas awarii.
+import { getContent } from '@data';
+import { getLocale } from '@/i18n/config';
+import { noOrphans } from '@/utils/typography';
+import FluxIcon from './FluxIcon.astro';
+
+interface Props {
+  variant?: 'a' | 'b' | 'c';
+}
+
+const { variant = 'a' } = Astro.props;
+const locale = getLocale(Astro);
+const { fluxHero: hero } = getContent(locale);
+const { emergency, planned } = hero.tracks;
+const tel = emergency.phone.replace(/[^\d+]/g, '');
+const tagIcons = ['clock', 'shield', 'star'] as const;
+---
+
+<section class:list={['flux-hero', 'flux-dark', `flux-hero--${variant}`]} aria-labelledby="flux-hero-title">
+  <div class="flux-glow" aria-hidden="true"></div>
+  <div class="flux-wrap flux-hero__grid">
+    <div class="flux-hero__copy">
+      <h1 id="flux-hero-title" class="flux-display">{noOrphans(hero.headline)}</h1>
+      <p class="flux-lead">{noOrphans(hero.lead)}</p>
+    </div>
+
+    <a class="flux-track flux-track--emergency" href={`tel:${tel}`}>
+      <span class="flux-track__head">
+        <span class="flux-track__icon"><FluxIcon name="drop" /></span>
+        <span class="flux-track__title">{emergency.title}</span>
+      </span>
+      <span class="flux-track__text">{emergency.text}</span>
+      <span class="flux-track__foot">
+        <span class="flux-track__phone">
+          <small>{emergency.phoneLabel}</small>
+          <strong class="flux-num">{emergency.phone}</strong>
+        </span>
+        <span class="flux-track__go"><FluxIcon name="phone" /></span>
+      </span>
+    </a>
+
+    <a class="flux-track flux-track--planned" href={planned.href}>
+      <span class="flux-track__head">
+        <span class="flux-track__icon"><FluxIcon name="wrench" /></span>
+        <span class="flux-track__title">{planned.title}</span>
+      </span>
+      <span class="flux-track__text">{planned.text}</span>
+      <span class="flux-track__foot">
+        <span class="flux-track__cta">{planned.ctaLabel}</span>
+        <span class="flux-track__go"><FluxIcon name="arrow" /></span>
+      </span>
+    </a>
+
+    <div class="flux-hero__figure">
+      <span class="flux-hero__halo" aria-hidden="true"></span>
+      <img src={hero.image.src} alt={hero.image.alt} width="1024" height="1536" fetchpriority="high" decoding="async" />
+      <ul class="flux-hero__tags" aria-label={hero.status.label}>
+        {hero.badges.map((badge, index) => (
+          <li class:list={['flux-tag', `flux-hero__tag--${index + 1}`]}>
+            <span class="flux-tag__icon"><FluxIcon name={tagIcons[index % tagIcons.length]} /></span>
+            <span>{badge}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .flux-hero {
+    position: relative;
+    z-index: 2;
+    border-radius: 0 0 var(--flux-r-lg) var(--flux-r-lg);
+    padding-top: clamp(1.5rem, 1rem + 2vw, 3rem);
+    padding-bottom: clamp(2rem, 1rem + 3vw, 3.5rem);
+  }
+
+  .flux-hero .flux-glow {
+    border-radius: inherit;
+  }
+
+  .flux-hero__grid {
+    position: relative;
+    display: grid;
+    gap: 1rem;
+    grid-template-areas:
+      'copy'
+      'emergency'
+      'planned'
+      'figure';
+  }
+
+  .flux-hero__copy {
+    grid-area: copy;
+    display: grid;
+    gap: 1.25rem;
+    align-content: start;
+    padding-bottom: 0.5rem;
+  }
+
+  .flux-hero__copy .flux-display {
+    max-width: 12ch;
+  }
+
+  /* Kafle torów: awaria pełnym kolorem marki, prace planowane spokojną powierzchnią. */
+  .flux-track {
+    position: relative;
+    display: grid;
+    gap: 0.75rem;
+    align-content: start;
+    padding: 1.35rem 1.35rem 1.25rem;
+    border-radius: var(--flux-r-lg);
+    text-decoration: none;
+    transition: background-color 0.4s var(--flux-ease), border-color 0.4s var(--flux-ease), transform 0.5s var(--flux-ease);
+  }
+
+  .flux-track--emergency {
+    grid-area: emergency;
+    background: var(--flux-volt);
+    color: #fff;
+    box-shadow: 0 30px 60px -30px var(--flux-volt-glow);
+  }
+
+  .flux-track--emergency:hover {
+    background: var(--flux-volt-hover);
+  }
+
+  .flux-track--planned {
+    grid-area: planned;
+    background: var(--flux-ink-2);
+    border: 1px solid var(--flux-ink-line);
+    color: var(--flux-on-dark);
+  }
+
+  .flux-track--planned:hover {
+    background: var(--flux-ink-3);
+    border-color: rgb(150 182 222 / 0.32);
+  }
+
+  .flux-track__head {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .flux-track__icon {
+    display: grid;
+    place-items: center;
+    width: 2.4rem;
+    height: 2.4rem;
+    flex: none;
+    border-radius: 50%;
+    background: rgb(255 255 255 / 0.16);
+  }
+
+  .flux-track--planned .flux-track__icon {
+    background: rgb(46 123 246 / 0.18);
+    color: #8fb8ff;
+  }
+
+  .flux-track__icon :global(svg) {
+    width: 1.2rem;
+    height: 1.2rem;
+  }
+
+  .flux-track__title {
+    font-size: 1.25rem;
+    font-weight: 600;
+    letter-spacing: -0.025em;
+  }
+
+  .flux-track__text {
+    font-size: 0.92rem;
+    line-height: 1.55;
+    opacity: 0.86;
+    max-width: 34ch;
+  }
+
+  .flux-track__foot {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 0.5rem;
+  }
+
+  .flux-track__phone small {
+    display: block;
+    font-size: 0.78rem;
+    opacity: 0.85;
+  }
+
+  .flux-track__phone strong {
+    display: block;
+    font-size: clamp(1.4rem, 1rem + 1vw, 1.9rem);
+    font-weight: 700;
+    white-space: nowrap;
+    letter-spacing: -0.035em;
+    line-height: 1.15;
+  }
+
+  .flux-track__cta {
+    font-weight: 600;
+  }
+
+  .flux-track__go {
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    flex: none;
+    border-radius: 50%;
+    background: #fff;
+    color: var(--flux-volt-ink);
+    transition: transform 0.5s var(--flux-ease);
+  }
+
+  .flux-track--planned .flux-track__go {
+    background: var(--flux-paper);
+    color: var(--flux-ink);
+  }
+
+  .flux-track__go :global(svg) {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+
+  .flux-track--emergency:hover .flux-track__go {
+    transform: rotate(-12deg);
+  }
+
+  .flux-track--planned:hover .flux-track__go {
+    transform: translateX(4px);
+  }
+
+  /* Postać: poświata za plecami, etykiety wokół. */
+  .flux-hero__figure {
+    grid-area: figure;
+    position: relative;
+    display: grid;
+    justify-items: center;
+    align-items: end;
+    min-height: 0;
+    margin-top: 1rem;
+    /* Zdjęcie kończy się na biodrach, więc staje równo na dolnej krawędzi hero. */
+    margin-bottom: calc(-1 * clamp(2rem, 1rem + 3vw, 3.5rem));
+  }
+
+  .flux-hero__halo {
+    position: absolute;
+    left: 50%;
+    bottom: 8%;
+    width: min(30rem, 95%);
+    aspect-ratio: 1;
+    transform: translateX(-50%);
+    border-radius: 50%;
+    background:
+      radial-gradient(circle at 50% 55%, rgb(46 123 246 / 0.75), rgb(46 123 246 / 0.22) 45%, transparent 70%);
+    filter: blur(6px);
+  }
+
+  .flux-hero__halo::after {
+    content: '';
+    position: absolute;
+    inset: 12%;
+    border: 1px solid rgb(143 184 255 / 0.28);
+    border-radius: 50%;
+  }
+
+  .flux-hero__figure img {
+    position: relative;
+    width: min(19rem, 72%);
+    height: auto;
+    aspect-ratio: 2 / 3;
+    object-fit: contain;
+    object-position: bottom;
+  }
+
+  .flux-hero__tags {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .flux-hero__tags li {
+    position: absolute;
+  }
+
+  .flux-hero__tag--1 {
+    left: 0;
+    top: 33%;
+  }
+
+  .flux-hero__tag--2 {
+    right: 0;
+    top: 52%;
+  }
+
+  .flux-hero__tag--3 {
+    left: 2%;
+    bottom: 14%;
+  }
+
+  @media (min-width: 40rem) {
+    .flux-hero__grid {
+      grid-template-columns: 1fr 1fr;
+      grid-template-areas:
+        'copy copy'
+        'emergency planned'
+        'figure figure';
+    }
+  }
+
+  /* A: tekst i kafle po lewej, postać po prawej wychodzi pod hero. */
+  @media (min-width: 64rem) {
+    .flux-hero--a .flux-hero__grid {
+      grid-template-columns: 1fr 1fr minmax(0, 0.95fr);
+      grid-template-rows: auto 1fr;
+      column-gap: 1rem;
+      row-gap: 2.25rem;
+      grid-template-areas:
+        'copy copy figure'
+        'emergency planned figure';
+    }
+
+    .flux-hero--a .flux-hero__copy {
+      padding-top: 3.5rem;
+    }
+
+    /* Lead nie może sięgać pod etykiety wokół postaci. */
+    .flux-hero--a .flux-lead {
+      max-width: 30rem;
+    }
+
+    .flux-hero--a .flux-hero__figure {
+      margin-bottom: calc(-1 * clamp(2rem, 1rem + 3vw, 3.5rem));
+      min-height: 0;
+    }
+
+    .flux-hero--a .flux-hero__figure img {
+      width: min(30rem, 100%);
+    }
+
+    .flux-hero--a .flux-hero__halo {
+      bottom: 18%;
+      width: 110%;
+    }
+
+    .flux-hero--a .flux-hero__tag--1 { left: -30%; top: 30%; }
+    .flux-hero--a .flux-hero__tag--2 { right: -4%; top: 46%; }
+    .flux-hero--a .flux-hero__tag--3 { left: auto; right: -2%; bottom: 30%; }
+
+    /* B: hasło na całą szerokość, pod nim kafle po obu stronach postaci. */
+
+    /* C: postać po lewej, treść i kafle po prawej. */
+  }
+
+  /* Między 1024 a 1280 px postać jest węższa, więc etykiety schodzą niżej, poza twarz. */
+  @media (min-width: 64rem) and (max-width: 79.99rem) {
+    .flux-hero--a .flux-hero__tag--2 { top: 60%; }
+    .flux-hero--a .flux-hero__tag--3 { bottom: 16%; }
+  }
+</style>

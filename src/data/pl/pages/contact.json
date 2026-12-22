@@ -1,0 +1,30 @@
+{
+  "seo": {
+    "title": "Kontakt z Flux Hydraulika",
+    "description": "Wyślij prośbę o wycenę ze zdjęciem albo zadzwoń na pogotowie. Odpowiadamy w ciągu jednego dnia roboczego, a przy przecieku tego samego dnia."
+  },
+  "label": "Kontakt",
+  "heroImage": {
+    "alt": "Bus Flux zaparkowany przy bloku we Wrocławiu"
+  },
+  "contactCard": {
+    "title": "Porozmawiajmy bezpośrednio",
+    "phone": "Pogotowie, całą dobę",
+    "email": "E-mail",
+    "hours": "Prace planowane: pn. do pt. 7:00 do 18:00, sob. 8:00 do 14:00",
+    "address": "ul. Krakowska 52, 50-425 Wrocław"
+  },
+  "tagline": "Kontakt",
+  "title": "Proszę opisać problem. Zdjęcie powie resztę.",
+  "lead": "Proszę wysłać prośbę o wycenę ze zdjęciem albo zadzwonić na pogotowie. Ekipa potwierdza czas przyjazdu, zanim zakończy się rozmowa.",
+  "sections": [
+    {
+      "heading": "Co warto podać",
+      "body": "Dzielnicę, rodzaj prac, zdjęcie usterki, jeśli je Państwo mają, i termin, w którym chcieliby Państwo wykonać prace. Przy przecieku proszę napisać, które pomieszczenie jest zalane i czy woda nadal leci."
+    },
+    {
+      "heading": "Co dalej",
+      "body": "W awarii potwierdzamy czas przyjazdu telefonicznie. Przy pracach planowanych odpowiadamy w ciągu jednego dnia roboczego krótką rozmową albo podajemy termin oględzin."
+    }
+  ]
+}

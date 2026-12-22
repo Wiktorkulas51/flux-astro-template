@@ -1,0 +1,68 @@
+{
+  "headline": "Prace planowane: ile to trwa i ile kosztuje",
+  "lead": "Sześć rodzajów prac planowanych. Każda zaczyna się od oględzin na miejscu i pisemnej wyceny.",
+  "ctaLabel": "Poproś o wycenę",
+  "ctaHref": "/contact/",
+  "items": [
+    {
+      "id": "bathroom",
+      "title": "Łazienka od surowej instalacji",
+      "text": "Instalacja wodna i kanalizacyjna, elektryka pod prysznic i wannę oraz końcowy montaż. Jeden wykonawca od pierwszej rury do ostatniej płytki.",
+      "duration": "5 do 10 dni",
+      "priceFrom": 4800,
+      "image": "/images/demo/service-bathroom.webp",
+      "imageAlt": "Wykończona łazienka w mieszkaniu we Wrocławiu",
+      "href": "/services/bathroom-plumbing/"
+    },
+    {
+      "id": "boiler",
+      "title": "Wymiana kotła i serwis",
+      "text": "Montaż kotła kondensacyjnego, komina, próba szczelności gazowej i uruchomienie. Serwisujemy też kotły, które już są w domu.",
+      "duration": "1 do 2 dni",
+      "priceFrom": 1800,
+      "image": "/images/demo/service-boiler.webp",
+      "imageAlt": "Kocioł gazowy w kotłowni domu jednorodzinnego",
+      "href": "/services/boilers-heating/"
+    },
+    {
+      "id": "riser",
+      "title": "Wymiana pionów w bloku",
+      "text": "Wymiana starych żeliwnych lub stalowych pionów w bloku mieszkalnym, z jednym harmonogramem uzgodnionym z sąsiadami i zarządcą. Cena za mieszkanie.",
+      "duration": "3 do 5 dni",
+      "priceFrom": 2400,
+      "image": "/images/demo/service-riser.webp",
+      "imageAlt": "Nowy pion instalacji w klatce schodowej bloku",
+      "href": "/services/bathroom-plumbing/"
+    },
+    {
+      "id": "fixtures",
+      "title": "Montaż armatury i białego montażu",
+      "text": "Baterie, miski ustępowe, umywalki i stelaże podtynkowe, zamontowane na właściwej wysokości z nowymi uszczelkami.",
+      "duration": "1 do 2 dni",
+      "priceFrom": 390,
+      "image": "/images/demo/service-fixtures.webp",
+      "imageAlt": "Montaż baterii nad umywalką w łazience",
+      "href": "/services/bathroom-plumbing/"
+    },
+    {
+      "id": "drain",
+      "title": "Udrażnianie i kamera inspekcyjna",
+      "text": "Usuwamy zatory spiralą albo hydrodynamicznie, a potem sprawdzamy kamerą, co je spowodowało.",
+      "duration": "1 do 3 godzin",
+      "priceFrom": 280,
+      "image": "/images/demo/service-drain.webp",
+      "imageAlt": "Kamera inspekcyjna w rurze kanalizacyjnej",
+      "href": "/services/emergency-plumbing/"
+    },
+    {
+      "id": "underfloor",
+      "title": "Ogrzewanie podłogowe",
+      "text": "Rozprowadzenie pętli, montaż przed wylewką, rozdzielacz i sterowanie. Każdą pętlę sprawdzamy przed wylaniem jastrychu. Cena za metr kwadratowy ogrzewanej podłogi.",
+      "duration": "3 do 5 dni",
+      "priceFrom": 220,
+      "image": "/images/demo/service-underfloor.webp",
+      "imageAlt": "Rury ogrzewania podłogowego ułożone na izolacji",
+      "href": "/services/boilers-heating/"
+    }
+  ]
+}

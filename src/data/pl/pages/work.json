@@ -1,0 +1,73 @@
+{
+  "seo": {
+    "title": "Realizacje Flux Hydraulika we Wrocławiu",
+    "description": "Sześć zakończonych prac z Wrocławia: łazienki, piony, kotły i ogrzewanie podłogowe, z dzielnicą, zakresem i czasem."
+  },
+  "label": "Realizacje",
+  "heroImage": {
+    "alt": "Wykończona łazienka w mieszkaniu we Wrocławiu"
+  },
+  "tagline": "Realizacje",
+  "title": "Sześć ostatnich prac z zakresem i czasem.",
+  "lead": "Każda praca zaczyna się od oględzin, a kończy protokołem odbioru. Zdjęcia pokazują gotowe prace w mieszkaniach i domach w całym mieście.",
+  "sections": [
+    {
+      "heading": "Jak dokumentujemy pracę",
+      "body": "Przed rozpoczęciem prac fotografujemy istniejącą instalację, a po odbiorze gotową pracę. Te same zdjęcia trafiają do protokołu gwarancyjnego, więc mogą Państwo pokazać je przyszłemu kupcowi albo ubezpieczycielowi."
+    }
+  ],
+  "projects": [
+    {
+      "title": "Łazienka w kamienicy",
+      "district": "Nadodrze",
+      "scope": "Wymiana pionu i rur łazienkowych, nowy odpływ, ściany przygotowane pod płytki",
+      "duration": "7 dni",
+      "image": "/images/demo/work-tenement-bathroom.webp",
+      "imageAlt": "Wykończona łazienka w kamienicy na Nadodrzu"
+    },
+    {
+      "title": "Wymiana kotła gazowego w domu",
+      "district": "Kobierzyce",
+      "scope": "Kocioł kondensacyjny, nowy komin i próba szczelności gazowej",
+      "duration": "1 dzień",
+      "image": "/images/demo/work-house-boiler.webp",
+      "imageAlt": "Nowy kocioł kondensacyjny z równo poprowadzonymi rurami w kotłowni domu"
+    },
+    {
+      "title": "Wymiana pionów w bloku z lat siedemdziesiątych",
+      "district": "Psie Pole",
+      "scope": "Osiem pionów wymienionych w pięciopiętrowym bloku, z powiadomieniem każdego mieszkania",
+      "duration": "5 dni",
+      "image": "/images/demo/work-block-riser.webp",
+      "imageAlt": "Zabudowany szacht z otwartą rewizją, nowymi zaworami i licznikami wody"
+    },
+    {
+      "title": "Armatura w mieszkaniu rodzinnym",
+      "district": "Krzyki",
+      "scope": "Baterie, miska ustępowa i umywalka zamontowane, uszczelki sprawdzone po uruchomieniu",
+      "duration": "2 dni",
+      "image": "/images/demo/work-family-fixtures.webp",
+      "imageAlt": "Nowa umywalka z baterią i szafką w jasnej łazience na Krzykach"
+    },
+    {
+      "title": "Zatkany odpływ po zalaniu",
+      "district": "Fabryczna",
+      "scope": "Udrożnienie hydrodynamiczne i kontrola kamerą na 40 metrach odpływu",
+      "duration": "1 dzień",
+      "image": "/images/demo/work-drain-camera.webp",
+      "imageAlt": "Kamera inspekcyjna w otwartej rewizji w piwnicy kamienicy, obraz rury na tablecie"
+    },
+    {
+      "title": "Ogrzewanie podłogowe w nowym domu",
+      "district": "Siechnice",
+      "scope": "Dziewięćdziesiąt metrów kwadratowych w trzech strefach, każda pętla sprawdzona przed wylewką",
+      "duration": "4 dni",
+      "image": "/images/demo/work-underfloor-house.webp",
+      "imageAlt": "Salon nowego domu po wylewce, rozdzielacz ogrzewania podłogowego przy ścianie"
+    }
+  ],
+  "cta": {
+    "label": "Poproś o wycenę",
+    "href": "/contact/"
+  }
+}

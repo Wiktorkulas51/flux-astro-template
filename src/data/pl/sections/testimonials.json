@@ -1,0 +1,24 @@
+{
+  "title": "Co mówią klienci po zleceniu.",
+  "rating": {
+    "score": "4,9",
+    "label": "średnia z 120 opinii"
+  },
+  "items": [
+    {
+      "quote": "Ekipa zatrzymała przeciek w mniej niż godzinę i pokazała, co się zepsuło.",
+      "author": "Anna K.",
+      "role": "Łazienka od surowej instalacji, Nadodrze"
+    },
+    {
+      "quote": "Wycena była jasna, a cena na fakturze taka sama.",
+      "author": "Marek S.",
+      "role": "Wymiana kotła, Psie Pole"
+    },
+    {
+      "quote": "Każdego dnia zabezpieczali podłogi, a po pracy zostawili porządek.",
+      "author": "Teresa W.",
+      "role": "Wymiana pionu, Krzyki"
+    }
+  ]
+}

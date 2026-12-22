@@ -1,0 +1,16 @@
+{
+  "headline": "Ceny orientacyjne: od czego zaczynamy",
+  "lead": "Poniższe kwoty to punkt wyjścia. Ostateczną cenę Państwo poznają po oględzinach, przed rozpoczęciem jakichkolwiek prac.",
+  "note": "Ceny są orientacyjne i obejmują robociznę. Ostateczna cena jest ustalana po oględzinach na miejscu. Dojazd na wezwanie w awarii jest liczony osobno.",
+  "rows": [
+    { "service": "Udrażnianie odpływu, ręcznie lub spiralą", "unit": "za wizytę", "priceFrom": 280, "time": "1 do 2 godzin" },
+    { "service": "Udrażnianie z kamerą inspekcyjną", "unit": "za wizytę", "priceFrom": 420, "time": "2 do 3 godzin" },
+    { "service": "Wymiana baterii lub mieszacza", "unit": "za sztukę", "priceFrom": 240, "time": "1 godzina" },
+    { "service": "Montaż miski ustępowej, podwieszanej lub stojącej", "unit": "za sztukę", "priceFrom": 390, "time": "2 godziny" },
+    { "service": "Roczny serwis kotła", "unit": "za kocioł", "priceFrom": 340, "time": "1 do 2 godzin" },
+    { "service": "Wymiana kotła, robocizna i uruchomienie", "unit": "za kocioł", "priceFrom": 1800, "time": "1 do 2 dni" },
+    { "service": "Wymiana pionu, robocizna", "unit": "za mieszkanie", "priceFrom": 2400, "time": "1 do 2 dni" },
+    { "service": "Łazienka od surowej instalacji, robocizna", "unit": "za łazienkę", "priceFrom": 4800, "time": "5 do 10 dni" },
+    { "service": "Ogrzewanie podłogowe, robocizna", "unit": "za metr kwadratowy", "priceFrom": 220, "time": "3 do 5 dni" }
+  ]
+}

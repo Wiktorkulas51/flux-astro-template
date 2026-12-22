@@ -1,0 +1,29 @@
+{
+  "headline": "Pytania, które Państwo zadają przed pierwszym telefonem",
+  "items": [
+    {
+      "q": "Ile kosztuje wezwanie w nocy?",
+      "a": "Opłata za wezwanie w awarii jest stała dla każdej dzielnicy i wynosi od 150 do 290 zł. Kwotę podajemy przy zgłoszeniu. Jeśli zlecenie zostanie złożone podczas tej samej wizyty, opłatę odliczamy od faktury."
+    },
+    {
+      "q": "Czy wystawiają Państwo fakturę VAT?",
+      "a": "Tak, zarówno osobom prywatnym, jak i firmom. Faktura przychodzi e-mailem w dniu zakończenia prac."
+    },
+    {
+      "q": "Jaką gwarancję Państwo dają?",
+      "a": "24 miesiące na robociznę i zamontowane części oraz gwarancję producenta na urządzenia, takie jak kotły i baterie. Warunki są zapisane w protokole odbioru."
+    },
+    {
+      "q": "Czy pracują Państwo w weekendy?",
+      "a": "Pogotowie działa całą dobę, także w weekendy i święta. Prace planowane wykonujemy od poniedziałku do piątku oraz w niektóre soboty, od 8:00 do 14:00."
+    },
+    {
+      "q": "Jak wygląda wycena ze zdjęcia?",
+      "a": "Proszę przesłać kilka zdjęć i krótki opis. Tego samego dnia podajemy widełki cenowe, a ostateczną cenę potwierdzamy po wizycie, bo na zdjęciu rzadko widać cały problem."
+    },
+    {
+      "q": "Co, jeśli woda dostanie się do mieszkania sąsiada?",
+      "a": "Proszę najpierw zadzwonić do nas. Dokumentujemy źródło przecieku zdjęciami i pisemnym raportem, którego zwykle potrzebują ubezpieczyciele obu stron. Ubezpieczenie OC w polisie mieszkaniowej często pokrywa szkody w mieszkaniu poniżej."
+    }
+  ]
+}

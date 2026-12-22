@@ -1,0 +1,316 @@
+---
+// Formularz wyceny Flux: zdjęcie usterki zamiast długiego opisu, bez checkboxa zgody
+// (informacja o zgodzie stoi nad przyciskiem). Waliduje lokalnie i nie wysyła danych.
+import { getContent } from '@data';
+import { getLocale } from '@/i18n/config';
+import FluxIcon from './FluxIcon.astro';
+
+const locale = getLocale(Astro);
+const { fluxContact } = getContent(locale);
+const { form } = fluxContact;
+const msg = locale === 'pl'
+  ? { required: 'Proszę uzupełnić to pole.', phone: 'Proszę podać numer telefonu, np. 600 000 000.', email: 'Proszę sprawdzić adres e-mail.', done: 'Dziękujemy.', chosen: 'Wybrany plik:' }
+  : { required: 'Fill in this field.', phone: 'Enter a phone number, e.g. 600 000 000.', email: 'Check the email address.', done: 'Thank you.', chosen: 'Selected file:' };
+---
+
+<form class="flux-form" id="wycena" novalidate data-flux-form data-msg={JSON.stringify(msg)}>
+  <div class="flux-form__row">
+    <label class="flux-field">
+      <span class="flux-field__label">{form.name.label}</span>
+      <input name="name" type="text" autocomplete="name" required placeholder={form.name.placeholder} />
+      <span class="flux-field__error" aria-live="polite"></span>
+    </label>
+    <label class="flux-field">
+      <span class="flux-field__label">{form.phone.label}</span>
+      <input name="phone" type="tel" autocomplete="tel" required pattern="[0-9 +()-]{9,}" placeholder={form.phone.placeholder} />
+      <span class="flux-field__error" aria-live="polite"></span>
+    </label>
+  </div>
+
+  <label class="flux-field">
+    <span class="flux-field__label">{form.email.label}</span>
+    <input name="email" type="email" autocomplete="email" placeholder={form.email.placeholder} />
+    <span class="flux-field__error" aria-live="polite"></span>
+  </label>
+
+  <div class="flux-form__row">
+    <label class="flux-field">
+      <span class="flux-field__label">{form.district.label}</span>
+      <select name="district">
+        <option value="">{form.district.placeholder}</option>
+        {form.district.options.map((option) => <option>{option}</option>)}
+      </select>
+    </label>
+    <label class="flux-field">
+      <span class="flux-field__label">{form.workType.label}</span>
+      <select name="workType">
+        <option value="">{form.workType.placeholder}</option>
+        {form.workType.options.map((option) => <option>{option}</option>)}
+      </select>
+    </label>
+  </div>
+
+  <label class="flux-field">
+    <span class="flux-field__label">{form.message.label}</span>
+    <textarea name="message" rows="4" required placeholder={form.message.placeholder}></textarea>
+    <span class="flux-field__error" aria-live="polite"></span>
+  </label>
+
+  <label class="flux-upload">
+    <input name="photo" type="file" accept="image/jpeg,image/png,image/webp" class="flux-sr" data-flux-file />
+    <span class="flux-upload__icon"><FluxIcon name="camera" /></span>
+    <span class="flux-upload__text">
+      <strong>{form.photo.label}</strong>
+      <small data-flux-file-name>{form.photo.hint}</small>
+    </span>
+    <span class="flux-upload__plus" aria-hidden="true"><FluxIcon name="upload" /></span>
+  </label>
+
+  <p class="flux-form__consent">
+    {form.consentNote} <a href={form.privacyHref}>{form.privacyLabel}</a>
+  </p>
+
+  <button type="submit" class="flux-btn flux-form__submit">
+    <span>{form.submitLabel}</span>
+    <span class="flux-btn__dot"><FluxIcon name="arrow" /></span>
+  </button>
+
+  <p class="flux-form__done" role="status" hidden data-flux-done>
+    <FluxIcon name="check" />
+    <span>{msg.done} {form.demoNote}</span>
+  </p>
+</form>
+
+<script>
+  const initForms = () => {
+    document.querySelectorAll<HTMLFormElement>('[data-flux-form]').forEach((form) => {
+      if (form.dataset.ready) return;
+      form.dataset.ready = 'true';
+      const msg = JSON.parse(form.dataset.msg ?? '{}') as Record<string, string>;
+      const done = form.querySelector<HTMLElement>('[data-flux-done]');
+      const file = form.querySelector<HTMLInputElement>('[data-flux-file]');
+      const fileName = form.querySelector<HTMLElement>('[data-flux-file-name]');
+
+      const errorFor = (field: HTMLInputElement | HTMLTextAreaElement) => {
+        if (field.validity.valueMissing) return msg.required;
+        if (field.name === 'phone' && field.validity.patternMismatch) return msg.phone;
+        if (field.validity.typeMismatch) return msg.email;
+        return '';
+      };
+
+      const check = (field: HTMLInputElement | HTMLTextAreaElement) => {
+        const text = errorFor(field);
+        const slot = field.parentElement?.querySelector<HTMLElement>('.flux-field__error');
+        field.setAttribute('aria-invalid', String(Boolean(text)));
+        if (slot) slot.textContent = text;
+        return !text;
+      };
+
+      const fields = Array.from(form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('input:not([type="file"]), textarea'));
+      fields.forEach((field) => {
+        field.addEventListener('blur', () => field.value && check(field));
+        field.addEventListener('input', () => field.getAttribute('aria-invalid') === 'true' && check(field));
+      });
+
+      file?.addEventListener('change', () => {
+        if (fileName && file.files?.[0]) fileName.textContent = `${msg.chosen} ${file.files[0].name}`;
+      });
+
+      form.addEventListener('submit', (event) => {
+        event.preventDefault();
+        const results = fields.map(check);
+        const firstInvalid = fields[results.indexOf(false)];
+        if (firstInvalid) {
+          firstInvalid.focus();
+          return;
+        }
+        if (done) done.hidden = false;
+      });
+    });
+  };
+
+  initForms();
+  document.addEventListener('astro:after-swap', initForms);
+</script>
+
+<style>
+  .flux-form {
+    display: grid;
+    gap: 1rem;
+    padding: clamp(1.25rem, 0.8rem + 2vw, 2.25rem);
+    border-radius: var(--flux-r-lg);
+    background: var(--flux-paper);
+    color: var(--flux-text);
+    box-shadow: 0 40px 80px -40px rgb(3 10 20 / 0.7);
+  }
+
+  .flux-form__row {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .flux-field {
+    display: grid;
+    gap: 0.4rem;
+  }
+
+  .flux-field__label {
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+
+  .flux-field input,
+  .flux-field select,
+  .flux-field textarea {
+    width: 100%;
+    min-height: 3.1rem;
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--flux-line);
+    border-radius: var(--flux-r-sm);
+    background: var(--flux-mist);
+    color: var(--flux-text);
+    font: inherit;
+    font-size: 0.95rem;
+    transition: border-color 0.3s var(--flux-ease), background-color 0.3s var(--flux-ease), box-shadow 0.3s var(--flux-ease);
+  }
+
+  .flux-field textarea {
+    resize: vertical;
+    min-height: 7rem;
+  }
+
+  .flux-field input::placeholder,
+  .flux-field textarea::placeholder {
+    color: color-mix(in srgb, var(--flux-muted) 75%, transparent);
+  }
+
+  .flux-field input:hover,
+  .flux-field select:hover,
+  .flux-field textarea:hover {
+    border-color: color-mix(in srgb, var(--flux-ink) 30%, var(--flux-line));
+  }
+
+  .flux-field input:focus,
+  .flux-field select:focus,
+  .flux-field textarea:focus {
+    outline: none;
+    border-color: var(--flux-volt);
+    background: var(--flux-paper);
+    box-shadow: 0 0 0 4px var(--flux-volt-soft);
+  }
+
+  .flux-field [aria-invalid='true'] {
+    border-color: #c8372d;
+  }
+
+  .flux-field__error {
+    min-height: 0;
+    color: #b42318;
+    font-size: 0.8rem;
+  }
+
+  .flux-field__error:empty {
+    display: none;
+  }
+
+  .flux-upload {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 0.9rem;
+    padding: 0.85rem 1rem;
+    border: 1.5px dashed color-mix(in srgb, var(--flux-volt) 45%, var(--flux-line));
+    border-radius: var(--flux-r);
+    background: color-mix(in srgb, var(--flux-volt-soft) 45%, var(--flux-paper));
+    cursor: pointer;
+    transition: border-color 0.3s var(--flux-ease), background-color 0.3s var(--flux-ease);
+  }
+
+  .flux-upload:hover,
+  .flux-upload:focus-within {
+    border-color: var(--flux-volt);
+    background: var(--flux-volt-soft);
+  }
+
+  .flux-upload__icon,
+  .flux-upload__plus {
+    display: grid;
+    place-items: center;
+    width: 2.6rem;
+    height: 2.6rem;
+    border-radius: 50%;
+    background: var(--flux-paper);
+    color: var(--flux-volt-ink);
+  }
+
+  .flux-upload__plus {
+    background: var(--flux-ink);
+    color: #fff;
+    width: 2.2rem;
+    height: 2.2rem;
+  }
+
+  .flux-upload :global(svg) {
+    width: 1.15rem;
+    height: 1.15rem;
+  }
+
+  .flux-upload__text strong {
+    display: block;
+    font-size: 0.92rem;
+  }
+
+  .flux-upload__text small {
+    color: var(--flux-muted);
+    font-size: 0.8rem;
+  }
+
+  .flux-form__consent {
+    margin: 0.25rem 0 0;
+    color: var(--flux-muted);
+    font-size: 0.8rem;
+    line-height: 1.5;
+  }
+
+  .flux-form__consent a {
+    color: var(--flux-volt-ink);
+    font-weight: 600;
+  }
+
+  .flux-form__submit {
+    justify-self: start;
+    border: 0;
+    font: inherit;
+    font-weight: 600;
+  }
+
+  .flux-form__done {
+    display: flex;
+    gap: 0.6rem;
+    align-items: flex-start;
+    margin: 0;
+    padding: 0.9rem 1rem;
+    border-radius: var(--flux-r-sm);
+    background: var(--flux-volt-soft);
+    color: var(--flux-ink);
+    font-size: 0.9rem;
+  }
+
+  .flux-form__done[hidden] {
+    display: none;
+  }
+
+  .flux-form__done :global(svg) {
+    width: 1.2rem;
+    height: 1.2rem;
+    flex: none;
+    margin-top: 0.15rem;
+    color: var(--flux-volt-ink);
+  }
+
+  @media (min-width: 40rem) {
+    .flux-form__row {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+</style>

@@ -1,0 +1,108 @@
+---
+import Layout from '@layouts/Layout.astro';
+import FluxPageHead from '@components/flux/FluxPageHead.astro';
+import FluxProse from '@components/flux/FluxProse.astro';
+import FluxProcess from '@components/flux/FluxProcess.astro';
+import FluxCallBand from '@components/flux/FluxCallBand.astro';
+import { getContent } from '@data';
+import { getLocale } from '@/i18n/config';
+import { routePath } from '@/i18n/routes';
+import { noOrphans } from '@/utils/typography';
+
+const locale = getLocale(Astro);
+const { aboutPage, breadcrumbs, fluxTeam } = getContent(locale);
+const [teamWide, teamSmall] = fluxTeam.images;
+---
+
+<Layout title={aboutPage.seo.title} description={aboutPage.seo.description}>
+  <FluxPageHead
+    title={aboutPage.title}
+    lead={aboutPage.lead}
+    crumbs={[{ label: breadcrumbs.homeLabel, href: routePath('home', locale) }, { label: aboutPage.label }]}
+    image={{ src: '/images/demo/process-diagnosis.webp', alt: aboutPage.heroImage?.alt ?? '' }}
+  />
+
+  <section class="flux-section flux-about">
+    <div class="flux-wrap">
+      <FluxProse sections={aboutPage.sections} />
+    </div>
+  </section>
+
+  <section class="flux-team" aria-labelledby="flux-team-title">
+    <div class="flux-wrap flux-team__grid">
+      <div class="flux-team__copy">
+        <h2 id="flux-team-title" class="flux-h2">{noOrphans(fluxTeam.headline)}</h2>
+        <p class="flux-lead">{noOrphans(fluxTeam.text)}</p>
+      </div>
+      {teamWide && <img class="flux-team__wide" src={teamWide.src} alt={teamWide.alt} width="1536" height="1024" loading="lazy" decoding="async" />}
+      {teamSmall && <img class="flux-team__small" src={teamSmall.src} alt={teamSmall.alt} width="1536" height="1024" loading="lazy" decoding="async" />}
+    </div>
+  </section>
+
+  <FluxProcess />
+  <FluxCallBand />
+</Layout>
+
+<style>
+  .flux-about {
+    padding-top: clamp(4rem, 3rem + 5vw, 8rem);
+  }
+
+  .flux-team__grid {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .flux-team__copy {
+    display: grid;
+    gap: 1.1rem;
+    align-content: center;
+    padding-bottom: 1.5rem;
+  }
+
+  .flux-team img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: var(--flux-r-lg);
+  }
+
+  .flux-team__wide {
+    aspect-ratio: 3 / 2;
+  }
+
+  .flux-team__small {
+    aspect-ratio: 3 / 2;
+  }
+
+  /* Stos zdjęć: duże zdjęcie ekipy, mniejsze nachodzi na jego róg. */
+  @media (min-width: 64rem) {
+    .flux-team__grid {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      grid-template-rows: auto auto;
+      align-items: end;
+    }
+
+    .flux-team__copy {
+      grid-column: 1 / span 5;
+      grid-row: 1;
+      padding: 0 2rem 3rem 0;
+    }
+
+    .flux-team__wide {
+      grid-column: 6 / span 7;
+      grid-row: 1 / span 2;
+    }
+
+    .flux-team__small {
+      grid-column: 2 / span 5;
+      grid-row: 2;
+      position: relative;
+      z-index: 1;
+      margin-right: -3rem;
+      border: 6px solid var(--flux-mist);
+      box-shadow: var(--flux-shadow);
+    }
+  }
+</style>

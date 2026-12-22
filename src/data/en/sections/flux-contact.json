@@ -1,0 +1,26 @@
+{
+  "headline": "Request a quote",
+  "lead": "Describe the job or send a photo. We reply within one working day, and the same day for leaks.",
+  "form": {
+    "name": { "label": "Full name", "placeholder": "Anna Kowalska" },
+    "phone": { "label": "Phone", "placeholder": "+48 600 000 000" },
+    "email": { "label": "Email", "placeholder": "name@mail.com" },
+    "district": {
+      "label": "District",
+      "placeholder": "Choose a district",
+      "options": ["Stare Miasto", "Śródmieście", "Krzyki", "Fabryczna", "Psie Pole", "Outskirts of Wrocław"]
+    },
+    "workType": {
+      "label": "Type of work",
+      "placeholder": "Choose the type of work",
+      "options": ["Bathroom", "Boiler", "Risers", "Fixtures", "Drain clearing", "Underfloor heating", "Other"]
+    },
+    "message": { "label": "Message", "placeholder": "What is happening, since when, and what you would like done" },
+    "photo": { "label": "Photo of the problem", "hint": "JPG or PNG, up to 10 MB" },
+    "consentNote": "Sending the form means you agree to be contacted about your enquiry and that you have read our privacy policy.",
+    "privacyLabel": "Privacy policy",
+    "privacyHref": "/privacy-policy/",
+    "submitLabel": "Send quote request",
+    "demoNote": "The form does not send messages yet, so please call us."
+  }
+}

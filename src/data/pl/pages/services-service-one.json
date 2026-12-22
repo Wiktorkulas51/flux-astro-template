@@ -1,0 +1,57 @@
+{
+  "seo": {
+    "title": "Pogotowie hydrauliczne we Wrocławiu",
+    "description": "Pękające rury, przecieki i zatkane odpływy we Wrocławiu. Ekipa na dyżurze całą dobę, jasna cena i gwarancja 24 miesiące na naprawę."
+  },
+  "label": "Pogotowie hydrauliczne",
+  "heroImage": {
+    "alt": "Hydraulik Flux sprawdza przeciek pod zlewem",
+    "note": "Ekipa na dyżurze całą dobę"
+  },
+  "tagline": "Usługi, pogotowie hydrauliczne",
+  "title": "Przeciek w nocy? Zatrzymamy wodę i naprawimy.",
+  "lead": "Pękające rury, przeciekające piony i zatkane odpływy. Zatrzymujemy szkody, znajdujemy przyczynę i naprawiamy, najczęściej podczas pierwszej wizyty.",
+  "facts": {
+    "duration": "Większość napraw trwa od 2 do 6 godzin",
+    "priceFrom": 150,
+    "includes": [
+      "Diagnoza manometrem albo kamerą inspekcyjną",
+      "Naprawa z częściami z busa",
+      "Zabezpieczenie podłóg i mebli na czas prac",
+      "Pisemny raport, który można przekazać ubezpieczycielowi",
+      "Gwarancja 24 miesiące na naprawę"
+    ]
+  },
+  "sections": [
+    {
+      "heading": "Co robimy najpierw",
+      "body": "Zamykamy wodę w uszkodzonym odcinku, sprawdzamy pion i odpływ oraz fotografujemy szkody. Przed dalszymi czynnościami dostają Państwo krótkie wyjaśnienie przyczyny."
+    },
+    {
+      "heading": "Częste przyczyny we Wrocławiu",
+      "body": "W blokach z lat siedemdziesiątych typowym problemem jest stary pion, który puszcza na złączu. W kamienicach to odpływ, którego nikt nie czyścił od lat, a w nowych domach źle uszczelniona armatura."
+    },
+    {
+      "heading": "Ile to kosztuje",
+      "body": "Opłata za wezwanie zależy od dzielnicy i jest podawana przy zgłoszeniu. Jeśli zlecenie zostanie złożone podczas tej samej wizyty, opłatę odliczamy od faktury. Ostateczną cenę naprawy potwierdzamy przed rozpoczęciem prac."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Czy przyjadą Państwo w niedzielę w nocy?",
+      "a": "Tak. Pogotowie działa całą dobę, także w weekendy i święta."
+    },
+    {
+      "q": "Czy muszę płacić za wizytę, jeśli potrzebuję tylko diagnozy?",
+      "a": "Opłata za wezwanie dotyczy wizyty. Jeśli zdecydują się Państwo na naprawę, opłatę odliczamy od faktury."
+    },
+    {
+      "q": "Czy pomogą Państwo z raportem dla ubezpieczyciela?",
+      "a": "Tak. Dokumentujemy przyczynę zdjęciami i pisemnym raportem, którego zwykle potrzebuje ubezpieczyciel."
+    }
+  ],
+  "cta": {
+    "label": "Poproś o wycenę",
+    "href": "/contact/"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "title": "Water, drains and heating from one crew.",
+  "description": "Pick one job or several. Every job starts with an inspection and a written quote.",
+  "link": {
+    "label": "All services",
+    "href": "/services/"
+  },
+  "items": [
+    {
+      "title": "Emergency plumbing",
+      "description": "Burst pipes, leaks and blocked drains, handled around the clock.",
+      "href": "/services/emergency-plumbing/",
+      "image": {
+        "alt": "Flux plumber checking a leak under a sink",
+        "placeholder": "Emergency work photo, 4:3."
+      }
+    },
+    {
+      "title": "Bathroom plumbing",
+      "description": "A bathroom from bare pipes, risers and fittings, with one contractor.",
+      "href": "/services/bathroom-plumbing/",
+      "image": {
+        "alt": "Finished bathroom in a Wrocław flat",
+        "placeholder": "Bathroom photo, 4:3."
+      }
+    },
+    {
+      "title": "Boilers and heating",
+      "description": "Boiler replacement, annual service and underfloor heating.",
+      "href": "/services/boilers-heating/",
+      "image": {
+        "alt": "Gas boiler in a house boiler room",
+        "placeholder": "Boiler photo, 4:3."
+      }
+    },
+    {
+      "title": "Drain clearing",
+      "description": "Blockages cleared and checked with a camera, so you know the cause.",
+      "href": "/services/emergency-plumbing/",
+      "image": {
+        "alt": "Inspection camera in a drain pipe",
+        "placeholder": "Drain work photo, 4:3."
+      }
+    }
+  ]
+}

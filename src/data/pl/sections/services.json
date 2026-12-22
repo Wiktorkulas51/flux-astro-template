@@ -1,0 +1,46 @@
+{
+  "title": "Woda, odpływy i ogrzewanie od jednej ekipy.",
+  "description": "Proszę wybrać jedną pracę albo kilka. Każda zaczyna się od oględzin i pisemnej wyceny.",
+  "link": {
+    "label": "Wszystkie usługi",
+    "href": "/services/"
+  },
+  "items": [
+    {
+      "title": "Pogotowie hydrauliczne",
+      "description": "Pękające rury, przecieki i zatkane odpływy, obsługiwane całą dobę.",
+      "href": "/services/emergency-plumbing/",
+      "image": {
+        "alt": "Hydraulik Flux sprawdza przeciek pod zlewem",
+        "placeholder": "Zdjęcie pracy w awarii, 4:3."
+      }
+    },
+    {
+      "title": "Instalacje łazienkowe",
+      "description": "Łazienka od surowej instalacji, piony i armatura u jednego wykonawcy.",
+      "href": "/services/bathroom-plumbing/",
+      "image": {
+        "alt": "Wykończona łazienka w mieszkaniu we Wrocławiu",
+        "placeholder": "Zdjęcie łazienki, 4:3."
+      }
+    },
+    {
+      "title": "Kotły i ogrzewanie",
+      "description": "Wymiana kotła, roczny serwis i ogrzewanie podłogowe.",
+      "href": "/services/boilers-heating/",
+      "image": {
+        "alt": "Kocioł gazowy w kotłowni domu",
+        "placeholder": "Zdjęcie kotła, 4:3."
+      }
+    },
+    {
+      "title": "Udrażnianie odpływów",
+      "description": "Usuwamy zatory i sprawdzamy kamerą, co je spowodowało.",
+      "href": "/services/emergency-plumbing/",
+      "image": {
+        "alt": "Kamera inspekcyjna w rurze kanalizacyjnej",
+        "placeholder": "Zdjęcie udrażniania, 4:3."
+      }
+    }
+  ]
+}

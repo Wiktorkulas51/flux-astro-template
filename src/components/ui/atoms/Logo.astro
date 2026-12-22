@@ -1,0 +1,41 @@
+---
+import { getContent } from '@data';
+import { getLocale } from '@/i18n/config';
+import type { CompanyConfig } from '@/types/config';
+const { company: companyRaw } = getContent(getLocale(Astro));
+
+const company = companyRaw as unknown as CompanyConfig;
+
+interface Props {
+	variant?: "light" | "dark" | "inherit";
+	showText?: boolean;
+	className?: string;
+	/** `compact`, mniejsza ikona i typografia pod pasek nav */
+	density?: "default" | "compact";
+}
+
+const { variant = "dark", showText = true, className = "", density = "default" } = Astro.props;
+
+// The image is the single source of truth for the logo. The props stay in the
+// public API so existing layouts can choose the tone and density consistently.
+void showText;
+
+// Why: logo is always an image (client uploads own file via CMS).
+// Fallback is default /logo.svg generated from icon at build time.
+const imagePath = company.branding.logoImage || '/logo.svg';
+const logoPath = imagePath.startsWith('/') ? `${import.meta.env.BASE_URL.replace(/\/$/, '')}${imagePath}` : imagePath;
+const src = variant === 'light' ? logoPath.replace(/\.svg$/, '-light.svg') : logoPath;
+---
+
+<div class={`flex items-center ${density === "compact" ? "gap-2" : "gap-3"} ${className}`}>
+  <img
+    src={src}
+    alt={`${company.name} ${company.branding.logoSuffix || ""}`}
+    width="180"
+    height="64"
+    loading="eager"
+    class:list={[
+      density === "compact" ? "h-9 w-auto object-contain lg:h-11" : "h-10 lg:h-12 w-auto object-contain",
+    ]}
+  />
+</div>

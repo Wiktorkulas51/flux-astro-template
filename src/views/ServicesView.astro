@@ -1,0 +1,171 @@
+---
+import Layout from '@layouts/Layout.astro';
+import FluxPageHead from '@components/flux/FluxPageHead.astro';
+import FluxServices from '@components/flux/FluxServices.astro';
+import FluxPricing from '@components/flux/FluxPricing.astro';
+import FluxCallBand from '@components/flux/FluxCallBand.astro';
+import FluxIcon from '@components/flux/FluxIcon.astro';
+import { getContent } from '@data';
+import { getLocale } from '@/i18n/config';
+import { routePath } from '@/i18n/routes';
+import { useTranslations } from '@/i18n/ui';
+import { noOrphans } from '@/utils/typography';
+
+const locale = getLocale(Astro);
+const t = useTranslations(locale);
+const content = getContent(locale);
+const { servicesPage, breadcrumbs, fluxServices } = content;
+const money = new Intl.NumberFormat(locale === 'pl' ? 'pl-PL' : 'en-GB');
+
+// Trzy główne usługi mają własne strony; zdjęcia bierzemy z listy prac planowanych.
+const main = [
+  { id: 'service-one', page: content.servicesServiceOnePage, image: 'drain', icon: 'drop' },
+  { id: 'service-two', page: content.servicesServiceTwoPage, image: 'bathroom', icon: 'pipe' },
+  { id: 'service-three', page: content.servicesServiceThreePage, image: 'boiler', icon: 'wrench' },
+] as const;
+const imageFor = (id: string) => fluxServices.items.find((item) => item.id === id);
+---
+
+<Layout title={servicesPage.seo.title} description={servicesPage.seo.description}>
+  <FluxPageHead
+    title={servicesPage.title}
+    lead={servicesPage.lead}
+    crumbs={[{ label: breadcrumbs.homeLabel, href: routePath('home', locale) }, { label: servicesPage.label }]}
+    image={{ src: '/images/demo/service-fixtures.webp', alt: servicesPage.heroImage?.alt ?? '' }}
+  />
+
+  <section class="flux-section flux-main-services" aria-label={servicesPage.label}>
+    <ul class="flux-wrap flux-main-services__list">
+      {main.map((item) => {
+        const photo = imageFor(item.image);
+        return (
+          <li>
+            <a class="flux-main-service" href={routePath(item.id, locale)}>
+              {photo && <img src={photo.image} alt={photo.imageAlt} width="1448" height="1086" loading="lazy" decoding="async" />}
+              <span class="flux-main-service__body">
+                <span class="flux-main-service__icon"><FluxIcon name={item.icon} /></span>
+                <span class="flux-h3">{item.page.label}</span>
+                <span class="flux-main-service__lead">{noOrphans(item.page.lead)}</span>
+                <span class="flux-main-service__meta">
+                  <span>{item.page.facts.duration}</span>
+                  <strong class="flux-num"><small>{t('flux.from')}</small> {money.format(item.page.facts.priceFrom)}&nbsp;zł</strong>
+                </span>
+              </span>
+            </a>
+          </li>
+        );
+      })}
+    </ul>
+  </section>
+
+  <FluxServices />
+  <FluxPricing />
+  <FluxCallBand />
+</Layout>
+
+<style>
+  .flux-main-services {
+    padding-top: clamp(2.5rem, 2rem + 3vw, 4.5rem);
+  }
+
+  .flux-main-services__list {
+    display: grid;
+    gap: 1rem;
+    margin: 0 auto;
+    list-style: none;
+  }
+
+  .flux-main-service {
+    display: grid;
+    grid-template-rows: auto 1fr;
+    height: 100%;
+    overflow: hidden;
+    border-radius: var(--flux-r-lg);
+    background: var(--flux-paper);
+    color: var(--flux-text);
+    text-decoration: none;
+    box-shadow: var(--flux-shadow);
+  }
+
+  .flux-main-service img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    transition: transform 0.9s var(--flux-ease);
+  }
+
+  .flux-main-service:hover img {
+    transform: scale(1.04);
+  }
+
+  .flux-main-service__body {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+    padding: 2rem 1.5rem 1.5rem;
+  }
+
+  /* Ikona usługi siedzi na krawędzi zdjęcia i karty, jak złączka na styku dwóch rur. */
+  .flux-main-service__icon {
+    position: absolute;
+    top: -1.6rem;
+    left: 1.5rem;
+    display: grid;
+    place-items: center;
+    width: 3.2rem;
+    height: 3.2rem;
+    border-radius: 50%;
+    background: var(--flux-volt);
+    color: #fff;
+    box-shadow: 0 0 0 5px var(--flux-paper);
+    transition: transform 0.5s var(--flux-ease);
+  }
+
+  .flux-main-service:hover .flux-main-service__icon {
+    transform: rotate(-12deg);
+  }
+
+  .flux-main-service__icon :global(svg) {
+    width: 1.35rem;
+    height: 1.35rem;
+  }
+
+  .flux-main-service__lead {
+    color: var(--flux-muted);
+    font-size: 0.95rem;
+  }
+
+  .flux-main-service__meta {
+    margin-top: auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.5rem 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--flux-line);
+    color: var(--flux-muted);
+    font-size: 0.9rem;
+  }
+
+  .flux-main-service__meta strong {
+    color: var(--flux-text);
+    font-size: 1.3rem;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+  }
+
+  .flux-main-service__meta small {
+    color: var(--flux-muted);
+    font-size: 0.8rem;
+    font-weight: 500;
+  }
+
+  @media (min-width: 64rem) {
+    .flux-main-services__list {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+</style>

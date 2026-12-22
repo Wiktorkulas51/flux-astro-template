@@ -1,0 +1,224 @@
+---
+// Menu mobilne Flux: pełny ekran na granacie z numerem awaryjnym na górze,
+// bo osoba z awarią otwiera menu, żeby szukać telefonu, a nie listy podstron.
+import { getContent } from '@data';
+import { getLocale, localeMeta, locales } from '@/i18n/config';
+import { currentRoute, routePath } from '@/i18n/routes';
+import { useTranslations } from '@/i18n/ui';
+import FluxLogo from './FluxLogo.astro';
+import FluxIcon from './FluxIcon.astro';
+
+const locale = getLocale(Astro);
+const t = useTranslations(locale);
+const { header, company } = getContent(locale);
+const route = currentRoute(Astro.url);
+const tel = company.phone.replace(/[^\d+]/g, '');
+const languages = locales.map((code) => ({
+  code,
+  href: routePath(route?.id ?? 'home', code),
+  current: code === locale,
+  hreflang: localeMeta[code].hreflang,
+}));
+---
+
+<div id="site-nav-drawer" class="flux-drawer flux-dark" role="dialog" aria-modal="true" aria-label={header.aria.drawer}>
+  <div class="flux-glow" aria-hidden="true"></div>
+  <div class="flux-drawer__top">
+    <FluxLogo tone="light" />
+    <button type="button" class="flux-drawer__close" data-navbar-close aria-label={header.aria.menuClose}>
+      <FluxIcon name="close" />
+    </button>
+  </div>
+
+  <a class="flux-drawer__call" href={`tel:${tel}`}>
+    <span class="flux-status">
+      <span>{t('flux.emergencyLine')}</span>
+    </span>
+    <strong class="flux-num">{company.phone}</strong>
+    <span class="flux-drawer__call-icon"><FluxIcon name="phone" /></span>
+  </a>
+
+  <nav class="flux-drawer__nav" aria-label={header.aria.navMain}>
+    <ul>
+      {header.items.map((item) => (
+        <li>
+          <a href={item.href} data-navbar-close>
+            <span>{item.label}</span>
+            <FluxIcon name="arrow" />
+          </a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+
+  <div class="flux-drawer__foot">
+    <p>{company.hours}</p>
+    <div class="flux-drawer__langs">
+      {languages.map((lang) => (
+        <a href={lang.href} hreflang={lang.hreflang} aria-current={lang.current ? 'true' : undefined} class:list={[lang.current && 'is-current']}>
+          {lang.code.toUpperCase()}
+        </a>
+      ))}
+    </div>
+  </div>
+</div>
+
+<style>
+  .flux-drawer {
+    position: fixed;
+    inset: 0;
+    z-index: 80;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    padding: 1rem clamp(1.25rem, 4vw, 2rem) 1.5rem;
+    overflow-y: auto;
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(-12px);
+    transition: opacity 0.4s var(--flux-ease), transform 0.5s var(--flux-ease), visibility 0s linear 0.5s;
+  }
+
+  .flux-drawer:global(.is-open) {
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+    transition: opacity 0.4s var(--flux-ease), transform 0.5s var(--flux-ease), visibility 0s;
+  }
+
+  .flux-drawer > :not(.flux-glow) {
+    position: relative;
+  }
+
+  .flux-drawer__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 3rem;
+  }
+
+  .flux-drawer__close {
+    display: grid;
+    place-items: center;
+    width: 2.9rem;
+    height: 2.9rem;
+    border: 1px solid var(--flux-ink-line);
+    border-radius: 50%;
+    background: transparent;
+    color: var(--flux-on-dark);
+    cursor: pointer;
+  }
+
+  .flux-drawer__close :global(svg) {
+    width: 1.3rem;
+    height: 1.3rem;
+  }
+
+  .flux-drawer__call {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0.6rem 1rem;
+    align-items: center;
+    padding: 1.25rem 1.25rem 1.35rem;
+    border-radius: var(--flux-r-lg);
+    background: var(--flux-volt);
+    color: #fff;
+    text-decoration: none;
+  }
+
+  .flux-drawer__call .flux-status {
+    grid-column: 1 / -1;
+    color: rgb(255 255 255 / 0.9);
+  }
+
+  .flux-drawer__call strong {
+    font-size: clamp(1.6rem, 6vw, 2.1rem);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+  }
+
+  .flux-drawer__call-icon {
+    display: grid;
+    place-items: center;
+    width: 3.25rem;
+    height: 3.25rem;
+    border-radius: 50%;
+    background: #fff;
+    color: var(--flux-volt-ink);
+  }
+
+  .flux-drawer__call-icon :global(svg) {
+    width: 1.35rem;
+    height: 1.35rem;
+  }
+
+  .flux-drawer__nav ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .flux-drawer__nav a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem 0.25rem;
+    border-bottom: 1px solid var(--flux-ink-line);
+    color: var(--flux-on-dark);
+    font-size: 1.45rem;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    text-decoration: none;
+  }
+
+  .flux-drawer__nav a :global(svg) {
+    width: 1.2rem;
+    height: 1.2rem;
+    color: var(--flux-muted-dark);
+    transition: transform 0.45s var(--flux-ease), color 0.3s var(--flux-ease);
+  }
+
+  .flux-drawer__nav a:hover :global(svg) {
+    transform: translateX(4px);
+    color: var(--flux-on-dark);
+  }
+
+  .flux-drawer__foot {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: auto;
+    color: var(--flux-muted-dark);
+    font-size: 0.875rem;
+  }
+
+  .flux-drawer__foot p {
+    margin: 0;
+    max-width: 16rem;
+  }
+
+  .flux-drawer__langs {
+    display: flex;
+    gap: 0.25rem;
+  }
+
+  .flux-drawer__langs a {
+    padding: 0.4rem 0.6rem;
+    border-radius: 8px;
+    color: var(--flux-muted-dark);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .flux-drawer__langs a.is-current {
+    background: var(--flux-ink-2);
+    color: var(--flux-on-dark);
+  }
+
+  @media (min-width: 62rem) {
+    .flux-drawer {
+      display: none;
+    }
+  }
+</style>

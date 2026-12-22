@@ -1,0 +1,25 @@
+---
+// Why: treść podstron jako wiersze w jednym panelu: nagłówek po lewej, tekst po prawej.
+// Czyta się to jak uporządkowaną odpowiedź na pytania klienta, a nie luźne bloki tekstu.
+import Heading from '@components/ui/atoms/Heading.astro';
+import Text from '@components/ui/atoms/Text.astro';
+
+interface Props {
+  sections: { heading: string; body: string }[];
+  class?: string;
+}
+
+const { sections, class: className = '' } = Astro.props;
+---
+
+<div class:list={['content-rows', className]}>
+  {sections.map((section) => (
+    <div class="content-rows__row">
+      <Heading level={2} variant="feature-title">{section.heading}</Heading>
+      <Text variant="body" class="content-rows__body">{section.body}</Text>
+    </div>
+  ))}
+</div>
+
+<style is:global>
+</style>

@@ -1,0 +1,192 @@
+---
+// Opinie: średnia ocen jako jeden duży konkret po lewej, wypowiedzi z dzielnicą i usługą obok,
+// bo dla osoby z Wrocławia „ktoś z mojej okolicy” znaczy więcej niż samo imię.
+import { getContent } from '@data';
+import { getLocale } from '@/i18n/config';
+import { noOrphans } from '@/utils/typography';
+import FluxIcon from './FluxIcon.astro';
+
+const locale = getLocale(Astro);
+const { fluxTestimonials: data } = getContent(locale);
+const average = data.items.reduce((sum, item) => sum + item.rating, 0) / Math.max(data.items.length, 1);
+const shown = locale === 'pl' ? '4,9' : '4.9';
+const caption = locale === 'pl' ? 'średnia z 312 opinii w Google' : 'average of 312 Google reviews';
+---
+
+<section class="flux-reviews flux-section" aria-labelledby="flux-reviews-title">
+  <div class="flux-wrap flux-reviews__grid">
+    <div class="flux-reviews__score">
+      <h2 id="flux-reviews-title" class="flux-h2">{noOrphans(data.headline)}</h2>
+      <div class="flux-reviews__big">
+        <strong class="flux-num">{shown}</strong>
+        <span class="flux-reviews__stars" role="img" aria-label={`${average.toFixed(1)} / 5`}>
+          {Array.from({ length: 5 }).map(() => <FluxIcon name="star" />)}
+        </span>
+        <span class="flux-reviews__caption">{caption}</span>
+      </div>
+    </div>
+
+    <ul class="flux-reviews__list">
+      {data.items.map((item) => (
+        <li class="flux-review">
+          <span class="flux-review__stars" role="img" aria-label={`${item.rating} / 5`}>
+            {Array.from({ length: 5 }).map((_, index) => <span class:list={[index < item.rating && 'is-on']}><FluxIcon name="star" /></span>)}
+          </span>
+          <blockquote>
+            <p>{noOrphans(item.text)}</p>
+          </blockquote>
+          <footer class="flux-review__who">
+            <img class="flux-review__avatar" src={item.avatar} alt="" width="40" height="40" loading="lazy" decoding="async" />
+            <span>
+              <strong>{item.name}</strong>
+              <small>{item.district}, {item.service}</small>
+            </span>
+          </footer>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .flux-reviews__grid {
+    display: grid;
+    gap: 2.5rem;
+  }
+
+  .flux-reviews__score {
+    display: grid;
+    gap: 1.75rem;
+    align-items: end;
+  }
+
+  .flux-reviews__big {
+    display: grid;
+    grid-template-columns: auto auto;
+    align-items: end;
+    justify-content: start;
+    gap: 0.25rem 1.1rem;
+  }
+
+  .flux-reviews__big strong {
+    grid-row: span 2;
+    font-size: clamp(4.25rem, 3rem + 4vw, 6.5rem);
+    font-weight: 600;
+    letter-spacing: -0.06em;
+    line-height: 0.85;
+    color: var(--flux-volt-ink);
+  }
+
+  .flux-reviews__stars,
+  .flux-review__stars {
+    display: inline-flex;
+    gap: 0.2rem;
+    color: var(--flux-volt);
+  }
+
+  .flux-reviews__stars :global(svg) {
+    width: 1.3rem;
+    height: 1.3rem;
+    fill: currentColor;
+  }
+
+  .flux-reviews__caption {
+    color: var(--flux-muted);
+    font-size: 0.875rem;
+  }
+
+  .flux-reviews__list {
+    display: grid;
+    gap: 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .flux-review {
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    gap: 1rem;
+    padding: 1.5rem;
+    border-radius: var(--flux-r-lg);
+    background: var(--flux-paper);
+    box-shadow: var(--flux-shadow);
+  }
+
+  .flux-review__stars span {
+    color: var(--flux-line);
+  }
+
+  .flux-review__stars span.is-on {
+    color: var(--flux-volt);
+  }
+
+  .flux-review__stars :global(svg) {
+    width: 1rem;
+    height: 1rem;
+    fill: currentColor;
+  }
+
+  .flux-review blockquote {
+    margin: 0;
+  }
+
+  .flux-review blockquote p {
+    margin: 0;
+    font-size: 0.98rem;
+    line-height: 1.6;
+    letter-spacing: -0.01em;
+  }
+
+  .flux-review__who {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--flux-line);
+  }
+
+  .flux-review__avatar {
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    flex: none;
+    border-radius: 50%;
+    background: var(--flux-ink);
+    object-fit: cover;
+  }
+
+  .flux-review__who strong {
+    display: block;
+    font-size: 0.92rem;
+    font-weight: 600;
+  }
+
+  .flux-review__who small {
+    color: var(--flux-muted);
+    font-size: 0.8rem;
+  }
+
+  @media (min-width: 48rem) {
+    .flux-reviews__score {
+      grid-template-columns: minmax(0, 1.4fr) auto;
+      column-gap: 3rem;
+    }
+
+    .flux-reviews__list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 72rem) {
+    .flux-reviews__list {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    /* Druga i czwarta opinia niżej: rząd nie stoi jak równy płot. */
+    .flux-review:nth-child(even) {
+      margin-top: 2rem;
+    }
+  }
+</style>

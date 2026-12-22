@@ -1,0 +1,22 @@
+{
+  "title": "Lokalna ekipa, która odbiera telefon.",
+  "description": "Od 2011 roku pracujemy w blokach, kamienicach i domach Wrocławia. Ta sama ekipa często wraca pod te same adresy.",
+  "image": {
+    "alt": "Ekipa Flux przy busie",
+    "placeholder": "Zdjęcie zespołu przy busie, 4:5."
+  },
+  "stats": [
+    {
+      "value": "2011",
+      "label": "rok założenia"
+    },
+    {
+      "value": "24/7",
+      "label": "pogotowie"
+    },
+    {
+      "value": "60 min",
+      "label": "typowy dojazd w mieście"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "seo": {
+    "title": "Usługi hydrauliczne we Wrocławiu",
+    "description": "Pogotowie hydrauliczne, instalacje łazienkowe, kotły i ogrzewanie podłogowe we Wrocławiu. Każda usługa z czasem i ceną od."
+  },
+  "label": "Usługi",
+  "heroImage": {
+    "alt": "Hydraulik Flux montuje baterię w łazience"
+  },
+  "tagline": "Usługi",
+  "title": "Trzy rodzaje prac i cena, którą Państwo znają od razu.",
+  "lead": "Awarie w nocy, prace planowane w łazience i w ogrzewaniu oraz kotły. Każda usługa pokazuje, ile trwa i od ilu złotych zaczynamy.",
+  "sections": [
+    {
+      "heading": "Pogotowie hydrauliczne",
+      "body": "Pękające rury, przeciekające piony, zatkane odpływy i zalane mieszkanie. Ekipa jest na dyżurze całą dobę, a większość napraw kończymy podczas pierwszej wizyty."
+    },
+    {
+      "heading": "Instalacje łazienkowe",
+      "body": "Łazienka od surowej instalacji, piony w bloku, armatura i biały montaż. Jeden wykonawca od pierwszej rury do protokołu odbioru."
+    },
+    {
+      "heading": "Kotły i ogrzewanie",
+      "body": "Wymiana kotła kondensacyjnego, roczny serwis i ogrzewanie podłogowe, z każdą pętlą sprawdzoną przed wylewką."
+    }
+  ],
+  "cta": {
+    "label": "Poproś o wycenę",
+    "href": "/contact/"
+  }
+}

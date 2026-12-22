@@ -1,0 +1,18 @@
+{
+  "title": "Od pierwszego telefonu do odbioru.",
+  "description": "Trzy kroki, jedna osoba do kontaktu i cena znana przed rozpoczęciem prac.",
+  "steps": [
+    {
+      "title": "Pierwszy telefon",
+      "description": "Słuchamy problemu i uzgadniamy kolejny krok. Wystarczy jedna rozmowa."
+    },
+    {
+      "title": "Jasna wycena",
+      "description": "Pisemna wycena w ciągu jednego dnia roboczego, na podstawie oględzin."
+    },
+    {
+      "title": "Odbiór",
+      "description": "Kończymy w uzgodnionym terminie i podpisujemy protokół z warunkami gwarancji."
+    }
+  ]
+}

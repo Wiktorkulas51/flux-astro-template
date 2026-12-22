@@ -1,0 +1,23 @@
+{
+  "fullName": "Flux Hydraulika",
+  "name": "Flux Hydraulika",
+  "branding": {
+    "icon": "leaf",
+    "font": "Sora",
+    "tagline": "Hydraulika i pogotowie hydrauliczne we Wrocławiu.",
+    "logoImage": "/logo.svg",
+    "favicon": "/favicon.svg",
+    "logoSuffix": "Logo"
+  },
+  "tagline": "Hydraulika i pogotowie hydrauliczne we Wrocławiu.",
+  "email": "kontakt@flux-hydraulika.pl",
+  "phone": "+48 71 300 24 24",
+  "address": "ul. Krakowska 52",
+  "zipCode": "50-425",
+  "city": "Wrocław",
+  "hours": "Pogotowie całą dobę. Prace planowane pn. do pt. 7:00 do 18:00, sob. 8:00 do 14:00.",
+  "socials": {
+    "instagram": "https://instagram.com/",
+    "linkedin": "https://linkedin.com/"
+  }
+}

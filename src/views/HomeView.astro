@@ -1,0 +1,24 @@
+---
+import Layout from '@layouts/Layout.astro';
+import '@styles/global.css';
+import FluxHero from '@components/flux/FluxHero.astro';
+import FluxEmergency from '@components/flux/FluxEmergency.astro';
+import FluxServices from '@components/flux/FluxServices.astro';
+import FluxPricing from '@components/flux/FluxPricing.astro';
+import FluxProcess from '@components/flux/FluxProcess.astro';
+import FluxReviews from '@components/flux/FluxReviews.astro';
+import FluxFaq from '@components/flux/FluxFaq.astro';
+import FluxContact from '@components/flux/FluxContact.astro';
+
+---
+
+<Layout footerVariant="joined">
+  <FluxHero variant="a" />
+  <FluxEmergency />
+  <FluxServices />
+  <FluxPricing />
+  <FluxProcess />
+  <FluxReviews />
+  <FluxFaq />
+  <FluxContact />
+</Layout>

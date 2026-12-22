@@ -1,0 +1,203 @@
+---
+import Layout from '@layouts/Layout.astro';
+import FluxPageHead from '@components/flux/FluxPageHead.astro';
+import FluxForm from '@components/flux/FluxForm.astro';
+import FluxEmergency from '@components/flux/FluxEmergency.astro';
+import FluxIcon from '@components/flux/FluxIcon.astro';
+import { getContent } from '@data';
+import { getLocale } from '@/i18n/config';
+import { routePath } from '@/i18n/routes';
+import { useTranslations } from '@/i18n/ui';
+import { noOrphans } from '@/utils/typography';
+
+const locale = getLocale(Astro);
+const t = useTranslations(locale);
+const { contactPage, breadcrumbs, company } = getContent(locale);
+// Karta kontaktu jest opcjonalna w schemacie Fluxa, więc braki uzupełniamy danymi firmy.
+const card = {
+  phone: contactPage.contactCard?.phone ?? t('flux.emergencyLine'),
+  email: contactPage.contactCard?.email ?? 'E-mail',
+  hours: contactPage.contactCard?.hours ?? company.hours,
+  address: contactPage.contactCard?.address ?? `${company.address}, ${company.zipCode} ${company.city}`,
+};
+const tel = company.phone.replace(/[^\d+]/g, '');
+---
+
+<Layout title={contactPage.seo.title} description={contactPage.seo.description}>
+  <FluxPageHead
+    title={contactPage.title}
+    lead={contactPage.lead}
+    crumbs={[{ label: breadcrumbs.homeLabel, href: routePath('home', locale) }, { label: contactPage.label }]}
+    image={{ src: '/images/demo/team-van.webp', alt: contactPage.heroImage?.alt ?? '' }}
+  />
+
+  <section class="flux-section flux-contact-page">
+    <div class="flux-wrap flux-contact-page__grid">
+      <div class="flux-contact-page__info">
+        <a class="flux-contact-page__call" href={`tel:${tel}`}>
+          <span class="flux-status">
+            <span class="flux-status__dot" aria-hidden="true"></span>
+            <span>{card.phone}</span>
+          </span>
+          <strong class="flux-num">{company.phone}</strong>
+          <span class="flux-contact-page__call-icon"><FluxIcon name="phone" /></span>
+        </a>
+
+        <dl class="flux-contact-page__facts">
+          <div>
+            <dt><FluxIcon name="clock" />{t('flux.hours')}</dt>
+            <dd>{card.hours}</dd>
+          </div>
+          <div>
+            <dt><FluxIcon name="pin" />{t('flux.address')}</dt>
+            <dd>{card.address}</dd>
+          </div>
+          <div>
+            <dt><FluxIcon name="mail" />{card.email}</dt>
+            <dd><a href={`mailto:${company.email}`}>{company.email}</a></dd>
+          </div>
+        </dl>
+
+        <div class="flux-contact-page__notes">
+          {contactPage.sections.map((section) => (
+            <div>
+              <h2 class="flux-h3">{noOrphans(section.heading)}</h2>
+              <p>{noOrphans(section.body)}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <FluxForm />
+    </div>
+  </section>
+
+  <FluxEmergency />
+</Layout>
+
+<style>
+  .flux-contact-page__grid {
+    display: grid;
+    gap: 2.5rem;
+  }
+
+  .flux-contact-page__info {
+    display: grid;
+    gap: 2rem;
+    align-content: start;
+  }
+
+  /* Numer awaryjny jako karta: na stronie kontaktu to najczęstsza akcja. */
+  .flux-contact-page__call {
+    position: relative;
+    display: grid;
+    gap: 0.6rem;
+    padding: 1.6rem 5.5rem 1.6rem 1.6rem;
+    border-radius: var(--flux-r-lg);
+    background: var(--flux-ink);
+    color: var(--flux-on-dark);
+    text-decoration: none;
+    overflow: hidden;
+  }
+
+  .flux-contact-page__call::before {
+    content: '';
+    position: absolute;
+    right: -20%;
+    top: -80%;
+    width: 70%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgb(46 123 246 / 0.55), transparent 65%);
+  }
+
+  .flux-contact-page__call > :not(.flux-contact-page__call-icon) {
+    position: relative;
+  }
+
+  .flux-contact-page__call strong {
+    font-size: clamp(1.5rem, 0.9rem + 2.6vw, 2.6rem);
+    white-space: nowrap;
+    font-weight: 600;
+    letter-spacing: -0.045em;
+    line-height: 1.05;
+  }
+
+  .flux-contact-page__call-icon {
+    position: absolute;
+    right: 1.4rem;
+    top: 50%;
+    display: grid;
+    place-items: center;
+    width: 3.25rem;
+    height: 3.25rem;
+    margin-top: -1.625rem;
+    border-radius: 50%;
+    background: var(--flux-volt);
+    color: #fff;
+    transition: transform 0.5s var(--flux-ease);
+  }
+
+  .flux-contact-page__call:hover .flux-contact-page__call-icon {
+    transform: rotate(-12deg);
+  }
+
+  .flux-contact-page__call-icon :global(svg) {
+    width: 1.3rem;
+    height: 1.3rem;
+  }
+
+  .flux-contact-page__facts {
+    display: grid;
+    gap: 1.1rem;
+    margin: 0;
+  }
+
+  .flux-contact-page__facts dt {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--flux-muted);
+    font-size: 0.82rem;
+  }
+
+  .flux-contact-page__facts dt :global(svg) {
+    width: 1rem;
+    height: 1rem;
+    color: var(--flux-volt-ink);
+  }
+
+  .flux-contact-page__facts dd {
+    margin: 0.25rem 0 0;
+    font-weight: 500;
+  }
+
+  .flux-contact-page__facts a {
+    color: inherit;
+  }
+
+  .flux-contact-page__notes {
+    display: grid;
+    gap: 1.5rem;
+    padding-top: 1.75rem;
+    border-top: 1px solid var(--flux-line);
+  }
+
+  .flux-contact-page__notes h2 {
+    margin-bottom: 0.4rem;
+  }
+
+  .flux-contact-page__notes p {
+    margin: 0;
+    color: var(--flux-muted);
+    font-size: 0.95rem;
+  }
+
+  @media (min-width: 64rem) {
+    .flux-contact-page__grid {
+      grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.2fr);
+      gap: clamp(3rem, 1rem + 5vw, 6rem);
+      align-items: start;
+    }
+  }
+</style>

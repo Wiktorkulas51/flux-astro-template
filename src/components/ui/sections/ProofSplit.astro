@@ -1,0 +1,36 @@
+---
+// Why: dowód zaufania w jednym miejscu: zdjęcie zespołu, krótki tekst i pas liczb z jednym wyróżnionym polem.
+import Heading from '@components/ui/atoms/Heading.astro';
+import Text from '@components/ui/atoms/Text.astro';
+import ImageSlot from '@components/ui/atoms/ImageSlot.astro';
+import Container from '@components/ui/layout/Container.astro';
+import Section from '@components/ui/layout/Section.astro';
+import { getContent } from '@data';
+import { getLocale } from '@/i18n/config';
+const { proof } = getContent(getLocale(Astro));
+---
+
+<Section>
+  <Container>
+    <div class="proof-split">
+      <ImageSlot class="proof-split__media" {...proof.image} />
+      <div class="proof-split__content">
+        <div class="proof-split__intro">
+          <Heading level={2} variant="section-title">{proof.title}</Heading>
+          <Text variant="lead">{proof.description}</Text>
+        </div>
+        <dl class="proof-split__stats">
+          {proof.stats.map((stat) => (
+            <div class="proof-split__stat">
+              <dt>{stat.label}</dt>
+              <dd>{stat.value}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </div>
+  </Container>
+</Section>
+
+<style is:global>
+</style>

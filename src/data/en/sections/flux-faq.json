@@ -1,0 +1,29 @@
+{
+  "headline": "Questions clients ask before the first call",
+  "items": [
+    {
+      "q": "How much is a night call-out?",
+      "a": "The emergency fee is fixed for each district and runs from 150 to 290 zł. We tell you the amount when you call. If the work is ordered on the same visit, the fee is deducted from the invoice."
+    },
+    {
+      "q": "Do you issue a VAT invoice?",
+      "a": "Yes, to private clients and companies. The invoice is sent by email on the day the work is finished."
+    },
+    {
+      "q": "What warranty do you give?",
+      "a": "24 months on labour and fitted parts, and the manufacturer's warranty on equipment such as boilers and taps. The terms are written into the handover protocol."
+    },
+    {
+      "q": "Do you work at weekends?",
+      "a": "Emergencies run 24/7, including weekends and public holidays. Planned work runs Monday to Friday and on some Saturdays, from 8:00 to 14:00."
+    },
+    {
+      "q": "How does a quote from a photo work?",
+      "a": "Send a few photos and a short description. We give a price range the same day and confirm the final price after a visit, because photos rarely show the whole problem."
+    },
+    {
+      "q": "What if water gets into my neighbour's flat?",
+      "a": "Call us first. We document the source of the leak with photos and a written report, which your insurer and your neighbour's insurer usually need. Liability cover in home insurance often pays for damage in the flat below."
+    }
+  ]
+}

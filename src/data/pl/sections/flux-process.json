@@ -1,0 +1,30 @@
+{
+  "headline": "Jak pracujemy w Państwa domu",
+  "lead": "Cztery etapy, od pierwszych oględzin do podpisanego protokołu odbioru.",
+  "items": [
+    {
+      "title": "Diagnoza i wycena na miejscu",
+      "caption": "Ustalamy przyczynę i przed rozpoczęciem prac przekazujemy pisemną wycenę.",
+      "image": "/images/demo/process-diagnosis.webp",
+      "imageAlt": "Hydraulik sprawdza rurę pod zlewem kuchennym latarką"
+    },
+    {
+      "title": "Zabezpieczenie mieszkania",
+      "caption": "Zabezpieczamy podłogi i meble, a strefę pracy odgradzamy, żeby pył i woda zostały tam, gdzie trzeba.",
+      "image": "/images/demo/process-protect.webp",
+      "imageAlt": "Podłoga zabezpieczona folią i tekturą w mieszkaniu w remoncie"
+    },
+    {
+      "title": "Próba szczelności przed zamknięciem",
+      "caption": "Każdą nową instalację sprawdzamy ciśnieniowo, zanim płytki albo wylewka ją przykryją.",
+      "image": "/images/demo/process-pressure-test.webp",
+      "imageAlt": "Manometr na nowej instalacji"
+    },
+    {
+      "title": "Sprzątanie i protokół odbioru",
+      "caption": "Wywozimy gruz, zostawiamy porządek i podpisujemy protokół odbioru z warunkami gwarancji.",
+      "image": "/images/demo/process-cleanup.webp",
+      "imageAlt": "Czysta łazienka po pracach hydraulicznych i podpisany protokół na stole"
+    }
+  ]
+}

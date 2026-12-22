@@ -1,0 +1,37 @@
+{
+  "headline": "What clients say after the job",
+  "items": [
+    {
+      "name": "Anna K.",
+      "district": "Nadodrze",
+      "service": "Bathroom from bare pipes",
+      "text": "The quote matched the final invoice to the złoty. They covered the floors every day and the tiler could start on time.",
+      "rating": 5,
+      "avatar": "/images/demo/avatars/review-01.webp"
+    },
+    {
+      "name": "Marek S.",
+      "district": "Psie Pole",
+      "service": "Emergency call-out",
+      "text": "A burst pipe on a Sunday night. The crew arrived in under 50 minutes, stopped the water and explained what they were doing.",
+      "rating": 5,
+      "avatar": "/images/demo/avatars/review-02.webp"
+    },
+    {
+      "name": "Teresa W.",
+      "district": "Krzyki",
+      "service": "Riser replacement",
+      "text": "The building manager had the schedule for every flat in the block. Nobody was surprised, and the work finished on the planned day.",
+      "rating": 4,
+      "avatar": "/images/demo/avatars/review-03.webp"
+    },
+    {
+      "name": "Piotr L.",
+      "district": "Siechnice",
+      "service": "Underfloor heating",
+      "text": "They tested every loop before the screed. The house is warm and the heating bill is lower than I expected.",
+      "rating": 5,
+      "avatar": "/images/demo/avatars/review-04.webp"
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "submitLabel": "Send message",
+  "submittingLabel": "Sending...",
+  "loadingTitle": "Sending your message",
+  "loadingMessage": "Please wait a moment while the form is submitted.",
+  "successTitle": "Message sent",
+  "errorTitle": "Message could not be sent",
+  "resetLabel": "Send another message",
+  "retryLabel": "Try again",
+  "successMessage": "Thanks, we have your message. We reply within one working day.",
+  "errorMessage": "We could not send your message. Please try again in a few minutes.",
+  "networkError": "A network error occurred. Check your connection and try again.",
+  "privacyNote": "By sending this form, you accept the privacy policy.",
+  "privacyLinkLabel": "privacy policy",
+  "privacyHref": "/privacy-policy/",
+  "heading": "Send a message",
+  "intro": "Tell us what you have in mind. We reply within one working day.",
+  "endpoint": "",
+  "demoMessage": "The message has not been sent. Call us to get a quote right away.",
+  "serviceField": {
+    "name": "service",
+    "label": "Service",
+    "placeholder": "Choose a service",
+    "otherOption": "Something else"
+  },
+  "rodoConsent": "I consent to data processing to respond to my inquiry, as described in our",
+  "defaultFields": [
+    {
+      "name": "name",
+      "label": "Full name",
+      "type": "text",
+      "required": true,
+      "placeholder": "Alex Morgan",
+      "autoComplete": "name"
+    },
+    {
+      "name": "phone",
+      "label": "Phone",
+      "type": "tel",
+      "required": false,
+      "placeholder": "+48 600 000 000",
+      "autoComplete": "tel"
+    },
+    {
+      "name": "email",
+      "label": "Email",
+      "type": "email",
+      "required": true,
+      "placeholder": "name@mail.com",
+      "autoComplete": "email"
+    },
+    {
+      "name": "message",
+      "label": "Message",
+      "type": "textarea",
+      "required": true,
+      "placeholder": "Tell us what you need and when.",
+      "rows": 5
+    }
+  ]
+}

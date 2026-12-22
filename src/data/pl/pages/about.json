@@ -1,0 +1,32 @@
+{
+  "seo": {
+    "title": "O firmie Flux Hydraulika",
+    "description": "Flux Hydraulika naprawia i montuje instalacje we Wrocławiu od 2011 roku. Poznaj ekipę i sposób pracy w Państwa domu."
+  },
+  "label": "O nas",
+  "heroImage": {
+    "alt": "Hydraulik Flux i klientka w kuchni we Wrocławiu",
+    "note": "We Wrocławiu od 2011 roku"
+  },
+  "tagline": "O nas",
+  "title": "Dwaj hydraulicy z Nadodrza i ekipa od 2011 roku.",
+  "lead": "Flux zaczął się od dwóch busów i telefonu na kuchennym stole. Dziś prowadzimy pogotowie i prace planowane w całym mieście.",
+  "sections": [
+    {
+      "heading": "Skąd się wzięliśmy",
+      "body": "W 2011 roku dwaj hydraulicy z Nadodrza przejęli niewielką firmę naprawczą, która działała w wynajętym garażu przy ulicy Krakowskiej. Pierwsze zlecenia to zatkane odpływy i przeciekające grzejniki w kamienicach. Większość klientów nadal trafia do nas od sąsiada, u którego już coś zrobiliśmy."
+    },
+    {
+      "heading": "Jak pracujemy w mieście",
+      "body": "Nasza ekipa zna bloki z lat siedemdziesiątych na Psim Polu i w Krzykach, kamienice nad Odrą i nowe domy za Kobierzycami. W busach mamy części do najczęstszych instalacji, więc pierwsza wizyta często kończy się naprawą, a nie kolejnym terminem."
+    },
+    {
+      "heading": "Co obiecujemy",
+      "body": "Pisemną wycenę przed rozpoczęciem prac. Tę samą cenę na fakturze, o ile nie zmieni się zakres. Gwarancję 24 miesiące na robociznę i zamontowane części, zapisaną w protokole odbioru. Numer telefonu, pod którym ktoś odbiera w nocy."
+    }
+  ],
+  "cta": {
+    "label": "Poproś o wycenę",
+    "href": "/contact/"
+  }
+}

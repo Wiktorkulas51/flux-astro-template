@@ -1,0 +1,57 @@
+{
+  "seo": {
+    "title": "Emergency plumbing in Wrocław: leak repair, 24/7 crew",
+    "description": "Burst pipes, leaks and blocked drains in Wrocław. A crew on call 24/7, a clear price confirmed before work starts, and a 24 month warranty on the repair."
+  },
+  "label": "Emergency plumbing",
+  "heroImage": {
+    "alt": "Flux plumber checking a leak under a sink",
+    "note": "Crew on call 24/7"
+  },
+  "tagline": "Services, emergency plumbing",
+  "title": "A leak at night? We stop the water and fix it.",
+  "lead": "Burst pipes, leaking risers and blocked drains. We stop the water, find the cause and fix it, usually on the first visit.",
+  "facts": {
+    "duration": "Most repairs take 2 to 6 hours",
+    "priceFrom": 150,
+    "includes": [
+      "Diagnosis with a pressure gauge or an inspection camera",
+      "Repair with parts from our van",
+      "Protection of floors and furniture during the work",
+      "Written report you can give to your insurer",
+      "24 month warranty on the repair"
+    ]
+  },
+  "sections": [
+    {
+      "heading": "What we do first",
+      "body": "We turn off the water in the affected section, check the riser and the drain, and photograph the damage. You get a short explanation of the cause before we touch anything else."
+    },
+    {
+      "heading": "Common causes in Wrocław",
+      "body": "In the seventies blocks the usual problem is an old riser that gives way at a joint. In tenement houses it is a drain that has not been cleared for years, and in new houses a fitting that was not sealed properly."
+    },
+    {
+      "heading": "What it costs",
+      "body": "The call-out fee depends on the district and is stated when you call. If the work is ordered on the same visit, the fee is deducted from the invoice. The final price for the repair is confirmed before the work starts."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Can you come on a Sunday night?",
+      "a": "Yes. The emergency line runs 24/7, including weekends and public holidays."
+    },
+    {
+      "q": "Do I have to pay for the visit if I only need a diagnosis?",
+      "a": "The call-out fee is charged for the visit. If you decide to order the repair, the fee is deducted from the invoice."
+    },
+    {
+      "q": "Will you help with the insurance report?",
+      "a": "Yes. We document the cause with photos and a written report that your insurer usually needs."
+    }
+  ],
+  "cta": {
+    "label": "Request a quote",
+    "href": "/contact/"
+  }
+}

@@ -1,0 +1,49 @@
+---
+// Why: klasyczny układ podstrony usługi z bocznym panelem. Lista usług pozwala przejść do
+// sąsiedniej usługi bez wracania do menu, a karta kontaktu trzyma telefon w zasięgu wzroku
+// przez całą lekturę, bo na tej podstronie klient zwykle już porównuje i decyduje.
+import Heading from '@components/ui/atoms/Heading.astro';
+import Text from '@components/ui/atoms/Text.astro';
+import Button from '@components/ui/atoms/Button.astro';
+import { getContent } from '@data';
+import { getLocale } from '@/i18n/config';
+import { useTranslations } from '@/i18n/ui';
+import { formatInternalLink } from '@utils/url';
+const locale = getLocale(Astro);
+const t = useTranslations(locale);
+const { services, company, cta } = getContent(locale);
+
+const currentPath = formatInternalLink(Astro.url.pathname);
+const telHref = `tel:${company.phone.replace(/[^\d+]/g, '')}`;
+---
+
+<aside class="service-sidebar">
+  <nav class="service-sidebar__panel" aria-label={t('serviceSidebar.navLabel')}>
+    <Heading level={2} variant="feature-title" class="service-sidebar__title">{t('serviceSidebar.title')}</Heading>
+    <ul class="service-sidebar__list">
+      {services.items.map((item) => {
+        const href = formatInternalLink(item.href);
+        const active = href === currentPath;
+        return (
+          <li>
+            <a href={href} class:list={['service-sidebar__link', active && 'is-active']} aria-current={active ? 'page' : undefined}>
+              <span>{item.title}</span>
+              <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10m0 0L9 4m4 4-4 4" /></svg>
+            </a>
+          </li>
+        );
+      })}
+    </ul>
+  </nav>
+
+  <div class="service-sidebar__contact">
+    <Heading level={2} variant="feature-title" class="service-sidebar__contact-title">{t('serviceSidebar.contactTitle')}</Heading>
+    <Text variant="body" class="service-sidebar__contact-text">{t('serviceSidebar.contactText')}</Text>
+    <a href={telHref} class="service-sidebar__phone">{company.phone}</a>
+    <Button href={cta.cta.href} variant="accent" size="lg" full>{cta.cta.label}</Button>
+  </div>
+</aside>
+
+<style is:global>
+  /* Domyślny hover accent wypełnia przycisk kolorem tła karty, więc przycisk by znikał. */
+</style>

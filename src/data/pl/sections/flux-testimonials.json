@@ -1,0 +1,37 @@
+{
+  "headline": "Co mówią klienci po zleceniu",
+  "items": [
+    {
+      "name": "Anna K.",
+      "district": "Nadodrze",
+      "service": "Łazienka od surowej instalacji",
+      "text": "Wycena zgadzała się z końcową fakturą co do złotówki. Podłogi były zabezpieczane codziennie, a glazurnik wszedł w umówionym terminie.",
+      "rating": 5,
+      "avatar": "/images/demo/avatars/review-01.webp"
+    },
+    {
+      "name": "Marek S.",
+      "district": "Psie Pole",
+      "service": "Wezwanie w awarii",
+      "text": "Pękła rura w niedzielę wieczorem. Ekipa przyjechała w niecałą godzinę, zakręciła wodę i wytłumaczyła, co robi.",
+      "rating": 5,
+      "avatar": "/images/demo/avatars/review-02.webp"
+    },
+    {
+      "name": "Teresa W.",
+      "district": "Krzyki",
+      "service": "Wymiana pionów",
+      "text": "Zarządca miał harmonogram dla każdego mieszkania w klatce. Nikt nie był zaskoczony, a prace skończyły się w zaplanowanym dniu.",
+      "rating": 4,
+      "avatar": "/images/demo/avatars/review-03.webp"
+    },
+    {
+      "name": "Piotr L.",
+      "district": "Siechnice",
+      "service": "Ogrzewanie podłogowe",
+      "text": "Każdą pętlę sprawdzili przed wylewką. W domu jest ciepło, a rachunek za ogrzewanie wyszedł niższy, niż się spodziewałem.",
+      "rating": 5,
+      "avatar": "/images/demo/avatars/review-04.webp"
+    }
+  ]
+}

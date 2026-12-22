@@ -1,0 +1,73 @@
+{
+  "seo": {
+    "title": "Plumbing work in Wrocław: six recent jobs with scope",
+    "description": "Six finished jobs from Wrocław: bathrooms, risers, boilers and underfloor heating. Each one lists the district, the scope and the time it took."
+  },
+  "label": "Work",
+  "heroImage": {
+    "alt": "Finished bathroom in a Wrocław flat"
+  },
+  "tagline": "Work",
+  "title": "Six recent jobs, with scope and time.",
+  "lead": "Each job starts with an inspection and ends with a handover protocol. The photos show the finished work in flats and houses across the city.",
+  "sections": [
+    {
+      "heading": "How we document a job",
+      "body": "Before the work starts we photograph the existing installation, and after the handover we photograph the finished work. The same photos go into the warranty protocol, so you can show them to a future buyer or insurer."
+    }
+  ],
+  "projects": [
+    {
+      "title": "Bathroom in a tenement flat",
+      "district": "Nadodrze",
+      "scope": "Riser and bathroom pipes replaced, new drain, walls ready for tiling",
+      "duration": "7 days",
+      "image": "/images/demo/work-tenement-bathroom.webp",
+      "imageAlt": "Finished bathroom in a tenement flat in Nadodrze"
+    },
+    {
+      "title": "Gas boiler replacement in a house",
+      "district": "Kobierzyce",
+      "scope": "Condensing boiler, new flue and gas tightness test",
+      "duration": "1 day",
+      "image": "/images/demo/work-house-boiler.webp",
+      "imageAlt": "New condensing boiler with neat pipework in a house boiler room"
+    },
+    {
+      "title": "Riser replacement in a 1970s block",
+      "district": "Psie Pole",
+      "scope": "Eight risers replaced in a five storey block, with notice for every flat",
+      "duration": "5 days",
+      "image": "/images/demo/work-block-riser.webp",
+      "imageAlt": "Closed riser shaft with an open inspection hatch, new valves and water meters"
+    },
+    {
+      "title": "Fixtures in a family flat",
+      "district": "Krzyki",
+      "scope": "Taps, toilet and basin fitted, seals checked after commissioning",
+      "duration": "2 days",
+      "image": "/images/demo/work-family-fixtures.webp",
+      "imageAlt": "New basin, tap and vanity unit in a bright bathroom in Krzyki"
+    },
+    {
+      "title": "Blocked drain after a flood",
+      "district": "Fabryczna",
+      "scope": "Hydro-jet clearing and camera inspection of 40 metres of drain",
+      "duration": "1 day",
+      "image": "/images/demo/work-drain-camera.webp",
+      "imageAlt": "Inspection camera in an open drain in a tenement cellar, with the pipe view on a tablet"
+    },
+    {
+      "title": "Underfloor heating in a new house",
+      "district": "Siechnice",
+      "scope": "Ninety square metres in three zones, each loop tested before the screed",
+      "duration": "4 days",
+      "image": "/images/demo/work-underfloor-house.webp",
+      "imageAlt": "Living room of a new house after the screed, with the underfloor heating manifold by the wall"
+    }
+  ],
+  "cta": {
+    "label": "Request a quote",
+    "href": "/contact/"
+  }
+}

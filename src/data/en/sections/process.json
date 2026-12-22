@@ -1,0 +1,18 @@
+{
+  "title": "From the first call to the handover.",
+  "description": "Three steps, one contact person and a price you know before work starts.",
+  "steps": [
+    {
+      "title": "First call",
+      "description": "We listen to the problem and agree the next step. One call is enough."
+    },
+    {
+      "title": "Clear quote",
+      "description": "A written quote within one working day, based on the inspection."
+    },
+    {
+      "title": "Handover",
+      "description": "We finish on the agreed date and sign a protocol with the warranty terms."
+    }
+  ]
+}

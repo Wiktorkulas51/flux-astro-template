@@ -1,0 +1,126 @@
+---
+// Why: podstrony potrzebują jednego hero z H1, a nie nagłówka sekcji. Warianty pokrywają typowe potrzeby:
+// banner (klasyczny nagłówek podstrony ze zdjęciem w tle i okruszkami), shader (miękkie podstrony),
+// media (podstrona z mocnym zdjęciem obok tekstu) i compact (strony prawne i tekstowe).
+import Heading from '@components/ui/atoms/Heading.astro';
+import Text from '@components/ui/atoms/Text.astro';
+import Button from '@components/ui/atoms/Button.astro';
+import Container from '@components/ui/layout/Container.astro';
+import ImageSlot from '@components/ui/atoms/ImageSlot.astro';
+import { getContent } from '@data';
+import { getLocale } from '@/i18n/config';
+import { localizeHref } from '@/i18n/routes';
+import { useTranslations } from '@/i18n/ui';
+const locale = getLocale(Astro);
+const t = useTranslations(locale);
+const { breadcrumbs: breadcrumbsContent } = getContent(locale);
+
+type Crumb = { label: string; href?: string };
+type Action = { label: string; href: string };
+
+interface Props {
+  variant?: 'banner' | 'shader' | 'media' | 'compact';
+  title: string;
+  /** Krótka nazwa strony w okruszkach, np. „Usługi”. Domyślnie tytuł. */
+  pageLabel?: string;
+  description?: string;
+  breadcrumbs?: Crumb[];
+  primaryAction?: Action;
+  secondaryAction?: Action;
+  /** Wariant media: zdjęcie po prawej. Wariant banner: zdjęcie w tle. Bez zdjęcia pokazujemy opisany placeholder kadru. */
+  image?: { src?: string; alt: string };
+  imagePlaceholder?: string;
+  /** Krótka etykieta na zdjęciu, np. „Dojazd w 24 h”. */
+  imageNote?: string;
+  /** Kotwica sekcji pod hero, do której prowadzi wskaźnik przewijania w wariancie shader. */
+  nextSectionId?: string;
+}
+
+const {
+  variant = 'compact',
+  title,
+  pageLabel = title,
+  description,
+  breadcrumbs = [{ label: breadcrumbsContent.homeLabel, href: localizeHref('/', locale) }, { label: pageLabel }],
+  primaryAction,
+  secondaryAction,
+  image,
+  imagePlaceholder = 'Photo slot, 4:5. Person or finished work on the right side of the frame.',
+  imageNote,
+  nextSectionId,
+} = Astro.props;
+
+const onColor = variant === 'media' || variant === 'banner';
+---
+
+<section class:list={['page-hero', `page-hero--${variant}`]}>
+  <Container width={variant === 'compact' ? 'content' : 'frame'}>
+    <div class="page-hero__frame">
+      {variant === 'shader' && <div class="page-hero__shader" data-shader-backdrop aria-hidden="true" />}
+      {variant === 'banner' && (
+        <ImageSlot class="page-hero__backdrop" src={image?.src} alt={image?.alt ?? title} placeholder={imagePlaceholder} loading="eager" />
+      )}
+
+      <div class="page-hero__copy">
+        <nav class="page-hero__crumbs" aria-label={t('pageHero.breadcrumbs')}>
+          <ol>
+            {breadcrumbs.map((crumb, index) => (
+              <li>
+                {crumb.href && index < breadcrumbs.length - 1
+                  ? <a href={crumb.href}>{crumb.label}</a>
+                  : <span aria-current="page">{crumb.label}</span>}
+              </li>
+            ))}
+          </ol>
+        </nav>
+
+        <div class="page-hero__text">
+          <Heading tag="h1" variant="hero" class="page-hero__title">{title}</Heading>
+          {description && <Text variant="lead" class="page-hero__lead">{description}</Text>}
+        </div>
+
+        {(primaryAction || secondaryAction) && (
+          <div class="page-hero__actions">
+            {primaryAction && (
+              <Button href={primaryAction.href} variant={onColor ? 'accent' : 'primary'} size="lg">{primaryAction.label}</Button>
+            )}
+            {secondaryAction && (
+              <Button href={secondaryAction.href} variant="outline" size="lg" class={onColor ? 'page-hero__outline-on-color' : ''}>{secondaryAction.label}</Button>
+            )}
+          </div>
+        )}
+      </div>
+
+      {variant === 'media' && (
+        <ImageSlot class="page-hero__media" src={image?.src} alt={image?.alt ?? title} placeholder={imagePlaceholder} loading="eager">
+          {imageNote && <p class="page-hero__note">{imageNote}</p>}
+        </ImageSlot>
+      )}
+
+      {variant === 'shader' && nextSectionId && (
+        <a class="page-hero__scroll" href={`#${nextSectionId}`} aria-label={t('pageHero.scrollToContent')}>
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 5v14m0 0-6-6m6 6 6-6" /></svg>
+        </a>
+      )}
+    </div>
+  </Container>
+</section>
+
+{variant === 'shader' && (
+  <script>
+    import '@/scripts/shader-backdrop';
+  </script>
+)}
+
+<style is:global>
+  /* Szewron rysowany ramką, żeby separator miał tę samą grubość kreski co reszta ikon. */
+
+  /* Shader: zaokrąglony kontener odsunięty od krawędzi, tekst na dole po lewej. */
+  /* Przyciemnienie od strony tekstu kieruje wzrok na tytuł i trzyma kontrast na jasnym shaderze. */
+
+  /* Media: kolorowy box z tekstem obok boxa ze zdjęciem, oba zaokrąglone. */
+
+  /* Banner: klasyczny nagłówek podstrony. Zdjęcie wypełnia zaokrąglony kontener, a przyciemnienie od dołu trzyma kontrast tytułu. */
+
+  /* Compact: jasna karta z okruszkami, tytułem po lewej i opisem po prawej, na strony tekstowe bez zdjęcia. */
+</style>

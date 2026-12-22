@@ -1,0 +1,57 @@
+{
+  "seo": {
+    "title": "Kotły i ogrzewanie we Wrocławiu",
+    "description": "Wymiana kotła kondensacyjnego, roczny serwis kotłów i ogrzewanie podłogowe we Wrocławiu. Czas i cena od pokazane na początku."
+  },
+  "label": "Kotły i ogrzewanie",
+  "heroImage": {
+    "alt": "Kocioł gazowy w kotłowni domu we Wrocławiu",
+    "note": "Wymiana kotła w 1 do 2 dni"
+  },
+  "tagline": "Usługi, kotły i ogrzewanie",
+  "title": "Nowy kocioł lub ogrzewanie podłogowe, sprawdzone przed sezonem.",
+  "lead": "Montujemy kotły kondensacyjne, serwisujemy te, które już Państwo mają, i układamy ogrzewanie podłogowe z każdą pętlą sprawdzoną przed wylewką.",
+  "facts": {
+    "duration": "Wymiana kotła w 1 do 2 dni, ogrzewanie podłogowe w 3 do 5 dni",
+    "priceFrom": 1800,
+    "includes": [
+      "Montaż kotła kondensacyjnego z nowym kominem",
+      "Próba szczelności gazowej i uruchomienie z protokołem",
+      "Roczny serwis kotłów już zainstalowanych w domu",
+      "Rozkład ogrzewania podłogowego, rozdzielacz i sterowanie",
+      "Próba ciśnieniowa każdej pętli przed wylewką"
+    ]
+  },
+  "sections": [
+    {
+      "heading": "Wymiana kotła",
+      "body": "Sprawdzamy przewód gazowy, komin i obieg grzewczy, a potem montujemy nowy kocioł i ustawiamy go pod Państwa dom. Na koniec dostają Państwo protokół uruchomienia i dokumenty gwarancyjne producenta."
+    },
+    {
+      "heading": "Ogrzewanie podłogowe",
+      "body": "Uzgadniamy układ pomieszczeń, układamy rury na izolacji i sprawdzamy każdą pętlę przed wylewką. Cena jest podawana za metr kwadratowy ogrzewanej podłogi, więc wycena pokazuje powierzchnię, za którą Państwo płacą."
+    },
+    {
+      "heading": "Serwis i przypomnienia",
+      "body": "Roczny serwis obejmuje palnik, zawory bezpieczeństwa i komin. Przed kolejnym sezonem przypominamy o terminie, żeby kocioł był sprawdzony, zanim nadejdzie zima."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Ile trwa wymiana kotła?",
+      "a": "Zwykle od jednego do dwóch dni, zależnie od komina i przewodu gazowego. Termin uzgadniamy podczas wizyty wyceniającej."
+    },
+    {
+      "q": "Czy serwisują Państwo kotły innych marek?",
+      "a": "Tak. Serwisujemy najczęściej spotykane kotły i informujemy przed wizytą, jeśli części nie ma w busie."
+    },
+    {
+      "q": "Czy ogrzewanie podłogowe można dołożyć do istniejącej podłogi?",
+      "a": "W wielu domach tak, ale o wszystkim decyduje konstrukcja podłogi i wysokość pomieszczenia. Sprawdzamy to podczas oględzin i przekazujemy opcje na piśmie."
+    }
+  ],
+  "cta": {
+    "label": "Poproś o wycenę",
+    "href": "/contact/"
+  }
+}

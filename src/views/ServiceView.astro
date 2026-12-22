@@ -1,0 +1,192 @@
+---
+import Layout from '@layouts/Layout.astro';
+import FluxPageHead from '@components/flux/FluxPageHead.astro';
+import FluxFacts from '@components/flux/FluxFacts.astro';
+import FluxProse from '@components/flux/FluxProse.astro';
+import FluxFaq from '@components/flux/FluxFaq.astro';
+import FluxCallBand from '@components/flux/FluxCallBand.astro';
+import FluxIcon from '@components/flux/FluxIcon.astro';
+import { getContent } from '@data';
+import { getLocale } from '@/i18n/config';
+import { routePath } from '@/i18n/routes';
+
+// Każda usługa ma własną stronę w treści, a wszystkie korzystają z jednego układu.
+const serviceViews = {
+  'service-one': 'servicesServiceOnePage',
+  'service-two': 'servicesServiceTwoPage',
+  'service-three': 'servicesServiceThreePage',
+} as const;
+
+// Zdjęcie strony usługi bierzemy z listy usług na stronie głównej, żeby nie dublować plików.
+const serviceImage = {
+  'service-one': 'drain',
+  'service-two': 'bathroom',
+  'service-three': 'boiler',
+} as const;
+
+interface Props {
+  service: keyof typeof serviceViews;
+}
+
+const locale = getLocale(Astro);
+const content = getContent(locale);
+const { breadcrumbs, servicesPage, fluxServices } = content;
+const page = content[serviceViews[Astro.props.service]];
+const photo = fluxServices.items.find((item) => item.id === serviceImage[Astro.props.service]);
+const others = (Object.keys(serviceViews) as (keyof typeof serviceViews)[])
+  .filter((id) => id !== Astro.props.service)
+  .map((id) => ({ href: routePath(id, locale), label: content[serviceViews[id]].label, lead: content[serviceViews[id]].lead }));
+const faqTitle = locale === 'pl' ? 'Pytania o tę usługę' : 'Questions about this service';
+const othersTitle = locale === 'pl' ? 'Inne usługi' : 'Other services';
+---
+
+<Layout title={page.seo.title} description={page.seo.description}>
+  <FluxPageHead
+    title={page.title}
+    lead={page.lead}
+    crumbs={[{ label: breadcrumbs.homeLabel, href: routePath('home', locale) }, { label: servicesPage.label, href: routePath('services', locale) }, { label: page.label }]}
+  >
+    <FluxFacts slot="aside" emergency={Astro.props.service === 'service-one'} duration={page.facts.duration} priceFrom={page.facts.priceFrom} includes={page.facts.includes} cta={page.cta ?? { label: servicesPage.cta?.label ?? '', href: routePath('contact', locale) }} />
+  </FluxPageHead>
+
+  <section class="flux-section flux-service-page">
+    <div class="flux-wrap flux-service-page__grid">
+      <div class="flux-service-page__text">
+        <FluxProse sections={page.sections} narrow />
+      </div>
+      {photo && (
+        <figure class="flux-service-page__photo">
+          <img src={photo.image} alt={photo.imageAlt} width="1448" height="1086" loading="lazy" decoding="async" />
+        </figure>
+      )}
+    </div>
+  </section>
+
+  <FluxFaq items={page.faq} headline={faqTitle} />
+
+  <nav class="flux-wrap flux-others" aria-label={othersTitle}>
+    <h2 class="flux-h3">{othersTitle}</h2>
+    <ul>
+      {others.map((item) => (
+        <li>
+          <a href={item.href}>
+            <span>
+              <strong>{item.label}</strong>
+              <small>{item.lead}</small>
+            </span>
+            <span class="flux-others__go" aria-hidden="true"><FluxIcon name="arrow" /></span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+
+  <FluxCallBand />
+</Layout>
+
+<style>
+  .flux-service-page {
+    padding-top: clamp(3rem, 2rem + 4vw, 6rem);
+  }
+
+  .flux-service-page__grid {
+    display: grid;
+    gap: 2.5rem;
+  }
+
+  .flux-service-page__photo {
+    margin: 0;
+  }
+
+  .flux-service-page__photo img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: var(--flux-r-lg);
+  }
+
+  .flux-others {
+    display: grid;
+    gap: 1.25rem;
+  }
+
+  .flux-others ul {
+    display: grid;
+    gap: 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .flux-others a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    height: 100%;
+    padding: 1.5rem;
+    border-radius: var(--flux-r-lg);
+    background: var(--flux-paper);
+    color: var(--flux-text);
+    text-decoration: none;
+    box-shadow: var(--flux-shadow);
+  }
+
+  .flux-others strong {
+    display: block;
+    margin-bottom: 0.35rem;
+    font-size: 1.15rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+
+  .flux-others small {
+    display: block;
+    color: var(--flux-muted);
+    font-size: 0.9rem;
+  }
+
+  .flux-others__go {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    flex: none;
+    border-radius: 50%;
+    background: var(--flux-mist);
+    transition: background-color 0.4s var(--flux-ease), color 0.4s var(--flux-ease), transform 0.5s var(--flux-ease);
+  }
+
+  .flux-others__go :global(svg) {
+    width: 1.15rem;
+    height: 1.15rem;
+  }
+
+  .flux-others a:hover .flux-others__go {
+    background: var(--flux-volt);
+    color: #fff;
+    transform: rotate(-45deg);
+  }
+
+  @media (min-width: 48rem) {
+    .flux-others ul {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .flux-service-page__grid {
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+      column-gap: clamp(3rem, 1rem + 5vw, 6rem);
+      align-items: start;
+    }
+
+    /* Karta faktów w nagłówku zajmuje prawą kolumnę u góry, zdjęcie schodzi pod nią. */
+    .flux-service-page__photo {
+      position: sticky;
+      top: 6.5rem;
+      margin-top: clamp(14rem, 10rem + 6vw, 20rem);
+    }
+  }
+</style>

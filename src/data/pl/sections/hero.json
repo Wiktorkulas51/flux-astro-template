@@ -1,0 +1,21 @@
+{
+  "title": "Hydraulika, która opanuje wodę w domu.",
+  "description": "Flux Hydraulika naprawia i montuje rury, odpływy, kotły i ogrzewanie we Wrocławiu. W awarii proszę dzwonić, a przy pracach planowanych poprosić o wycenę.",
+  "primaryCta": {
+    "label": "Poproś o wycenę",
+    "href": "/contact/"
+  },
+  "secondaryCta": {
+    "label": "Zobacz realizacje",
+    "href": "/work/"
+  },
+  "rating": {
+    "score": "4,9",
+    "label": "średnia z 120 opinii"
+  },
+  "image": {
+    "alt": "Hydraulik Flux przy pracy w mieszkaniu we Wrocławiu",
+    "placeholder": "Zdjęcie ekipy przy pracy, 4:5."
+  },
+  "imageNote": "Ekipa na dyżurze całą dobę"
+}

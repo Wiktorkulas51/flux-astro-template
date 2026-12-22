@@ -1,0 +1,221 @@
+---
+// Why: pigułka nawigacji leży na tej samej linii krawędzi co hero i karty, więc nie wygląda jak
+// biały pasek odcięty od strony. Po przewinięciu zwęża się i dostaje cień, a „Services” otwiera
+// panel z miniaturami usług, bo zdjęcie mówi o usłudze więcej niż sama nazwa.
+import { getContent } from "@data";
+import { getLocale } from "@/i18n/config";
+import { routePath } from "@/i18n/routes";
+import Logo from "@components/ui/atoms/Logo.astro";
+import LanguageSwitcher from "@components/ui/molecules/Navbar/shared/LanguageSwitcher.astro";
+import MenuToggle from "@components/ui/molecules/Navbar/shared/MenuToggle.astro";
+import { formatInternalLink } from "@utils/url";
+
+const locale = getLocale(Astro);
+const homeHref = routePath("home", locale);
+const { header: headerData, services } = getContent(locale);
+
+const currentPath = Astro.url.pathname;
+const isActive = (href: string) =>
+	href === homeHref ? currentPath === homeHref : currentPath.startsWith(formatInternalLink(href));
+
+const serviceByHref = new Map(services.items.map((item) => [item.href, item]));
+---
+
+<header data-site-header data-pill-nav class="pill-nav" transition:animate="none">
+	<div class="ui-container ui-container--frame">
+		<div class="pill-nav__bar">
+			<a href={homeHref} class="pill-nav__logo">
+				<Logo variant="dark" density="compact" />
+			</a>
+
+			<nav class="pill-nav__links" aria-label={headerData.aria.navMain} data-pill-links>
+				<span class="pill-nav__indicator" aria-hidden="true" data-pill-indicator></span>
+				{headerData.items.map((item, index) => (
+					item.children?.length ? (
+						<div class="pill-nav__item" data-pill-dropdown>
+							<a
+								href={formatInternalLink(item.href)}
+								class:list={["pill-nav__link", isActive(item.href) && "is-active"]}
+								aria-current={isActive(item.href) ? "page" : undefined}
+								data-pill-link
+							>
+								{item.label}
+							</a>
+							<button
+								type="button"
+								class="pill-nav__caret"
+								aria-expanded="false"
+								aria-controls={`pill-nav-panel-${index}`}
+								aria-label={`${headerData.aria.menuExpand}: ${item.label}`}
+								data-pill-dropdown-toggle
+							>
+								<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m4 6 4 4 4-4" /></svg>
+							</button>
+							<div class="pill-nav__panel" id={`pill-nav-panel-${index}`} data-pill-panel>
+								<ul class="pill-nav__panel-list">
+									{item.children.map((child) => {
+										const service = serviceByHref.get(child.href);
+										return (
+											<li>
+												<a href={formatInternalLink(child.href)} class="pill-nav__service">
+													{service?.image?.src && (
+														<img src={service.image.src} alt="" width="96" height="72" loading="lazy" decoding="async" />
+													)}
+													<span class="pill-nav__service-text">
+														<span class="pill-nav__service-title">{child.label}</span>
+														{service?.description && <span class="pill-nav__service-desc">{service.description}</span>}
+													</span>
+												</a>
+											</li>
+										);
+									})}
+								</ul>
+								<a href={formatInternalLink(item.href)} class="pill-nav__panel-all">
+									{services.link.label}
+									<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10m0 0L9 4m4 4-4 4" /></svg>
+								</a>
+							</div>
+						</div>
+					) : (
+						<a
+							href={formatInternalLink(item.href)}
+							class:list={["pill-nav__link", isActive(item.href) && "is-active"]}
+							aria-current={isActive(item.href) ? "page" : undefined}
+							data-pill-link
+						>
+							{item.label}
+						</a>
+					)
+				))}
+			</nav>
+
+			<div class="pill-nav__actions">
+				<div class="pill-nav__lang"><LanguageSwitcher /></div>
+				<a href={formatInternalLink(headerData.cta.href)} class="ui-button ui-button-primary ui-nav-cta pill-nav__cta">
+					<span class="ui-button-text-wrap ui-type-cta-label">
+						<span class="ui-button-text-default">{headerData.cta.label}</span>
+						<span class="ui-button-text-hover">{headerData.cta.hoverLabel}</span>
+					</span>
+				</a>
+				<MenuToggle />
+			</div>
+		</div>
+	</div>
+</header>
+
+<script>
+	// Dlaczego: delegacja i ponowne wyszukiwanie elementów przy każdym zdarzeniu, żeby skrypt
+	// działał po podmianie strony przez View Transitions bez podwójnych słuchaczy.
+	const SCROLL_THRESHOLD = 24;
+	let ticking = false;
+
+	const updateScrolled = () => {
+		ticking = false;
+		document.querySelector("[data-pill-nav]")?.classList.toggle("is-scrolled", window.scrollY > SCROLL_THRESHOLD);
+	};
+
+	window.addEventListener("scroll", () => {
+		if (ticking) return;
+		ticking = true;
+		requestAnimationFrame(updateScrolled);
+	}, { passive: true });
+
+	const moveIndicator = (target: HTMLElement | null) => {
+		const links = document.querySelector<HTMLElement>("[data-pill-links]");
+		const indicator = links?.querySelector<HTMLElement>("[data-pill-indicator]");
+		if (!links || !indicator) return;
+		if (!target) {
+			indicator.classList.remove("is-visible");
+			return;
+		}
+		const linksBox = links.getBoundingClientRect();
+		const box = target.getBoundingClientRect();
+		indicator.style.setProperty("--pill-x", `${box.left - linksBox.left}px`);
+		indicator.style.setProperty("--pill-w", `${box.width}px`);
+		indicator.classList.add("is-visible");
+	};
+
+	const setDropdown = (dropdown: HTMLElement, open: boolean) => {
+		dropdown.classList.toggle("is-open", open);
+		dropdown.querySelector("[data-pill-dropdown-toggle]")?.setAttribute("aria-expanded", String(open));
+	};
+
+	const closeAllDropdowns = (except?: HTMLElement) => {
+		document.querySelectorAll<HTMLElement>("[data-pill-dropdown].is-open").forEach((dropdown) => {
+			if (dropdown !== except) setDropdown(dropdown, false);
+		});
+	};
+
+	let closeTimer: number | undefined;
+
+	document.addEventListener("pointerover", (event) => {
+		if ((event as PointerEvent).pointerType === "touch") return;
+		const target = event.target as HTMLElement;
+		const link = target.closest<HTMLElement>("[data-pill-link]");
+		if (link) moveIndicator(link);
+		const dropdown = target.closest<HTMLElement>("[data-pill-dropdown]");
+		if (dropdown) {
+			window.clearTimeout(closeTimer);
+			closeAllDropdowns(dropdown);
+			setDropdown(dropdown, true);
+		}
+	});
+
+	document.addEventListener("pointerout", (event) => {
+		const target = event.target as HTMLElement;
+		const related = (event as PointerEvent).relatedTarget as HTMLElement | null;
+		const links = target.closest("[data-pill-links]");
+		if (links && !links.contains(related)) moveIndicator(null);
+		const dropdown = target.closest<HTMLElement>("[data-pill-dropdown]");
+		if (dropdown && !dropdown.contains(related)) {
+			// Krótka zwłoka wybacza ruch kursora po przekątnej z linku do panelu.
+			closeTimer = window.setTimeout(() => setDropdown(dropdown, false), 180);
+		}
+	});
+
+	document.addEventListener("focusin", (event) => {
+		const target = event.target as HTMLElement;
+		const link = target.closest<HTMLElement>("[data-pill-link]");
+		moveIndicator(link);
+		if (!target.closest("[data-pill-dropdown]")) closeAllDropdowns();
+	});
+
+	document.addEventListener("click", (event) => {
+		const target = event.target as HTMLElement;
+		const toggle = target.closest<HTMLElement>("[data-pill-dropdown-toggle]");
+		if (toggle) {
+			const dropdown = toggle.closest<HTMLElement>("[data-pill-dropdown]");
+			if (dropdown) setDropdown(dropdown, !dropdown.classList.contains("is-open"));
+			return;
+		}
+		if (!target.closest("[data-pill-dropdown]")) closeAllDropdowns();
+	});
+
+	document.addEventListener("keydown", (event) => {
+		if (event.key !== "Escape") return;
+		const open = document.querySelector<HTMLElement>("[data-pill-dropdown].is-open");
+		if (!open) return;
+		setDropdown(open, false);
+		open.querySelector<HTMLElement>("[data-pill-dropdown-toggle]")?.focus();
+	});
+
+	document.addEventListener("astro:page-load", updateScrolled);
+	updateScrolled();
+</script>
+
+<style is:global>
+	/* Pigułka ma 0.75rem odstępu od góry i 4.25rem wysokości. Ta sama szczelina oddziela ją od hero co kafelki hero od siebie. */
+	:root:has([data-pill-nav]) {
+		--site-header-height: 5rem;
+	}
+
+	/* Po przewinięciu pasek zwęża się do szerokości treści, więc przestaje zasłaniać krawędzie zdjęć. */
+
+	/* Magic line: tło przesuwa się między linkami zamiast zmiany koloru każdego z osobna. */
+
+	/* Niewidzialny most nad panelem, żeby kursor nie gubił menu w szczelinie pod linkiem. */
+
+	/* Hamburger jako ciemny okrąg: na telefonie to jedyna akcja w pigułce, więc ma wyglądać jak przycisk. */
+
+	/* Na telefonie język zmienia się w menu mobilnym, więc pasek zostaje krótki. */
+</style>

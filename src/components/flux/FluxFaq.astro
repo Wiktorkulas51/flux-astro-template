@@ -1,0 +1,125 @@
+---
+// FAQ: pytania, które ludzie zadają przed telefonem. Numer stoi obok, bo pytanie bez odpowiedzi
+// kończy się telefonem, a nie formularzem.
+import { getContent } from '@data';
+import { getLocale } from '@/i18n/config';
+import { noOrphans } from '@/utils/typography';
+import FluxIcon from './FluxIcon.astro';
+
+interface Props {
+  items?: { q: string; a: string }[];
+  headline?: string;
+}
+
+const locale = getLocale(Astro);
+const { fluxFaq, company } = getContent(locale);
+const { items = fluxFaq.items, headline = fluxFaq.headline } = Astro.props;
+const tel = company.phone.replace(/[^\d+]/g, '');
+const askLabel = locale === 'pl' ? 'Brakuje tu Państwa pytania? Proszę zadzwonić, odpowiemy od razu.' : 'Your question is not here? Call and we answer right away.';
+---
+
+<section class="flux-faq flux-section" aria-labelledby="flux-faq-title">
+  <div class="flux-wrap flux-faq__grid">
+    <div class="flux-faq__aside">
+      <h2 id="flux-faq-title" class="flux-h2 flux-h2--aside">{noOrphans(headline)}</h2>
+      <p class="flux-lead">{askLabel}</p>
+      <a class="flux-btn flux-btn--line" href={`tel:${tel}`}>
+        <span class="flux-num">{company.phone}</span>
+        <span class="flux-btn__dot"><FluxIcon name="phone" /></span>
+      </a>
+    </div>
+
+    <div class="flux-faq__list">
+      {items.map((item) => (
+        <details class="flux-faq__item">
+          <summary>
+            <span>{noOrphans(item.q)}</span>
+            <span class="flux-faq__toggle" aria-hidden="true"><FluxIcon name="plus" /></span>
+          </summary>
+          <p>{noOrphans(item.a)}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .flux-faq__grid {
+    display: grid;
+    gap: 2.5rem;
+  }
+
+  .flux-faq__aside {
+    display: grid;
+    gap: 1.25rem;
+    justify-items: start;
+    align-content: start;
+  }
+
+  .flux-faq__list {
+    border-top: 1px solid var(--flux-line);
+  }
+
+  .flux-faq__item {
+    border-bottom: 1px solid var(--flux-line);
+  }
+
+  .flux-faq__item summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding: 1.35rem 0;
+    font-size: 1.08rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .flux-faq__item summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .flux-faq__toggle {
+    display: grid;
+    place-items: center;
+    width: 2.4rem;
+    height: 2.4rem;
+    flex: none;
+    border-radius: 50%;
+    background: var(--flux-paper);
+    color: var(--flux-ink);
+    box-shadow: var(--flux-shadow);
+    transition: transform 0.45s var(--flux-ease), background-color 0.3s var(--flux-ease), color 0.3s var(--flux-ease);
+  }
+
+  .flux-faq__toggle :global(svg) {
+    width: 1.05rem;
+    height: 1.05rem;
+  }
+
+  .flux-faq__item summary:hover .flux-faq__toggle {
+    background: var(--flux-volt-soft);
+  }
+
+  .flux-faq__item[open] .flux-faq__toggle {
+    transform: rotate(45deg);
+    background: var(--flux-ink);
+    color: #fff;
+  }
+
+  .flux-faq__item p {
+    margin: 0;
+    padding: 0 3.5rem 1.5rem 0;
+    color: var(--flux-muted);
+    max-width: 62ch;
+  }
+
+  @media (min-width: 64rem) {
+    .flux-faq__grid {
+      grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.6fr);
+      gap: clamp(3rem, 1rem + 4vw, 5rem);
+    }
+  }
+</style>

@@ -1,0 +1,149 @@
+---
+// Jak pracujemy: zdjęcia z prawdziwej pracy z podpisami, połączone jedną linią jak odcinki rury.
+// Kolejność wynika z linii, więc nie ma numerów 01, 02, 03.
+import { getContent } from '@data';
+import { getLocale } from '@/i18n/config';
+import { noOrphans } from '@/utils/typography';
+
+const locale = getLocale(Astro);
+const { fluxProcess: data } = getContent(locale);
+---
+
+<section class="flux-process flux-section" aria-labelledby="flux-process-title">
+  <div class="flux-wrap">
+    <div class="flux-process__head">
+      <h2 id="flux-process-title" class="flux-h2">{noOrphans(data.headline)}</h2>
+      <p class="flux-lead">{noOrphans(data.lead)}</p>
+    </div>
+  </div>
+
+  <div class="flux-process__rail">
+    <ol class="flux-process__list">
+      {data.items.map((item) => (
+        <li class="flux-process__item">
+          <span class="flux-process__node" aria-hidden="true"></span>
+          <figure>
+            <img src={item.image} alt={item.imageAlt} width="1122" height="1402" loading="lazy" decoding="async" />
+            <figcaption>
+              <h3 class="flux-process__title">{noOrphans(item.title)}</h3>
+              <p>{noOrphans(item.caption)}</p>
+            </figcaption>
+          </figure>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style>
+  .flux-process__head {
+    display: grid;
+    gap: 1.1rem;
+    max-width: 44rem;
+    margin-bottom: clamp(2.25rem, 1.5rem + 2vw, 3.5rem);
+  }
+
+  .flux-process__rail {
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: clamp(1.25rem, 0.6rem + 3vw, 3rem);
+    scrollbar-width: none;
+  }
+
+  .flux-process__rail::-webkit-scrollbar {
+    display: none;
+  }
+
+  .flux-process__list {
+    position: relative;
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: min(78vw, 20rem);
+    gap: 1rem;
+    width: max-content;
+    margin: 0;
+    padding: 0 clamp(1.25rem, 0.6rem + 3vw, 3rem) 0.5rem;
+    list-style: none;
+  }
+
+  /* Linia prowadząca przez węzły nad zdjęciami. */
+  .flux-process__list::before {
+    content: '';
+    position: absolute;
+    left: clamp(1.25rem, 0.6rem + 3vw, 3rem);
+    right: clamp(1.25rem, 0.6rem + 3vw, 3rem);
+    top: 0.6rem;
+    height: 2px;
+    background: linear-gradient(90deg, var(--flux-volt), color-mix(in srgb, var(--flux-volt) 25%, transparent));
+  }
+
+  .flux-process__item {
+    position: relative;
+    scroll-snap-align: start;
+    padding-top: 2.4rem;
+  }
+
+  .flux-process__node {
+    position: absolute;
+    top: 0;
+    left: 1.25rem;
+    width: 1.25rem;
+    height: 1.25rem;
+    border-radius: 50%;
+    background: var(--flux-mist);
+    border: 2px solid var(--flux-volt);
+  }
+
+  .flux-process__node::after {
+    content: '';
+    position: absolute;
+    inset: 3px;
+    border-radius: 50%;
+    background: var(--flux-volt);
+  }
+
+  .flux-process__item figure {
+    margin: 0;
+  }
+
+  .flux-process__item img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    border-radius: var(--flux-r-lg);
+    background: var(--flux-volt-soft);
+  }
+
+  .flux-process__item figcaption {
+    padding: 1.2rem 0.25rem 0;
+  }
+
+  .flux-process__title {
+    margin: 0 0 0.4rem;
+    font-size: 1.1rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+
+  .flux-process__item p {
+    margin: 0;
+    color: var(--flux-muted);
+    font-size: 0.92rem;
+  }
+
+  @media (min-width: 64rem) {
+    .flux-process__rail {
+      overflow: visible;
+      max-width: 84rem;
+      margin-inline: auto;
+    }
+
+    .flux-process__list {
+      grid-auto-flow: row;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1.25rem;
+      width: auto;
+    }
+  }
+</style>
